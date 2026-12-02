@@ -7,6 +7,22 @@
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Creative AI digest: 2026-12-02</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-02.md</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>As AI Reaches the Creative Elite, Fans Push Back on Fincher, Morissette and Atwood: https://superintelligencenews.com/ai-fields/large-language-models/ai-backlash-fincher-morissette-atwood/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-02.md</guid>
+    </item>
+    <item>
+      <title>As AI Reaches the Creative Elite, Fans Push Back on Fincher, Morissette and Atwood</title>
+      <link>https://superintelligencenews.com/ai-fields/large-language-models/ai-backlash-fincher-morissette-atwood/</link>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superintelligence Newsletter</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://superintelligencenews.com/ai-fields/large-language-models/ai-backlash-fincher-morissette-atwood/</guid>
+    </item>
+    <item>
       <title>Creative AI digest: 2026-11-29</title>
       <link>https://axylusion.com/news-digests/digest-2026-11-29.md</link>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
@@ -1118,14 +1134,6 @@ WIRED Review Finds Memory Limits Apple’s M6 Mac Mini for AI Agents: https://su
       <description>Simon Willison's Blog</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://simonwillison.net/2026/Sep/18/the-creative-spirit-of-who-framed-roger-rabbit/</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-18</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-18.md</link>
-      <pubDate>Fri, 18 Sep 2026 00:00:00 +0000</pubDate>
-      <description>The Creative Spirit of Who Framed Roger Rabbit: https://simonwillison.net/2026/Sep/18/the-creative-spirit-of-who-framed-roger-rabbit/</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-18.md</guid>
     </item>
   </channel>
 </rss>
