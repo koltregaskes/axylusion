@@ -7,6 +7,22 @@
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Creative AI digest: 2026-12-04</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-04.md</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Flux 3.1 Image: https://bfl.ai/blog/flux-3-1</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-04.md</guid>
+    </item>
+    <item>
+      <title>Flux 3.1 Image</title>
+      <link>https://bfl.ai/blog/flux-3-1</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://bfl.ai/blog/flux-3-1</guid>
+    </item>
+    <item>
       <title>Creative AI digest: 2026-12-03</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-03.md</link>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -1119,22 +1135,6 @@ WIRED Review Finds Memory Limits Apple’s M6 Mac Mini for AI Agents: https://su
       <description>WIRED Review Finds Memory Limits Apple’s M6 Mac Mini for AI Agents: https://superpowerdaily.com/posts/wired-review-finds-memory-limits-apple-s-m6-mac-mini-for-ai-agents</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-21.md</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-20</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-20.md</link>
-      <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
-      <description>AI and the Destruction of the Creative Commons: https://www.chesterwisniewski.com/post/2026-09-13-ai-is-destroying-the-creative-commons/</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-20.md</guid>
-    </item>
-    <item>
-      <title>AI and the Destruction of the Creative Commons</title>
-      <link>https://www.chesterwisniewski.com/post/2026-09-13-ai-is-destroying-the-creative-commons/</link>
-      <pubDate>Sun, 20 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Hacker News</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://www.chesterwisniewski.com/post/2026-09-13-ai-is-destroying-the-creative-commons/</guid>
     </item>
   </channel>
 </rss>
