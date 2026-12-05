@@ -1,11 +1,10 @@
 {
-  "generated": "2026-12-04T05:54:46.579Z",
+  "generated": "2026-12-05T14:18:21.099Z",
   "site": "Axy Lusion",
   "article_count": 0,
   "articles": [],
   "failed_sources": [
-    "arxiv-cs-ai (arXiv cs.AI) could not be fetched: HTTP 403",
-    "arxiv-cs-lg (arXiv cs.LG) could not be fetched: HTTP 403"
+    "arxiv-cs-ai (arXiv cs.AI) could not be fetched: HTTP 403"
   ],
   "partial": true
 }
