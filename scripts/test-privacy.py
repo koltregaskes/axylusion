@@ -20,7 +20,7 @@ class PrivacyTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'source'
         # Copy only named, inspected public inputs. Never traverse private files.
-        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json', 'news-digests/index.json']:
+        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json']:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -94,6 +94,7 @@ class PrivacyTests(unittest.TestCase):
         draft.write_text('publish: false\nDraft must remain outside the artifact.', encoding='utf-8')
         destination = Path(self.temp.name) / 'public'
         names = builder.build(destination, self.root)
+        self.assertIn('news-digests/index.json', names)
         self.assertNotIn('content/blog/draft.md', names)
         self.assertFalse((destination / 'content').exists())
         for name in names:

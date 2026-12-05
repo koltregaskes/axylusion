@@ -35,6 +35,7 @@
     "sitemap.xml",
     "feed.xml",
     "llms.txt",
+    "news-digests/index.json",
     "news-digests/news-feed-latest.json"
   ],
   "digest_manifest": "news-digests/index.json"
