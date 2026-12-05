@@ -125,7 +125,7 @@ test('an empty match writes a fresh empty feed and a matched item is written', a
     },
   ])
   const bodies = {
-    'https://export.arxiv.org/rss/cs.AI': '<rss version="2.0"><channel><title>cs.AI</title></channel></rss>',
+    'https://export.arxiv.org/api/query?search_query=cat%3Acs.AI&max_results=40&sortBy=submittedDate&sortOrder=descending': '<feed xmlns="http://www.w3.org/2005/Atom"></feed>',
     'https://techcrunch.com/category/artificial-intelligence/feed/': '<rss version="2.0"><channel><item><title>Grok clip</title><link>https://techcrunch.com/2026/10/25/grok/</link><pubDate>Sun, 25 Oct 2026 21:31:16 +0000</pubDate><description>Fetched from the feed.</description></item></channel></rss>',
   }
   const missed = await refreshRoutedFeed({
@@ -136,7 +136,7 @@ test('an empty match writes a fresh empty feed and a matched item is written', a
     fetchImpl: async (url) => ({
       ok: true,
       status: 200,
-      text: async () => url.endsWith('cs.AI') ? bodies[url] : '<rss version="2.0"><channel></channel></rss>',
+      text: async () => new URL(url).hostname === 'export.arxiv.org' ? bodies[url] : '<rss version="2.0"><channel></channel></rss>',
     }),
   })
   assert.deepEqual(missed.failures, [])
@@ -167,6 +167,83 @@ test('an empty match writes a fresh empty feed and a matched item is written', a
   assert.equal(feed.articles[0].summary, 'Fetched from the feed.')
 })
 
+test('arXiv uses the official API, spaces retries, and parses dated Atom entries', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'))
+  t.after(() => fs.rmSync(dir, { recursive: true }))
+  pipeline(dir, [{
+    id: 'arxiv-cs-ai',
+    name: 'arXiv cs.AI',
+    adapter: 'rss',
+    url: 'https://export.arxiv.org/rss/cs.AI',
+    maxItems: 5,
+    tags: ['product_launch'],
+  }])
+  const requests = []
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    now: new Date('2026-10-26T00:10:00Z'),
+    retries: 2,
+    write: false,
+    fetchImpl: async (url, options) => {
+      requests.push({ url: new URL(url), options, time: performance.now() })
+      if (requests.length === 1) return new Response('busy', { status: 429 })
+      return new Response(`<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+        <title>Creative model launch</title>
+        <published>2026-10-25T12:00:00Z</published><updated>2026-10-25T14:00:00Z</updated>
+        <link href="https://arxiv.org/pdf/2610.12345v1" rel="related"/>
+        <link href="https://arxiv.org/abs/2610.12345v1" rel="alternate"/>
+        <summary>Image generation abstract.</summary>
+      </entry></feed>`)
+    },
+  })
+  assert.equal(requests.length, 2)
+  for (const { url, options } of requests) {
+    assert.equal(url.origin + url.pathname, 'https://export.arxiv.org/api/query')
+    assert.deepEqual(Object.fromEntries(url.searchParams), {
+      search_query: 'cat:cs.AI', max_results: '5', sortBy: 'submittedDate', sortOrder: 'descending',
+    })
+    assert.match(options.headers['user-agent'], /^AxyLusionRoutedFeed\/1\.0/)
+    assert.equal(options.headers.accept, 'application/atom+xml')
+  }
+  assert.ok(requests[1].time - requests[0].time >= 3000)
+  assert.deepEqual(result.failures, [])
+  assert.equal(result.feed.article_count, 1)
+  assert.equal(result.feed.articles[0].url, 'https://arxiv.org/abs/2610.12345v1')
+  assert.equal(result.feed.articles[0].date, '2026-10-25T12:00:00.000Z')
+})
+
+test('Hugging Face headlines route creative stories through the Axy Lusion filters', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-feed-'))
+  t.after(() => fs.rmSync(dir, { recursive: true }))
+  pipeline(dir, [{
+    id: 'hugging-face-blog',
+    name: 'Hugging Face Blog',
+    adapter: 'rss',
+    url: 'https://huggingface.co/blog/feed.xml',
+    tags: ['open_source', 'model_release', 'tool_use', 'agentic_framework'],
+  }])
+  const filtersPath = path.join(dir, 'site-filters.json')
+  fs.writeFileSync(filtersPath, JSON.stringify({
+    sites: { [SITE_SLUG]: { ...siteFilter, include_tags: ['image_gen', 'video_gen'], exclude_tags: ['tool_use', 'agentic_framework', 'dataset'] } },
+  }))
+  const item = (title, slug) => `<item><title>${title}</title><link>https://huggingface.co/blog/${slug}</link>
+    <pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate></item>`
+  const result = await refreshRoutedFeed({
+    pipelineDir: dir,
+    now: new Date('2026-10-26T00:10:00Z'),
+    write: false,
+    fetchImpl: async () => new Response(`<rss><channel>
+      ${item('Generate Images with a New Model', 'image-model')}
+      ${item('Generating Videos with a New Model', 'video-model')}
+      ${item('Bringing Video Understanding to Every Device', 'video-understanding')}
+      ${item('An Agentic Approach to Image Generation', 'image-agent')}
+      ${item('A New Dataset for Image Generation', 'image-dataset')}
+    </channel></rss>`),
+  })
+  assert.deepEqual(result.failures, [])
+  assert.deepEqual(result.feed.articles.map(({ matching_tags }) => matching_tags), [['image_gen'], ['video_gen']])
+  assert.deepEqual(result.feed.articles[0].tags, ['open_source', 'model_release', 'image_gen'])
+})
 
 test('html dates come from the enclosing card when the time is before the link', () => {
   const html = `<!DOCTYPE html><html><body>

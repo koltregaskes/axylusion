@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const SITE_SLUG = 'axylusion'
@@ -23,7 +24,25 @@ const FETCH_HEADERS = {
   accept: 'text/html,application/xhtml+xml,application/xml,application/rss+xml,application/json;q=0.9,*/*;q=0.8',
   'accept-language': 'en-US,en;q=0.9',
 }
+const FETCH_TIMEOUT_MS = 20000
 const RETRY_STATUSES = new Set([429, 500, 502, 503, 504])
+const ARXIV_API = 'https://export.arxiv.org/api/query'
+const ARXIV_USER_AGENT = 'AxyLusionRoutedFeed/1.0 (+https://axylusion.com/)'
+const ARXIV_REQUEST_INTERVAL_MS = 3000
+const BLOG_PUBLISHER_TAGS = new Set(['tool_use', 'agentic_framework'])
+const BLOG_HEADLINE_TAGS = [
+  ['image_gen', /\b(?:text[- ]to[- ]image|image generation|generat(?:e|ing) images|diffusers)\b/i],
+  ['video_gen', /\b(?:text[- ]to[- ]video|image[- ]to[- ]video|video (?:generation|diffusion)|generat(?:e|ing) videos)\b/i],
+  ['music_gen', /\b(?:text[- ]to[- ]music|music generation|generat(?:e|ing) music)\b/i],
+  ['voice_synthesis', /\b(?:text[- ]to[- ]speech|speech synthesis|voice (?:generation|cloning))\b/i],
+  ['3d_gen', /\b(?:text[- ]to[- ]3d|image[- ]to[- ]3d|3d (?:asset )?generation)\b/i],
+  ['tool_use', /\b(?:tool[- ]use|tool calling|function calling)\b/i],
+  ['agentic_framework', /\b(?:agents?|agentic|frameworks? for agents?)\b/i],
+  ['evaluation', /\b(?:leaderboards?|benchmarks?|evaluat(?:e|ing|ion))\b/i],
+  ['dataset', /\bdatasets?\b/i],
+  ['training', /\b(?:training|fine[- ]?tuning)\b/i],
+  ['inference', /\binference\b/i],
+]
 const MONTHS = {
   jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
   jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
@@ -371,11 +390,20 @@ function applySiteFilter(items, siteFilter, now) {
 }
 
 function tagEntries(entries, source, importance) {
+  const sourceTags = source.tags || []
+  // These Hugging Face tags describe its broader coverage. Determine them per headline
+  // so the site filter can still exclude agent and tool-use stories.
+  const itemTags = source.id === 'hugging-face-blog'
+    ? (title) => [
+        ...sourceTags.filter((tag) => !BLOG_PUBLISHER_TAGS.has(tag)),
+        ...BLOG_HEADLINE_TAGS.filter(([, pattern]) => pattern.test(title)).map(([tag]) => tag),
+      ]
+    : () => sourceTags
   return entries.map((entry) => ({
     title: entry.title,
     url: entry.url,
     source: source.name,
-    tags: [...(source.tags || [])],
+    tags: [...new Set(itemTags(entry.title))],
     importance,
     date: entry.date,
     summary: (entry.summary || entry.title).slice(0, 700),
@@ -383,21 +411,24 @@ function tagEntries(entries, source, importance) {
   }))
 }
 
-async function fetchText(url, fetchImpl, retries) {
+async function fetchText(url, fetchImpl, retries, arxiv = false) {
   let lastError = 'fetch failed'
   const attempts = Math.max(1, retries)
+  const userAgents = arxiv ? [ARXIV_USER_AGENT] : USER_AGENTS
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    for (const userAgent of USER_AGENTS) {
+    for (const userAgent of userAgents) {
       try {
         const response = await fetchImpl(url, {
-          redirect: 'follow',
-          headers: { ...FETCH_HEADERS, 'user-agent': userAgent },
-          signal: AbortSignal.timeout(20000),
+          redirect: arxiv ? 'error' : 'follow',
+          headers: arxiv
+            ? { accept: 'application/atom+xml', 'user-agent': userAgent }
+            : { ...FETCH_HEADERS, 'user-agent': userAgent },
+          ...(arxiv ? {} : { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }),
         })
         const text = await response.text()
         if (response.ok) return text
         lastError = `HTTP ${response.status}`
-        if (!RETRY_STATUSES.has(response.status) && response.status !== 400) {
+        if (!RETRY_STATUSES.has(response.status) && (arxiv || response.status !== 400)) {
           const failure = new Error(lastError)
           failure.nonRetryable = true
           throw failure
@@ -408,14 +439,32 @@ async function fetchText(url, fetchImpl, retries) {
       }
     }
     if (attempt < attempts) {
-      await new Promise((resolve) => setTimeout(resolve, attempt * 2000))
+      await delay(attempt * 2000)
     }
   }
   throw new Error(lastError)
 }
 
-async function fetchSource(source, fetchImpl, retries) {
+function arxivApiUrl(source) {
+  if (source.adapter !== 'rss') return null
+  const { hostname, pathname } = new URL(source.url)
+  if (!['arxiv.org', 'rss.arxiv.org', 'export.arxiv.org'].includes(hostname)) return null
+  const category = /^\/rss\/([a-z-]+(?:\.[a-z-]+)?)\/?$/i.exec(pathname)?.[1]
+  if (!category) return null
+  const api = new URL(ARXIV_API)
+  api.search = new URLSearchParams({
+    search_query: `cat:${category}`,
+    max_results: String(Math.min(source.maxItems || 40, 100)),
+    sortBy: 'submittedDate',
+    sortOrder: 'descending',
+  })
+  return api.href
+}
+
+async function fetchSource(source, fetchImpl, retries, fetchArxiv) {
   if (!source?.url) throw new Error('source URL is missing')
+  const apiUrl = arxivApiUrl(source)
+  if (apiUrl) return parseRss(await fetchText(apiUrl, fetchArxiv, retries, true), source)
   const body = await fetchText(source.url, fetchImpl, retries)
   if (source.adapter === 'rss') return parseRss(body, source)
   if (source.adapter === 'html') return parseHtml(body, source)
@@ -457,9 +506,17 @@ async function refreshRoutedFeed({
   const failures = []
   const tagged = []
   let successfulSources = 0
+  let nextArxivRequest = 0
+  const fetchArxiv = async (url, options) => {
+    // Sources and retries are fetched sequentially, with at least three seconds between arXiv requests.
+    const remaining = nextArxivRequest - performance.now()
+    if (remaining > 0) await delay(Math.ceil(remaining))
+    nextArxivRequest = performance.now() + ARXIV_REQUEST_INTERVAL_MS
+    return fetchImpl(url, { ...options, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+  }
   for (const source of sources) {
     try {
-      const entries = await fetchSource(source, fetchImpl, retries)
+      const entries = await fetchSource(source, fetchImpl, retries, fetchArxiv)
       successfulSources += 1
       tagged.push(...tagEntries(entries, source, Number(siteFilter.min_importance_score ?? 0)))
       console.log(`${source.id}: fetched ${entries.length} dated entries`)

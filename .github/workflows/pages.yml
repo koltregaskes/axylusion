@@ -59,6 +59,7 @@ jobs:
           test -f index.html
           test -f CNAME
           test -f .well-known/security.txt
+          test -f news-digests/index.json
           test -f news-digests/news-feed-latest.json
 
       - name: Setup Pages
