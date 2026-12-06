@@ -116,7 +116,8 @@
 
     function render() {
       const matching = sortedCards(cards.filter((card) => !card.hidden && matches(card)));
-      matching.forEach((card) => grid.appendChild(card));
+      const visibleCards = matching.slice(0, state.visibleLimit);
+      visibleCards.forEach((card) => grid.appendChild(card));
 
       cards.forEach((card) => {
         card.classList.add("is-collapsed");
@@ -124,7 +125,7 @@
         card.removeAttribute("aria-posinset");
       });
 
-      matching.slice(0, state.visibleLimit).forEach((card, index) => {
+      visibleCards.forEach((card, index) => {
         card.classList.remove("is-collapsed");
         card.setAttribute("aria-setsize", String(matching.length));
         card.setAttribute("aria-posinset", String(index + 1));
@@ -140,18 +141,15 @@
         captionToggle.textContent = state.captions ? "Hide prompt captions" : "Show prompt captions";
       }
 
-      if (moreButton) {
-        moreButton.hidden = matching.length <= state.visibleLimit;
-      }
+      updateGalleryStatus(matching.length, visibleCards.length);
+    }
 
-      if (empty) {
-        empty.classList.toggle("cn-hidden", matching.length > 0);
-      }
-
+    function updateGalleryStatus(total, visible) {
+      if (moreButton) moreButton.hidden = total <= visible;
+      if (empty) empty.classList.toggle("cn-hidden", total > 0);
       if (count) {
-        const visible = Math.min(matching.length, state.visibleLimit);
-        const start = matching.length ? "0001" : "0000";
-        count.textContent = `${start} - ${String(visible).padStart(4, "0")} of ${String(matching.length).padStart(4, "0")}`;
+        const start = visible ? "0001" : "0000";
+        count.textContent = `${start} - ${String(visible).padStart(4, "0")} of ${String(total).padStart(4, "0")}`;
       }
     }
 
@@ -221,7 +219,10 @@
         return;
       }
       card.hidden = true;
-      render();
+      // Keep an outage from automatically requesting every image in the archive.
+      const remaining = cards.filter((candidate) => !candidate.hidden && matches(candidate));
+      const visible = remaining.filter((candidate) => !candidate.classList.contains("is-collapsed")).length;
+      updateGalleryStatus(remaining.length, visible);
     }
 
     grid.addEventListener("error", (event) => {
