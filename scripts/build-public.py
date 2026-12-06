@@ -4,7 +4,7 @@ import os
 import shutil
 from pathlib import Path
 from public_files import ROOT, public_files
-from gallery_media import check_gallery_markup
+from gallery_media import check_gallery_markup, read_gallery_markup
 from seo import public_pages
 
 
@@ -19,7 +19,7 @@ def build(destination, root=ROOT, analytics=False):
     destination = Path(destination).resolve()
     if destination.exists():
         raise ValueError('Output already exists; choose a new directory (nothing deleted)')
-    gallery_count = check_gallery_markup((root / 'gallery.html').read_text(encoding='utf-8'))
+    gallery_count = check_gallery_markup(read_gallery_markup(root / 'gallery.html'))
     tracked = set(public_pages(root)) if analytics else set()
     destination.mkdir(parents=True)
     for name in names:

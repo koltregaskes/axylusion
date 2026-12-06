@@ -91,7 +91,12 @@ async function capturePage(page, path) {
     const galleryData = await page.evaluate(async () => {
       const ids = [];
       const missingItemIdCards = [];
-      const cards = document.querySelectorAll(".cn-gallery-card");
+      const cards = [...document.querySelectorAll(".cn-gallery-card")];
+      const response = await fetch("/data/gallery-archive.json");
+      if (!response.ok) throw new Error("Gallery archive missing from built site");
+      const archive = document.createElement("template");
+      archive.innerHTML = (await response.json()).join("");
+      cards.push(...archive.content.querySelectorAll(".cn-gallery-card"));
       for (const card of cards) {
         const itemId = (card.getAttribute("data-item-id") || "").trim().toLowerCase();
         if (itemId) {

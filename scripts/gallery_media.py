@@ -1,4 +1,5 @@
 """Resolve published gallery media and the homepage's checked-in derivatives."""
+import json
 import re
 from urllib.parse import urlsplit
 
@@ -54,6 +55,11 @@ def homepage_thumbnail(item, hero=False):
     widths = (320, 640, 960, 1440) if hero else (320, 640)
     return {"src": f"{base}-640.webp",
             "srcset": ", ".join(f"{base}-{width}.webp {width}w" for width in widths)}
+
+
+def read_gallery_markup(path):
+    archive = path.parent / "data" / "gallery-archive.json"
+    return path.read_text(encoding="utf-8") + "".join(json.loads(archive.read_text(encoding="utf-8")))
 
 
 def check_gallery_markup(html):
