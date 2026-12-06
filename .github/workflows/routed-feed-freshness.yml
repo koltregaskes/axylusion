@@ -1,11 +1,8 @@
-name: Routed feed freshness
+name: Central news RSS freshness
 
 on:
   workflow_dispatch:
   schedule:
-    # 06:30 UTC every day. Fails once news-digests/news-feed-latest.json or its newest
-    # item is 1 day old. No public feed URL exists, so this job does not
-    # download or invent articles.
     - cron: '30 6 * * *'
 
 permissions:
@@ -15,8 +12,8 @@ jobs:
   freshness:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Warn when the routed feed was not replaced
-        run: node scripts/check-routed-feed-freshness.mjs
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python scripts/check-news-rss-freshness.py

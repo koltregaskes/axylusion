@@ -69,7 +69,7 @@ class PrivacyTests(unittest.TestCase):
         self.assertIn('cdn.example', errors)
 
     def test_new_runtime_json_media_is_rejected(self):
-        path = self.root / 'news-digests/news-feed-latest.json'
+        path = self.root / 'news-digests/index.json'
         path.write_text('{"articles": [{"image": "https://media.example/a.png"}]}', encoding='utf-8')
         self.assertTrue(any('media.example' in error for error in inventory(self.root)[1]))
 
