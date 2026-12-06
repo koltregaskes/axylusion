@@ -37,6 +37,11 @@ stable URLs and publication dates come from the digest, never build time.
 `--check` fails CI if tracked output has gone stale. The refresh pipeline runs
 the generator after rendering, and both HTML renderers use the same metadata.
 
+The Mac publisher copies digests from the central news export at
+`~/Repos/websites/_pipeline-output/axylusion/news-digests/`. The news page
+and RSS use the same digest index. The scheduled RSS freshness check checks
+the latest indexed issue against the site's 36-hour publishing interval.
+
 The gallery image sitemap uses durable image URLs already recorded in the site.
 Midjourney URLs excluded by the renderer are excluded from the sitemap too.
 The default social card is `images/social-default.png`, a real 1200x630 PNG.
@@ -171,8 +176,30 @@ After changing the curated images in `data/homepage-gallery.json`, run
 `python3 scripts/generate-homepage-thumbnails.py` with curl and FFmpeg installed.
 Commit the WebP files for the new selection and rerender with
 `python3 scripts/render-cinematic-site.py --page home`. GitHub Pages serves
-these derivatives from its allowlisted artifact. The gallery uses the public
-R2 originals with the provider URL as a fallback.
+these derivatives from its allowlisted artifact.
+
+The gallery uses 400 and 800 px WebP thumbnails in the existing R2 bucket.
+Before merging a change that introduces gallery IDs, run this from the repository
+root with FFmpeg, curl and a current boto3 installed. Use the existing
+`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and optional
+`R2_BUCKET_NAME` from the [R2 setup](scripts/SETUP-R2.md).
+
+```bash
+python3 scripts/generate-gallery-thumbnails.py --upload
+```
+
+Use `--dry-run` in place of `--upload` to list planned keys offline. Upload
+mode lists existing keys and creates missing derivatives only. Rerunning after a
+partial failure skips completed objects. Resolve failed items before merging.
+
+Gallery cards link to the full-size image. An automatic fallback uses the
+original only after a readable HTTP 404 for the selected thumbnail. The public R2
+thumbnail endpoint must expose CORS on missing-object HEAD responses to
+`https://axylusion.com` (and `https://www.axylusion.com` if served there).
+Verify that a HEAD with the site’s `Origin` header returns both 404 and
+`Access-Control-Allow-Origin`. The current `r2.dev` endpoint omits that
+header on missing keys, so those cards show a gradient and keep the full-size link.
+See [Cloudflare’s public bucket CORS guide](https://developers.cloudflare.com/r2/buckets/cors/).
 
 For substantive edits to an indexable page, update its date in
 `data/sitemap-lastmod.json`, then run `python3 scripts/build-seo.py`. The

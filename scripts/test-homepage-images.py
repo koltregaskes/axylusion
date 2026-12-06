@@ -5,7 +5,7 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from gallery_media import check_gallery_markup, gallery_sources, homepage_thumbnail
+from gallery_media import check_gallery_markup, gallery_sources, homepage_thumbnail, read_gallery_markup
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("renderer", ROOT / "scripts/render-cinematic-site.py")
@@ -57,11 +57,19 @@ class HomepageMediaTests(unittest.TestCase):
         self.assertEqual(rendered, (ROOT / "index.html").read_text(encoding="utf-8"))
 
 
+    def test_every_gallery_card_uses_thumbnail_urls(self):
+        gallery_path = ROOT / "gallery.html"
+        gallery = read_gallery_markup(gallery_path)
+        items = renderer.load_gallery_for_render()
+        self.assertEqual(check_gallery_markup(gallery), sum(bool(gallery_sources(item)) for item in items))
+        html, archive = renderer.render_gallery(items)
+        self.assertEqual(gallery, renderer.clean_page(html) + "".join(archive))
+        with self.assertRaisesRegex(ValueError, "both thumbnail widths"):
+            check_gallery_markup(gallery.replace('class="cn-frame__img" src="https://pub-', 'class="cn-frame__img" src="https://other-', 1))
+
     def test_gallery_cards_require_media(self):
-        gallery = (ROOT / "gallery.html").read_text(encoding="utf-8")
-        self.assertGreater(check_gallery_markup(gallery), 0)
         with self.assertRaisesRegex(ValueError, "no usable image"):
-            check_gallery_markup('<article class="cn-gallery-card" id="broken"><img src=""></article>')
+            check_gallery_markup('<article class="cn-gallery-card" id="broken"></article>')
         self.assertEqual(gallery_sources({"cdn_url": "javascript:alert(1)"}), ())
         self.assertEqual(gallery_sources({"cdn_url": "https://example.com/image.png"}),
                          ("https://example.com/image.png",))

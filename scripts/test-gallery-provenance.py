@@ -5,6 +5,8 @@ import re
 import unittest
 from html.parser import HTMLParser
 
+from gallery_media import read_gallery_markup
+
 from provenance import (CREATOR, COPYRIGHT_NOTICE, PRODUCTION, PROMPT_NOT_LOGGED,
                         RIGHTS_NOTE, credit_text, provenance_fields)
 from seo import ROOT, RenderedImages, enhance_html, rendered_image_objects
@@ -148,7 +150,7 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(renderer.prompt_for(item), PROMPT_NOT_LOGGED)
         # The imported name repeats the headline, so it must not become alt text.
         self.assertEqual(renderer.image_alt(item), "AI-generated artwork")
-        text = (ROOT / "gallery.html").read_text(encoding="utf-8")
+        text = read_gallery_markup(ROOT / "gallery.html")
         card = re.search(r'<article[^>]*id="frame-f1410".*?</article>', text, re.S)[0]
         self.assertIn('data-search="prompt not logged ', card)
         self.assertIn(f'<span class="cn-frame__cap-text">{PROMPT_NOT_LOGGED}</span>', card)

@@ -17,6 +17,7 @@
     "blog.html",
     "contact.html",
     "gallery.html",
+    "data/gallery-archive.json",
     "index.html",
     "music.html",
     "news.html",
@@ -25,9 +26,17 @@
     "tools.html",
     "videos.html",
     "cinematic.css",
+    "fonts/fonts.css",
+    "fonts/jetbrains-mono-OFL.txt",
+    "fonts/jetbrains-mono.woff2",
+    "fonts/outfit-OFL.txt",
+    "fonts/outfit.woff2",
+    "fonts/plus-jakarta-sans-OFL.txt",
+    "fonts/plus-jakarta-sans.woff2",
     "styles.css",
     "cross-site-nav.js",
     "scripts/cinematic.js",
+    "scripts/gallery.js",
     "scripts/tools-directory.js",
     "favicon.svg",
     "images/social-default.png",
@@ -36,8 +45,7 @@
     "sitemap.xml",
     "feed.xml",
     "llms.txt",
-    "news-digests/index.json",
-    "news-digests/news-feed-latest.json"
+    "news-digests/index.json"
   ],
   "digest_manifest": "news-digests/index.json"
 }

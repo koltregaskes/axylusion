@@ -11,12 +11,6 @@ on:
   push:
     branches: ["main"]
   workflow_dispatch:
-  # Feed refreshes push with GITHUB_TOKEN, which does not start push-triggered
-  # workflows, so deploy when the refresh workflow finishes on main.
-  workflow_run:
-    workflows: ["Refresh routed feed"]
-    types: [completed]
-    branches: ["main"]
 
 permissions:
   contents: read
@@ -27,9 +21,6 @@ concurrency:
 
 jobs:
   build:
-    # A refresh that commits partial coverage still fails on purpose, after its
-    # push, so deploy on failure too; main is always a safe source to rebuild.
-    if: github.event_name != 'workflow_run' || contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -62,7 +53,6 @@ jobs:
           test -f CNAME
           test -f .well-known/security.txt
           test -f news-digests/index.json
-          test -f news-digests/news-feed-latest.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

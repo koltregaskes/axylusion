@@ -86,14 +86,13 @@ function digestRow(day, title) {
   return row
 }
 
-async function page(feed) {
+function page(dates) {
   const list = createElement('section')
   list.dataset.newsList = '1'
   const head = createElement('div')
   head.classList.add('cn-digests__head')
   list.appendChild(head)
-  list.appendChild(digestRow('2026-10-25', 'Newer archive story'))
-  list.appendChild(digestRow('2026-10-24', 'Older archive story'))
+  for (const day of dates) list.appendChild(digestRow(day, "Archive story"));
   const search = createElement('input')
   search.dataset.newsSearch = '1'
   const day = createElement('button')
@@ -123,10 +122,7 @@ async function page(feed) {
   const context = {
     document,
     console,
-    fetch: async () => ({
-      ok: true,
-      json: async () => feed,
-    }),
+    fetch() { throw new Error("News filters must use only the rendered central digests"); },
     URL,
     setTimeout,
   }
@@ -136,46 +132,17 @@ async function page(feed) {
     context,
   )
   document.listeners.DOMContentLoaded()
-  for (let step = 0; step < 10; step += 1) await Promise.resolve()
   return { list, day }
 }
 
-test('routed rows join the archive in date order and the newest row anchors the filter', async () => {
-  const { list, day } = await page({
-    site: 'Axy Lusion',
-    articles: [{
-      title: 'Older routed story',
-      url: 'https://example.com/older-routed',
-      date: '2026-10-23T12:00:00.000Z',
-      tags: ['product_launch'],
-    }],
-  })
-  const dates = list.querySelectorAll('[data-digest-date]').map((row) => row.dataset.digestDate)
-  assert.deepEqual(dates, ['2026-10-25', '2026-10-24', '2026-10-23'])
+test("the issue-day filter uses the newest central digest, even if it is not the first row", () => {
+  const dates = ["2026-10-25", "2026-10-24", "2026-10-26"];
+  const { list, day } = page(dates);
+  assert.deepEqual(list.querySelectorAll("[data-digest-date]").map((row) => row.dataset.digestDate), dates);
 
-  day.listeners.click()
-  const visible = list.querySelectorAll('[data-digest-date]')
-    .filter((row) => !row.classList.contains('is-hidden'))
-    .map((row) => row.dataset.digestDate)
-  assert.deepEqual(visible, ['2026-10-25'])
-})
-
-test('a newer routed row becomes the filter anchor instead of the first archive row', async () => {
-  const { list, day } = await page({
-    site: 'Axy Lusion',
-    articles: [{
-      title: 'Newer routed story',
-      url: 'https://example.com/newer-routed',
-      date: '2026-10-26T12:00:00.000Z',
-      tags: ['product_launch'],
-    }],
-  })
-  const dates = list.querySelectorAll('[data-digest-date]').map((row) => row.dataset.digestDate)
-  assert.deepEqual(dates, ['2026-10-26', '2026-10-25', '2026-10-24'])
-
-  day.listeners.click()
-  const visible = list.querySelectorAll('[data-digest-date]')
-    .filter((row) => !row.classList.contains('is-hidden'))
-    .map((row) => row.dataset.digestDate)
-  assert.deepEqual(visible, ['2026-10-26'])
-})
+  day.listeners.click();
+  const visible = list.querySelectorAll("[data-digest-date]")
+    .filter((row) => !row.classList.contains("is-hidden"))
+    .map((row) => row.dataset.digestDate);
+  assert.deepEqual(visible, ["2026-10-26"]);
+});

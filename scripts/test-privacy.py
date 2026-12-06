@@ -32,7 +32,7 @@ class PrivacyTests(unittest.TestCase):
     def test_current_tree(self):
         hosts, errors = inventory(self.root)
         self.assertEqual(errors, [])
-        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev', 'cdn.midjourney.com'})
+        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev'})
 
     def test_generated_notice_is_current(self):
         spec = importlib.util.spec_from_file_location('cinematic_privacy', ROOT / 'scripts/render-cinematic-site.py')
@@ -69,8 +69,10 @@ class PrivacyTests(unittest.TestCase):
         self.assertIn('cdn.example', errors)
 
     def test_new_runtime_json_media_is_rejected(self):
-        path = self.root / 'news-digests/news-feed-latest.json'
-        path.write_text('{"articles": [{"image": "https://media.example/a.png"}]}', encoding='utf-8')
+        path = self.root / 'news-digests/index.json'
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["articles"] = [{"image": "https://media.example/a.png"}]
+        path.write_text(json.dumps(manifest), encoding="utf-8")
         self.assertTrue(any('media.example' in error for error in inventory(self.root)[1]))
 
     def test_new_storage_is_rejected(self):

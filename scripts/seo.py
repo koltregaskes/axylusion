@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from functools import cache
 from provenance import image_object
-from gallery_media import gallery_sources, homepage_thumbnail
+from gallery_media import gallery_sources, gallery_thumbnail, homepage_thumbnail
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://axylusion.com"
@@ -82,8 +82,10 @@ def rendered_image_objects(text, relative):
             continue
         if relative == "index.html":
             candidate = homepage_thumbnail(item)["src"]
+        elif gallery_sources(item):
+            candidate = gallery_thumbnail(item["id"])["src"]
         else:
-            candidate = next(iter(gallery_sources(item)), "")
+            continue
         url = urljoin(DOMAIN + "/", candidate)
         if url in sources:
             result[url] = image_object(item, url)
@@ -149,4 +151,4 @@ def enhance_html(text, relative):
     payload = {"@context": "https://schema.org", "@graph": list(unique.values())}
     tags.append(f'<script type="application/ld+json" nonce="{NONCE}">{json.dumps(payload, ensure_ascii=True).replace("<", chr(92) + "u003c")}</script>')
     block = "\n  <!-- SEO:start -->\n  " + "\n  ".join(tags) + "\n  <!-- SEO:end -->\n"
-    return apply_csp(text.replace("</head>", block + "</head>"))
+    return apply_csp(text.replace("</head>", block + "</head>"), relative)
