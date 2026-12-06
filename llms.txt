@@ -33,6 +33,7 @@ A creative AI portfolio showcasing work made with Midjourney, Suno, Runway, Klin
 - [About | Axy Lusion](https://axylusion.com/about.html)
 - [Welcome to Axy Lusion | Blog](https://axylusion.com/blog-welcome.html)
 - [Blog | Axy Lusion](https://axylusion.com/blog.html)
+- [Contact | Axy Lusion](https://axylusion.com/contact.html)
 - [Gallery | Axy Lusion](https://axylusion.com/gallery.html)
 - [Axy Lusion | AI Art, Video and Music](https://axylusion.com/)
 - [Music | Axy Lusion](https://axylusion.com/music.html)

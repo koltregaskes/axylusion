@@ -4,8 +4,8 @@ from site_config import ROOT, contact_link
 stale=[]
 for p in [*ROOT.glob("*.html"), *(ROOT / "a-list").glob("*.html")]:
     original=p.read_text(encoding="utf-8")
-    text=re.sub(r'<a href="mailto:[^"<>]*">[^<>]*</a>', '', original)
-    text=re.sub(r'(<(?:span|p)>Contact</(?:span|p)>)', lambda m:m[0]+contact_link(), text)
+    text=re.sub(r'(<(?:span|p)>Contact</(?:span|p)>)(?:<a href="mailto:[^"<>]*">[^<>]*</a>)?',
+                lambda match: match[1]+contact_link(), original)
     if text != original:
         stale.append(p.name)
         if "--check" not in sys.argv: p.write_text(text,encoding="utf-8")

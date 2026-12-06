@@ -14,13 +14,15 @@
 
   // Keep the gradient visible if an archive image becomes unavailable.
   document.addEventListener("error", (event) => {
-    if (event.target.matches?.(".cn-frame__img")) event.target.hidden = true;
+    if (event.target.matches?.(".cn-frame__img") && !event.target.closest(".cn-gallery-card")) {
+      event.target.hidden = true;
+    }
   }, true);
 
   function setupHero() {
-    const bg = $("[data-hero-bg]");
+    const image = $(".cn-hero__img");
     const strip = $("[data-hero-strip]");
-    if (!bg || !strip) return;
+    if (!image || !strip) return;
 
     let items = [];
     try {
@@ -39,7 +41,8 @@
       button.addEventListener("click", () => {
         const item = items[Number(button.dataset.heroIndex)];
         if (!item) return;
-        bg.setAttribute("style", item.style || "");
+        image.srcset = item.image.srcset;
+        image.src = item.image.src;
         if (ref) ref.textContent = item.ref || "";
         if (date) date.textContent = item.date || "";
         if (prompt) prompt.textContent = `"${item.prompt || ""}"`;
@@ -112,7 +115,7 @@
     }
 
     function render() {
-      const matching = sortedCards(cards.filter(matches));
+      const matching = sortedCards(cards.filter((card) => !card.hidden && matches(card)));
       matching.forEach((card) => grid.appendChild(card));
 
       cards.forEach((card) => {
@@ -208,6 +211,25 @@
     });
 
     resetButtons.forEach((button) => button.addEventListener("click", reset));
+    function handleMediaError(image) {
+      const card = image.closest(".cn-gallery-card");
+      if (!card || card.hidden) return;
+      const fallback = image.dataset.mediaFallback;
+      if (fallback) {
+        delete image.dataset.mediaFallback;
+        image.src = fallback;
+        return;
+      }
+      card.hidden = true;
+      render();
+    }
+
+    grid.addEventListener("error", (event) => {
+      if (event.target.matches?.(".cn-frame__img")) handleMediaError(event.target);
+    }, true);
+    $$(".cn-frame__img", grid).forEach((image) => {
+      if (image.complete && !image.naturalWidth) handleMediaError(image);
+    });
     render();
   }
 
@@ -369,8 +391,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const fonts = $("link[data-home-fonts]");
+    if (fonts) fonts.media = "all";
     $$(".cn-frame__img").forEach((img) => {
-      if (img.complete && !img.naturalWidth) img.hidden = true;
+      if (img.complete && !img.naturalWidth && !img.closest(".cn-gallery-card")) img.hidden = true;
     });
     setupHero();
     setupGalleryKeyboardFocus();

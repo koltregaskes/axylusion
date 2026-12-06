@@ -26027,29 +26027,53 @@ let currentModalIndex = -1;
 let filteredItems = [];
 let currentPage = 1;
 const ITEMS_PER_PAGE = 30;
-const LAUNCH_MEDIA_PLACEHOLDER = 'images/media-hosting-pending.svg';
+const R2_GALLERY = 'https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev/gallery';
+const GALLERY_UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
-function isFragileProviderMediaUrl(value) {
+function validMedia(value) {
+    if (typeof value !== 'string' || !/^(https:\/\/|\.?\.?\/|images\/)/i.test(value)) return '';
     try {
-        return new URL(value, window.location.href).hostname === 'cdn.midjourney.com';
+        const url = new URL(value, window.location.href);
+        return ['https:', 'file:'].includes(url.protocol) ||
+            (url.protocol === 'http:' && url.origin === window.location.origin) ? url.href : '';
     } catch {
-        return false;
+        return '';
     }
 }
 
-function getLaunchMediaUrl(item) {
-    const mediaUrl = item?.cdn_url || '';
-    return isFragileProviderMediaUrl(mediaUrl) ? LAUNCH_MEDIA_PLACEHOLDER : mediaUrl;
+function imageSources(item) {
+    const r2 = validMedia(item.r2_url) ||
+        (GALLERY_UUID.test(item.id) ? `${R2_GALLERY}/${item.id.toLowerCase()}.png` : '');
+    return [...new Set([r2, validMedia(item.cdn_url), validMedia(item.src)].filter(Boolean))];
 }
 
-function getLaunchMediaClass(item) {
-    return isFragileProviderMediaUrl(item?.cdn_url) ? ' launch-media-deferred' : '';
+function cardSources(item) {
+    if (item.media_status === 'unavailable') return [];
+    if (item.type === 'video' || item.type === 'music') {
+        const thumbnail = validMedia(item.thumbnail_url);
+        return thumbnail ? [thumbnail] : [];
+    }
+    return imageSources(item);
 }
 
-function getLaunchMediaStatus(item) {
-    return isFragileProviderMediaUrl(item?.cdn_url)
-        ? '<span class="media-migration-label">Media migration pending</span>'
-        : '';
+function escapeMarkup(value) {
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+}
+
+function setGalleryImage(image, sources, onFailure) {
+    let next = 0;
+    const loadNext = () => {
+        if (next === sources.length) {
+            image.removeEventListener('error', loadNext);
+            onFailure();
+            return;
+        }
+        image.src = sources[next++];
+    };
+    image.addEventListener('error', loadNext);
+    loadNext();
 }
 
 // DOM elements
@@ -26130,6 +26154,7 @@ async function loadData() {
         console.log('Using embedded data (local mode)');
         items = embeddedData.items;
     }
+    items = items.filter(item => cardSources(item).length);
     // Sort by date descending (newest first)
     items.sort((a, b) => new Date(b.created) - new Date(a.created));
 
@@ -26300,51 +26325,21 @@ function renderGallery() {
 
     gallery.innerHTML = paginatedItems.map((item, localIndex) => {
         const index = pageStartIndex + localIndex;
-        let mediaHtml = '';
-        let badgeHtml = '';
-        let overlayHtml = '';
-
-        if (item.type === 'video') {
-            // For videos, use thumbnail_url if provided, otherwise show placeholder
-            if (item.thumbnail_url) {
-                mediaHtml = `<img src="${item.thumbnail_url}" alt="" loading="lazy">`;
-            } else {
-                // Video placeholder with play icon
-                mediaHtml = '<div class="video-placeholder"></div>';
-            }
-            badgeHtml = '<div class="video-play-icon"></div>';
-        } else if (item.type === 'music') {
-            // For music, use thumbnail_url if available, otherwise placeholder
-            if (item.thumbnail_url) {
-                mediaHtml = `<img src="${item.thumbnail_url}" alt="" loading="lazy">`;
-            } else {
-                mediaHtml = '<div class="music-placeholder">&#127925;</div>';
-            }
-            badgeHtml = '<span class="type-badge music">music</span>';
-        } else {
-            mediaHtml = `${getLaunchMediaStatus(item)}<img src="${getLaunchMediaUrl(item)}" alt="" class="${getLaunchMediaClass(item).trim()}" loading="lazy" onerror="this.onerror=null;this.src='${LAUNCH_MEDIA_PLACEHOLDER}';this.classList.add('launch-media-deferred');this.closest('.gallery-item')?.classList.add('launch-media-deferred')">`;
-        }
-
-        overlayHtml = `
-            <div class="overlay">
-                <div class="title">${item.name}</div>
-            </div>
-        `;
-
+        const badge = item.type === 'video' ? '<div class="video-play-icon"></div>'
+            : item.type === 'music' ? '<span class="type-badge music">music</span>' : '';
         return `
-        <div class="gallery-item${getLaunchMediaClass(item)}" data-id="${item.id}" data-index="${index}">
-            ${badgeHtml}
-            ${mediaHtml}
-            ${overlayHtml}
-        </div>
-    `}).join('');
+        <div class="gallery-item" data-id="${escapeMarkup(item.id)}" data-index="${index}">
+            ${badge}
+            <img alt="${escapeMarkup(item.name)}" loading="lazy">
+            <div class="overlay"><div class="title">${escapeMarkup(item.name)}</div></div>
+        </div>`;
+    }).join('');
 
-    // Add click handlers
-    gallery.querySelectorAll('.gallery-item').forEach(el => {
-        el.addEventListener('click', () => {
-            const index = parseInt(el.dataset.index);
-            openModal(filteredItems[index], index);
-        });
+    gallery.querySelectorAll('.gallery-item').forEach(card => {
+        const index = Number(card.dataset.index);
+        const item = filteredItems[index];
+        setGalleryImage(card.querySelector('img'), cardSources(item), () => card.remove());
+        card.addEventListener('click', () => openModal(item, index));
     });
 
     // Render pagination
@@ -26378,7 +26373,10 @@ function openModal(item, index, pushHistory = true) {
             modalMedia.innerHTML = `<audio src="${item.cdn_url}" controls autoplay></audio>`;
         }
     } else {
-        modalMedia.innerHTML = `${getLaunchMediaStatus(item)}<img src="${getLaunchMediaUrl(item)}" alt="" class="${getLaunchMediaClass(item).trim()}" onerror="this.onerror=null;this.src='${LAUNCH_MEDIA_PLACEHOLDER}';this.classList.add('launch-media-deferred')">`;
+        const image = document.createElement('img');
+        image.alt = item.name || '';
+        modalMedia.replaceChildren(image);
+        setGalleryImage(image, imageSources(item), () => image.remove());
     }
     if (modalDate) modalDate.textContent = item.created || '';
 

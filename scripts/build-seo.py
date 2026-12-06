@@ -3,10 +3,11 @@
 import argparse
 import difflib
 import importlib.util
+import json
 import re
 from html import unescape
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from urllib.parse import urljoin
 
@@ -39,27 +40,41 @@ def outputs():
     images = list(dict.fromkeys(gallery_images().values()))
     if len(images) > 1000:
         raise ValueError("Gallery exceeds 1,000 images: split the gallery into crawlable pages before expanding its image sitemap.")
-    for p in pages:
-        relative = p.relative_to(ROOT).as_posix()
-        entry = ET.SubElement(sitemap, f"{{{SM}}}url")
-        ET.SubElement(entry, f"{{{SM}}}loc").text = canonical(relative)
-        if relative == "gallery.html":
-            for image in images:
-                ET.SubElement(ET.SubElement(entry, f"{{{IM}}}image"), f"{{{IM}}}loc").text = image
-    result[ROOT / "sitemap.xml"] = xml(sitemap)
     spec = importlib.util.spec_from_file_location("cinematic", ROOT / "scripts/render-cinematic-site.py")
     renderer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(renderer)
     digests = renderer.load_digests(limit=50)
+    latest_digest = max((digest["date"] for digest in digests), default="")
+    modified = json.loads((ROOT / "data/sitemap-lastmod.json").read_text(encoding="utf-8"))
+    for p in pages:
+        relative = p.relative_to(ROOT).as_posix()
+        entry = ET.SubElement(sitemap, f"{{{SM}}}url")
+        ET.SubElement(entry, f"{{{SM}}}loc").text = canonical(relative)
+        content_date = modified[relative]
+        if relative == "news.html":
+            content_date = max(content_date, latest_digest)
+        if relative in ("index.html", "gallery.html"):
+            payload = "homepage-gallery.json" if relative == "index.html" else "gallery.json"
+            items = json.loads((ROOT / "data" / payload).read_text(encoding="utf-8"))["items"]
+            content_date = max([content_date] + [str(item.get("created", ""))[:10] for item in items
+                                                 if item.get("media_status") != "unavailable"])
+        ET.SubElement(entry, f"{{{SM}}}lastmod").text = date.fromisoformat(content_date).isoformat()
+        if relative == "gallery.html":
+            for image in images:
+                ET.SubElement(ET.SubElement(entry, f"{{{IM}}}image"), f"{{{IM}}}loc").text = image
+    result[ROOT / "sitemap.xml"] = xml(sitemap)
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     for name, value in (("title", "Axy Lusion news and digests"), ("link", DOMAIN + "/news.html"),
                         ("description", "Creative AI news: image, video, music, audio and tools."), ("language", "en-gb")):
         ET.SubElement(channel, name).text = value
     ET.SubElement(channel, f"{{{ATOM}}}link", {"href": DOMAIN + "/feed.xml", "rel": "self", "type": "application/rss+xml"})
+    if latest_digest:
+        last_build = format_datetime(datetime.fromisoformat(latest_digest).replace(tzinfo=timezone.utc))
+        ET.SubElement(channel, "lastBuildDate").text = last_build
     seen = set()
     for digest in digests:
-        date = format_datetime(datetime.fromisoformat(digest["date"]).replace(tzinfo=timezone.utc))
+        pub_date = format_datetime(datetime.fromisoformat(digest["date"]).replace(tzinfo=timezone.utc))
         digest_url = urljoin(DOMAIN + "/news-digests/", digest["slug"])
         entries = [("Creative AI digest: " + digest["date"], digest_url,
                     "\n".join(story["title"] + ": " + story["href"] for story in digest["stories"]), "Digest")]
@@ -69,7 +84,7 @@ def outputs():
                 continue
             seen.add(link)
             item = ET.SubElement(channel, "item")
-            for name, value in (("title", title), ("link", link), ("pubDate", date), ("description", description), ("category", category)):
+            for name, value in (("title", title), ("link", link), ("pubDate", pub_date), ("description", description), ("category", category)):
                 ET.SubElement(item, name).text = value
             ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = link
     result[ROOT / "feed.xml"] = xml(rss)

@@ -3,6 +3,21 @@
  * Injects sibling links plus a standalone Elusion Works estate line.
  */
 (function () {
+  const menuButton = document.querySelector('[data-site-menu-button]');
+  if (menuButton) {
+    const menu = document.getElementById(menuButton.getAttribute('aria-controls'));
+    const setOpen = (open) => menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.addEventListener('click', () => {
+      setOpen(menuButton.getAttribute('aria-expanded') === 'false');
+    });
+    menu.parentElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menuButton.focus();
+      }
+    });
+  }
+
   const currentHost = window.location.hostname.replace(/^www\./, '');
   const currentPathParts = window.location.pathname.split('/').filter(Boolean);
   const currentRouteKey = currentHost === 'koltregaskes.github.io'
@@ -56,7 +71,7 @@
     align-items: center;
     gap: 0.45rem;
     padding: 0.95rem 1rem;
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     border-top: 1px solid rgba(128,128,128,0.15);
     background: rgba(0,0,0,0.02);
     font-family: -apple-system, system-ui, sans-serif;
@@ -91,7 +106,7 @@
       opacity: 1;
       text-decoration: underline;
       text-underline-offset: 0.16em;
-      min-height: 24px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       transition: opacity 0.15s;
@@ -108,7 +123,7 @@
 
   const estateLine = document.createElement('div');
   estateLine.style.cssText = 'opacity: 0.85; text-align: center;';
-  estateLine.innerHTML = 'Part of the <a href="https://elusionworks.com" style="color: inherit; text-decoration: underline; text-underline-offset: 0.16em;">Elusion Works</a> web estate.';
+  estateLine.innerHTML = 'Part of the <a href="https://elusionworks.com" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.16em;">Elusion Works</a> web estate.';
 
   shell.append(linksRow, estateLine);
   document.body.appendChild(shell);
