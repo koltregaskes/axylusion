@@ -7,6 +7,57 @@
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Creative AI digest: 2026-12-06</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-06.md</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>8 more iPhone Duo apps that put its foldable screen to good use: https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/
+Image Generation: https://docs.grok.com/developers/tools/image-generation
+Video Generation: https://docs.grok.com/developers/model-capabilities/video/generation
+Image Generation: https://docs.grok.com/developers/model-capabilities/images/generation</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-06.md</guid>
+    </item>
+    <item>
+      <title>8 more iPhone Duo apps that put its foldable screen to good use</title>
+      <link>https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TechCrunch AI</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/</guid>
+    </item>
+    <item>
+      <title>Image Generation</title>
+      <link>https://docs.grok.com/developers/tools/image-generation</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>xAI API release notes</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://docs.grok.com/developers/tools/image-generation</guid>
+    </item>
+    <item>
+      <title>Video Generation</title>
+      <link>https://docs.grok.com/developers/model-capabilities/video/generation</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>xAI API release notes</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://docs.grok.com/developers/model-capabilities/video/generation</guid>
+    </item>
+    <item>
+      <title>Image Generation</title>
+      <link>https://docs.grok.com/developers/model-capabilities/images/generation</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>xAI API release notes</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://docs.grok.com/developers/model-capabilities/images/generation</guid>
+    </item>
+    <item>
+      <title>Creative AI digest: 2026-12-05</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-05.md</link>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <description>8 more iPhone Duo apps that put its foldable screen to good use: https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-05.md</guid>
+    </item>
+    <item>
       <title>Creative AI digest: 2026-12-04</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-04.md</link>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
@@ -1083,59 +1134,6 @@ YouTube Will Let Viewers Create AI Video Feeds From Written Requests: https://su
       <description>Superpower Daily</description>
       <category>Video</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/youtube-will-let-viewers-create-ai-video-feeds-from-written-requests</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-23</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-23.md</link>
-      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-      <description>TBC Brings Rat-Brain Video AI to Select AWS Customers: https://superpowerdaily.com/posts/tbc-brings-rat-brain-video-ai-to-select-aws-customers
-Google Adds Seven Languages to AI Ad Guidance, Plans Unified Search Ads Report: https://superpowerdaily.com/posts/google-adds-seven-languages-to-ai-ad-guidance-plans-unified-search-ads-report
-YouTube Adds AI Video Feedback and Thumbnail Testing to Studio: https://superpowerdaily.com/posts/youtube-adds-ai-video-feedback-and-thumbnail-testing-to-studio
-YouTube Will Let Viewers Create AI Video Feeds From Written Requests: https://superpowerdaily.com/posts/youtube-will-let-viewers-create-ai-video-feeds-from-written-requests</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-23.md</guid>
-    </item>
-    <item>
-      <title>TBC Brings Rat-Brain Video AI to Select AWS Customers</title>
-      <link>https://superpowerdaily.com/posts/tbc-brings-rat-brain-video-ai-to-select-aws-customers</link>
-      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/tbc-brings-rat-brain-video-ai-to-select-aws-customers</guid>
-    </item>
-    <item>
-      <title>Google Adds Seven Languages to AI Ad Guidance, Plans Unified Search Ads Report</title>
-      <link>https://superpowerdaily.com/posts/google-adds-seven-languages-to-ai-ad-guidance-plans-unified-search-ads-report</link>
-      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/google-adds-seven-languages-to-ai-ad-guidance-plans-unified-search-ads-report</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-22</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-22.md</link>
-      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Tencent Releases Hy Image 3.5 Preview With Multi-Round Editing and 4K Output: https://superpowerdaily.com/posts/tencent-releases-hy-image-3-5-preview-with-multi-round-editing-and-4k-output
-TBC Brings Rat-Brain Video AI to Select AWS Customers: https://superpowerdaily.com/posts/tbc-brings-rat-brain-video-ai-to-select-aws-customers
-WIRED Review Finds Memory Limits Apple’s M6 Mac Mini for AI Agents: https://superpowerdaily.com/posts/wired-review-finds-memory-limits-apple-s-m6-mac-mini-for-ai-agents</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-22.md</guid>
-    </item>
-    <item>
-      <title>Tencent Releases Hy Image 3.5 Preview With Multi-Round Editing and 4K Output</title>
-      <link>https://superpowerdaily.com/posts/tencent-releases-hy-image-3-5-preview-with-multi-round-editing-and-4k-output</link>
-      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/tencent-releases-hy-image-3-5-preview-with-multi-round-editing-and-4k-output</guid>
-    </item>
-    <item>
-      <title>WIRED Review Finds Memory Limits Apple’s M6 Mac Mini for AI Agents</title>
-      <link>https://superpowerdaily.com/posts/wired-review-finds-memory-limits-apple-s-m6-mac-mini-for-ai-agents</link>
-      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/wired-review-finds-memory-limits-apple-s-m6-mac-mini-for-ai-agents</guid>
     </item>
   </channel>
 </rss>
