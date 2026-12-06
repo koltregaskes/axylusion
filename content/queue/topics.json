@@ -1,0 +1,44 @@
+[
+  {
+    "day": 1,
+    "slug": "planning-the-same-shot-in-a-storyboard-and-an-image-generator",
+    "title": "Planning the same shot in a storyboard and an image generator",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 2,
+    "slug": "how-to-keep-a-character-consistent-across-a-short-sequence",
+    "title": "How to keep a character consistent across a short sequence",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 3,
+    "slug": "building-a-colour-script-from-a-contact-sheet",
+    "title": "Building a colour script from a contact sheet",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 4,
+    "slug": "where-generative-video-still-needs-a-conventional-edit",
+    "title": "Where generative video still needs a conventional edit",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 5,
+    "slug": "a-practical-test-for-upscalers-on-fine-lettering",
+    "title": "A practical test for upscalers on fine lettering",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 6,
+    "slug": "building-a-sound-brief-from-a-silent-animatic",
+    "title": "Building a sound brief from a silent animatic",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  },
+  {
+    "day": 7,
+    "slug": "what-belongs-in-a-repeatable-creative-workflow",
+    "title": "What belongs in a repeatable creative workflow",
+    "source_to_consult": "news-digests/news-feed-latest.json"
+  }
+]
