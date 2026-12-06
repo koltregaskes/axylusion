@@ -20,7 +20,7 @@ class PrivacyTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'source'
         # Copy only named, inspected public inputs. Never traverse private files.
-        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json']:
+        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json', 'data/homepage-gallery.json', 'news-digests/index.json']:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -70,7 +70,9 @@ class PrivacyTests(unittest.TestCase):
 
     def test_new_runtime_json_media_is_rejected(self):
         path = self.root / 'news-digests/index.json'
-        path.write_text('{"articles": [{"image": "https://media.example/a.png"}]}', encoding='utf-8')
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["articles"] = [{"image": "https://media.example/a.png"}]
+        path.write_text(json.dumps(manifest), encoding="utf-8")
         self.assertTrue(any('media.example' in error for error in inventory(self.root)[1]))
 
     def test_new_storage_is_rejected(self):

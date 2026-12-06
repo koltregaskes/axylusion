@@ -17,6 +17,7 @@ const { values } = parseArgs({
     "base-url": { type: "string", default: "http://127.0.0.1:4173" },
     "wait-ms": { type: "string", default: "2500" },
     "chrome-executable": { type: "string" },
+    "fixture-gallery-thumbnails": { type: "boolean" },
   },
 });
 
@@ -90,7 +91,12 @@ async function capturePage(page, path) {
     const galleryData = await page.evaluate(async () => {
       const ids = [];
       const missingItemIdCards = [];
-      const cards = document.querySelectorAll(".cn-gallery-card");
+      const cards = [...document.querySelectorAll(".cn-gallery-card")];
+      const response = await fetch("/data/gallery-archive.json");
+      if (!response.ok) throw new Error("Gallery archive missing from built site");
+      const archive = document.createElement("template");
+      archive.innerHTML = (await response.json()).join("");
+      cards.push(...archive.content.querySelectorAll(".cn-gallery-card"));
       for (const card of cards) {
         const itemId = (card.getAttribute("data-item-id") || "").trim().toLowerCase();
         if (itemId) {
@@ -143,12 +149,18 @@ let failed = false;
 try {
   for (const check of pageChecks) {
     const page = await browser.newPage();
+    if (check.mode === "gallery" && values["fixture-gallery-thumbnails"]) {
+      const fixture = path.join(REPO_DIR, "images/homepage/83eadd67-309b-4734-a5d5-10dd3fef18d0-640.webp");
+      const thumbnails = /^https:\/\/pub-7bea5d72ad544bb685e1335d2e6bdd10\.r2\.dev\/thumbs\/[0-9a-f-]+-(400|800)\.webp$/;
+      await page.route(thumbnails, (route) => route.fulfill({ path: fixture, contentType: "image/webp" }));
+    }
     const result = await capturePage(page, check.path);
     await page.close();
 
     const evaluation = evaluateResult(result, check, { localGalleryRead });
     const payload = {
       path: result.path,
+      thumbnailFixture: check.mode === "gallery" && Boolean(values["fixture-gallery-thumbnails"]),
       title: result.title,
       summary: evaluation.summary,
       consoleErrorCount: result.consoleErrors.length,

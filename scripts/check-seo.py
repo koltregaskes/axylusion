@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Offline SEO gate: HTML, real PNG dimensions, sitemap coverage and RSS XML."""
+from datetime import date
+from email.utils import parsedate_to_datetime
 import json
 import os
 import re
@@ -99,6 +101,8 @@ if __name__ == "__main__":
     urls = [node.text for node in sitemap.findall(f"{{{SM}}}url/{{{SM}}}loc")]
     assert len(urls) == len(set(urls)) and set(urls) == expected, f"Sitemap coverage mismatch: {set(urls) ^ expected}"
     for entry in sitemap:
+        value = entry.findtext(f"{{{SM}}}lastmod")
+        assert value and date.fromisoformat(value).isoformat() == value
         images = entry.findall(f"{{{IM}}}image/{{{IM}}}loc")
         assert len(images) <= 1000
         for image in images:
@@ -113,6 +117,9 @@ if __name__ == "__main__":
         assert channel.findtext(key)
     assert channel.find(f"{{{ATOM}}}link").get("href") == base + "/feed.xml"
     items = channel.findall("item")
+    assert parsedate_to_datetime(channel.findtext("lastBuildDate")) == max(
+        parsedate_to_datetime(item.findtext("pubDate")) for item in items
+    )
     assert items, "Empty RSS"
     guids, dates = set(), []
     for item in items:

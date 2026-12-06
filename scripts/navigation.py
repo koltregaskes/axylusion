@@ -43,16 +43,29 @@ def ensure_navigation(text):
         if not re.search(r'<body\b[^>]*>', text, re.I):
             raise ValueError("Page is missing its body for skip navigation")
         text=re.sub(r'(<body\b[^>]*>)',lambda m:m[0]+f'\n    <a class="skip-link" href="{escape(href)}">Skip to content</a>',text,count=1,flags=re.I)
-    def privacy_link(match):
+    def footer_links(match):
         group = match[0]
-        if re.search(r'href=["\'][^"\']*privacy\.html["\']', group):
-            return group
-        # Follow the group's existing relative, nested or root-relative links.
         gallery = re.search(r'href=["\']([^"\']*)gallery\.html["\']', group)
         if not gallery:
-            raise ValueError("Footer main navigation is missing its gallery link")
-        link = f'<a href="{escape(gallery[1])}privacy.html">Privacy</a>'
-        return re.sub(r'(\s*</nav>)$', lambda end: '\n        ' + link + end[0], group)
+            return group
+        for label in ('About', 'Contact', 'Privacy'):
+            path = label.lower() + '.html'
+            if not re.search(r'href=["\'][^"\']*' + re.escape(path) + r'["\']', group):
+                link = f'<a href="{escape(gallery[1])}{path}">{label}</a>'
+                group = re.sub(r'(\s*</nav>)$', lambda end: '\n        ' + link + end[0], group)
+        return group
+
     text = re.sub(r'<nav\b[^>]*aria-label=["\'](?:Footer main pages|Main pages)["\'][^>]*>.*?</nav>',
-                  privacy_link, text, flags=re.I | re.S)
+                  footer_links, text, flags=re.I | re.S)
+    if 'data-site-menu-button' not in text:
+        nav = re.search(r'<nav class="(?:cn-nav|main-nav)"[^>]*>', text)
+        if nav:
+            opening = set_attribute(nav[0], 'id', 'site-menu')
+            button = ('<button type="button" class="site-menu-button" data-site-menu-button '
+                      'aria-expanded="false" aria-controls="site-menu">Menu</button>')
+            text = text[:nav.start()] + button + opening + text[nav.end():]
+            no_script = ('<noscript><style>@media (max-width:767px){'
+                         '.site-menu-button[aria-expanded="false"] + #site-menu{display:grid}'
+                         '.site-menu-button{display:none}}</style></noscript>')
+            text = text.replace('</head>', no_script + '\n</head>', 1)
     return text

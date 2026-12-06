@@ -1,14 +1,20 @@
 """Explicit public artifact boundary. Source paths are never copied recursively."""
 import json
 from pathlib import Path, PurePosixPath
+from gallery_media import homepage_thumbnail
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def public_files(root=ROOT):
+    root = root.resolve()
     config = json.loads((root / 'data/public-files.json').read_text(encoding='utf-8'))
     names = list(config['files'])
+    home = json.loads((root / 'data/homepage-gallery.json').read_text(encoding='utf-8'))['items']
+    for index, item in enumerate(home):
+        thumbnails = homepage_thumbnail(item, hero=index < 8)
+        names.extend(candidate.split()[0] for candidate in thumbnails['srcset'].split(','))
     # Only the named digest manifest extends the fixed allowlist, never content/.
     if config['digest_manifest'] != 'news-digests/index.json':
         raise ValueError('Only the public digest index can extend the allowlist')

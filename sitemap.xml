@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://axylusion.com/about.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/blog-welcome.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/blog.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://axylusion.com/contact.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/gallery.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev/gallery/4147cb5f-c531-47fd-b8a2-ab4ec1a424e9.png</image:loc>
     </image:image>
@@ -68,23 +76,30 @@
   </url>
   <url>
     <loc>https://axylusion.com/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/music.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/news.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/store.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/tools.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
   <url>
     <loc>https://axylusion.com/videos.html</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>
