@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema' https://gc.zgo.at/count.js; connect-src 'self' https://axylusion.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blog | Axy Lusion</title>
   <meta name="description" content="Process notes and updates from the Axy Lusion archive.">
@@ -11,10 +11,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="manifest" href="site.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cinematic.css">
+<noscript><style>@media (max-width:767px){.site-menu-button[aria-expanded="false"] + #site-menu{display:grid}.site-menu-button{display:none}}</style></noscript>
 
   <!-- SEO:start -->
   <link rel="canonical" href="https://axylusion.com/blog.html">
@@ -45,7 +47,7 @@
 
     <header class="cn-header">
       <a class="cn-logo" href="index.html">Axy Lusion</a>
-      <nav class="cn-nav" aria-label="Primary navigation"><a href="gallery.html">Gallery</a><a href="videos.html">Videos</a><a href="music.html">Music</a><a href="store.html">Store</a><a class="is-active" href="blog.html">Blog</a><a href="news.html">News</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
+      <button type="button" class="site-menu-button" data-site-menu-button aria-expanded="false" aria-controls="site-menu">Menu</button><nav class="cn-nav" aria-label="Primary navigation" id="site-menu"><a href="gallery.html">Gallery</a><a href="videos.html">Videos</a><a href="music.html">Music</a><a href="store.html">Store</a><a class="is-active" href="blog.html">Blog</a><a href="news.html">News</a><a href="tools.html">Tools</a><a href="about.html">About</a></nav>
       <div class="cn-social"><a href="https://x.com/Axylusion" target="_blank" rel="noopener noreferrer" aria-label="X / @Axylusion">X</a><a href="https://www.instagram.com/axylusion" target="_blank" rel="noopener noreferrer" aria-label="Instagram / @axylusion">IG</a><a href="https://www.youtube.com/@AxyLusion" target="_blank" rel="noopener noreferrer" aria-label="YouTube / @AxyLusion">YT</a><a href="https://www.tiktok.com/@axylusion" target="_blank" rel="noopener noreferrer" aria-label="TikTok / @axylusion">TT</a><a href="https://www.midjourney.com/@axylusion" target="_blank" rel="noopener noreferrer" aria-label="Midjourney / @axylusion">MJ</a><a href="https://suno.com/@axylusion" target="_blank" rel="noopener noreferrer" aria-label="Suno / @axylusion">SU</a></div>
     </header>
     <main id="main-content">
@@ -63,8 +65,8 @@
         <div class="cn-frame__vignette" aria-hidden="true"></div>
         <div class="cn-frame__corner"><span>F0004</span><span>/</span><span>13 Dec 2025</span></div>
         <figcaption class="cn-frame__cap cn-frame__cap--optional" hidden><span class="cn-frame__cap-label">Prompt</span><span class="cn-frame__cap-text">comic book style woman smoking profile view</span></figcaption>
-      </figure></div><div class="cn-blog-hero__copy"><span class="cn-kicker">Featured / 2 April 2026</span><h2 class="cn-h2">Welcome to Axy Lusion</h2><p>A short introduction to the site, what lives on it, and why the project exists.</p><div class="cn-blog-hero__meta"><span>5 min read</span><span class="cn-rule"></span><span>Welcome / Intro</span></div><a class="cn-cta cn-cta--primary" href="blog-welcome.html">Read the post</a></div></section>
-      <section class="cn-blog-list"><div class="cn-blog-list__head"><span class="cn-kicker">All posts / 1</span><h2 class="cn-h2">Archive</h2></div><a class="cn-blog-row" href="blog-welcome.html"><span class="cn-blog-row__date">02 / 04 / 26</span><span class="cn-blog-row__body"><strong>Welcome to Axy Lusion</strong><span>Hello, this is me, this is what lives on the site, and this is what you can expect from the project going forward.</span><span class="cn-tags"><span>Welcome</span><span>Intro</span></span></span><span class="cn-blog-row__arrow">-&gt;</span></a><div class="cn-blog-empty"><span class="cn-kicker">Coming soon</span><p>Process notes on the comic series, the upcoming Suno EP, and a deeper writeup on how the news pipeline is built.</p></div></section>
+      </figure><p class="cn-provenance"><span>Kol Tregaskes / Midjourney v7 / 13 Dec 2025 / AI-generated</span> <a href="about.html#image-rights">Image rights</a></p></div><div class="cn-blog-hero__copy"><span class="cn-kicker">Featured / 2 April 2026</span><h2 class="cn-h2">Welcome to Axy Lusion</h2><p>A short introduction to the site, what lives on it, and why the project exists.</p><div class="cn-blog-hero__meta"><span>5 min read</span><span class="cn-rule"></span><span>Welcome / Intro</span></div><a class="cn-cta cn-cta--primary" href="blog-welcome.html">Read the post</a></div></section>
+      <section class="cn-blog-list"><div class="cn-blog-list__head"><span class="cn-kicker">All posts / 1</span><h2 class="cn-h2">Archive</h2></div><a class="cn-blog-row" href="blog-welcome.html"><span class="cn-blog-row__date">02 / 04 / 26</span><span class="cn-blog-row__body"><strong>Welcome to Axy Lusion</strong><span>Hello, this is me, this is what lives on the site, and this is what you can expect from the project going forward.</span><span class="cn-tags"><span>Welcome</span><span>Intro</span></span></span><span class="cn-blog-row__arrow">-&gt;</span></a></section>
     </main>
 
     <footer class="cn-footer">
@@ -76,6 +78,7 @@
       <nav class="cn-footer__group" aria-label="Footer main pages">
         <p>Main</p>
         <a href="gallery.html">Gallery</a><a href="videos.html">Videos</a><a href="music.html">Music</a><a href="store.html">Store</a><a href="blog.html">Blog</a><a href="news.html">News</a><a href="tools.html">Tools</a><a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy</a>
       </nav>
       <nav class="cn-footer__group" aria-label="Footer projects">

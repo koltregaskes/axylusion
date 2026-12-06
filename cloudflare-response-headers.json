@@ -9,7 +9,7 @@
       "Referrer-Policy": {"operation":"set","value":"strict-origin-when-cross-origin"},
       "Strict-Transport-Security": {"operation":"set","value":"max-age=31536000"},
       "Permissions-Policy": {"operation":"set","value":"accelerometer=(), autoplay=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"},
-      "Content-Security-Policy": {"operation":"set","value":"default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'none'; upgrade-insecure-requests"}
+      "Content-Security-Policy": {"operation":"set","value":"default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema' https://gc.zgo.at/count.js; connect-src 'self' https://axylusion.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'none'; upgrade-insecure-requests"}
     }},
     "enabled": true
   }]
