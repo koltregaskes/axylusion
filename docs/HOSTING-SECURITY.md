@@ -116,7 +116,7 @@ than the dashboard. Do not replace the zone's entire ruleset with this fragment.
           },
           "Content-Security-Policy": {
             "operation": "set",
-            "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'none'; upgrade-insecure-requests"
+            "value": "default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema' https://gc.zgo.at/count.js; connect-src 'self' https://axylusion.goatcounter.com/count https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev/thumbs/; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'none'; upgrade-insecure-requests"
           }
         }
       },

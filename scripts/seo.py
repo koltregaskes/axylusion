@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from functools import cache
 from provenance import image_object
+from gallery_media import gallery_sources, gallery_thumbnail, homepage_thumbnail
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAIN = "https://axylusion.com"
@@ -33,8 +34,8 @@ def canonical(relative):
     return DOMAIN + ("/" if relative == "index.html" else "/" + relative)
 
 
-def public_pages():
-    return sorted(p for p in [*ROOT.glob("*.html"), *ROOT.joinpath("a-list").glob("*.html")]
+def public_pages(root=ROOT):
+    return sorted(p for p in [*root.glob("*.html"), *root.joinpath("a-list").glob("*.html")]
                   if "noindex" not in Head(p.read_text(encoding="utf-8")).meta.get("robots", ""))
 
 
@@ -75,11 +76,18 @@ def rendered_image_objects(text, relative):
     sources = RenderedImages(text).sources
     name = "homepage-gallery.json" if relative == "index.html" else "gallery.json"
     items = json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))["items"]
-    durable = gallery_images()
     result = {}
     for item in items:
-        url = durable.get(str(item.get("id")))
-        if item.get("media_status") != "unavailable" and url in sources:
+        if item.get("media_status") == "unavailable":
+            continue
+        if relative == "index.html":
+            candidate = homepage_thumbnail(item)["src"]
+        elif gallery_sources(item):
+            candidate = gallery_thumbnail(item["id"])["src"]
+        else:
+            continue
+        url = urljoin(DOMAIN + "/", candidate)
+        if url in sources:
             result[url] = image_object(item, url)
     return list(result.values())
 
@@ -143,4 +151,4 @@ def enhance_html(text, relative):
     payload = {"@context": "https://schema.org", "@graph": list(unique.values())}
     tags.append(f'<script type="application/ld+json" nonce="{NONCE}">{json.dumps(payload, ensure_ascii=True).replace("<", chr(92) + "u003c")}</script>')
     block = "\n  <!-- SEO:start -->\n  " + "\n  ".join(tags) + "\n  <!-- SEO:end -->\n"
-    return apply_csp(text.replace("</head>", block + "</head>"))
+    return apply_csp(text.replace("</head>", block + "</head>"), relative)

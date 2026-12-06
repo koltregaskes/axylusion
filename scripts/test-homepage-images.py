@@ -5,6 +5,8 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
+from gallery_media import check_gallery_markup, gallery_sources, homepage_thumbnail
+
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("renderer", ROOT / "scripts/render-cinematic-site.py")
 renderer = importlib.util.module_from_spec(spec)
@@ -43,9 +45,32 @@ class HomepageMediaTests(unittest.TestCase):
         parser = Images()
         parser.feed(rendered)
         self.assertEqual(len(home), 18)
-        self.assertEqual(parser.sources, [item["cdn_url"] for item in home])
+        self.assertEqual(parser.sources, [homepage_thumbnail(item)["src"] for item in home])
+        self.assertNotIn('.r2.dev/gallery/', rendered)
+        for index, item in enumerate(home):
+            for part in homepage_thumbnail(item, hero=index < 8)["srcset"].split(","):
+                name = part.split()[0]
+                data = (ROOT / name).read_bytes()
+                self.assertEqual(data[8:12], b"WEBP")
+                self.assertLess(len(data), 300_000)
         self.assertEqual(len(set(parser.sources)), 18)
         self.assertEqual(rendered, (ROOT / "index.html").read_text(encoding="utf-8"))
+
+
+    def test_every_gallery_card_uses_thumbnail_urls(self):
+        gallery = (ROOT / "gallery.html").read_text(encoding="utf-8")
+        items = renderer.load_gallery_for_render()
+        self.assertEqual(check_gallery_markup(gallery), sum(bool(gallery_sources(item)) for item in items))
+        self.assertEqual(gallery, renderer.clean_page(renderer.render_gallery(items)))
+        with self.assertRaisesRegex(ValueError, "both thumbnail widths"):
+            check_gallery_markup(gallery.replace('class="cn-frame__img" src="https://pub-', 'class="cn-frame__img" src="https://other-', 1))
+
+    def test_gallery_cards_require_media(self):
+        with self.assertRaisesRegex(ValueError, "no usable image"):
+            check_gallery_markup('<article class="cn-gallery-card" id="broken"></article>')
+        self.assertEqual(gallery_sources({"cdn_url": "javascript:alert(1)"}), ())
+        self.assertEqual(gallery_sources({"cdn_url": "https://example.com/image.png"}),
+                         ("https://example.com/image.png",))
 
 
 if __name__ == "__main__":

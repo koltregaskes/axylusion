@@ -14,13 +14,15 @@
 
   // Keep the gradient visible if an archive image becomes unavailable.
   document.addEventListener("error", (event) => {
-    if (event.target.matches?.(".cn-frame__img")) event.target.hidden = true;
+    if (event.target.matches?.(".cn-frame__img") && !event.target.closest(".cn-gallery-card")) {
+      event.target.hidden = true;
+    }
   }, true);
 
   function setupHero() {
-    const bg = $("[data-hero-bg]");
+    const image = $(".cn-hero__img");
     const strip = $("[data-hero-strip]");
-    if (!bg || !strip) return;
+    if (!image || !strip) return;
 
     let items = [];
     try {
@@ -39,7 +41,8 @@
       button.addEventListener("click", () => {
         const item = items[Number(button.dataset.heroIndex)];
         if (!item) return;
-        bg.setAttribute("style", item.style || "");
+        image.srcset = item.image.srcset;
+        image.src = item.image.src;
         if (ref) ref.textContent = item.ref || "";
         if (date) date.textContent = item.date || "";
         if (prompt) prompt.textContent = `"${item.prompt || ""}"`;
@@ -112,8 +115,9 @@
     }
 
     function render() {
-      const matching = sortedCards(cards.filter(matches));
-      matching.forEach((card) => grid.appendChild(card));
+      const matching = sortedCards(cards.filter((card) => !card.hidden && matches(card)));
+      const visibleCards = matching.slice(0, state.visibleLimit);
+      visibleCards.forEach((card) => grid.appendChild(card));
 
       cards.forEach((card) => {
         card.classList.add("is-collapsed");
@@ -121,7 +125,7 @@
         card.removeAttribute("aria-posinset");
       });
 
-      matching.slice(0, state.visibleLimit).forEach((card, index) => {
+      visibleCards.forEach((card, index) => {
         card.classList.remove("is-collapsed");
         card.setAttribute("aria-setsize", String(matching.length));
         card.setAttribute("aria-posinset", String(index + 1));
@@ -137,18 +141,15 @@
         captionToggle.textContent = state.captions ? "Hide prompt captions" : "Show prompt captions";
       }
 
-      if (moreButton) {
-        moreButton.hidden = matching.length <= state.visibleLimit;
-      }
+      updateGalleryStatus(matching.length, visibleCards.length);
+    }
 
-      if (empty) {
-        empty.classList.toggle("cn-hidden", matching.length > 0);
-      }
-
+    function updateGalleryStatus(total, visible) {
+      if (moreButton) moreButton.hidden = total <= visible;
+      if (empty) empty.classList.toggle("cn-hidden", total > 0);
       if (count) {
-        const visible = Math.min(matching.length, state.visibleLimit);
-        const start = matching.length ? "0001" : "0000";
-        count.textContent = `${start} - ${String(visible).padStart(4, "0")} of ${String(matching.length).padStart(4, "0")}`;
+        const start = visible ? "0001" : "0000";
+        count.textContent = `${start} - ${String(visible).padStart(4, "0")} of ${String(total).padStart(4, "0")}`;
       }
     }
 
@@ -369,8 +370,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    const fonts = $("link[data-home-fonts]");
+    if (fonts) fonts.media = "all";
     $$(".cn-frame__img").forEach((img) => {
-      if (img.complete && !img.naturalWidth) img.hidden = true;
+      if (img.complete && !img.naturalWidth && !img.closest(".cn-gallery-card")) img.hidden = true;
     });
     setupHero();
     setupGalleryKeyboardFocus();
