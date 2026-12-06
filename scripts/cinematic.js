@@ -209,28 +209,6 @@
     });
 
     resetButtons.forEach((button) => button.addEventListener("click", reset));
-    function handleMediaError(image) {
-      const card = image.closest(".cn-gallery-card");
-      if (!card || card.hidden) return;
-      const fallback = image.dataset.mediaFallback;
-      if (fallback) {
-        delete image.dataset.mediaFallback;
-        image.src = fallback;
-        return;
-      }
-      card.hidden = true;
-      // Keep an outage from automatically requesting every image in the archive.
-      const remaining = cards.filter((candidate) => !candidate.hidden && matches(candidate));
-      const visible = remaining.filter((candidate) => !candidate.classList.contains("is-collapsed")).length;
-      updateGalleryStatus(remaining.length, visible);
-    }
-
-    grid.addEventListener("error", (event) => {
-      if (event.target.matches?.(".cn-frame__img")) handleMediaError(event.target);
-    }, true);
-    $$(".cn-frame__img", grid).forEach((image) => {
-      if (image.complete && !image.naturalWidth) handleMediaError(image);
-    });
     render();
   }
 

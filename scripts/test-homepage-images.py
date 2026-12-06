@@ -57,11 +57,17 @@ class HomepageMediaTests(unittest.TestCase):
         self.assertEqual(rendered, (ROOT / "index.html").read_text(encoding="utf-8"))
 
 
-    def test_gallery_cards_require_media(self):
+    def test_every_gallery_card_uses_thumbnail_urls(self):
         gallery = (ROOT / "gallery.html").read_text(encoding="utf-8")
-        self.assertGreater(check_gallery_markup(gallery), 0)
+        items = renderer.load_gallery_for_render()
+        self.assertEqual(check_gallery_markup(gallery), sum(bool(gallery_sources(item)) for item in items))
+        self.assertEqual(gallery, renderer.clean_page(renderer.render_gallery(items)))
+        with self.assertRaisesRegex(ValueError, "both thumbnail widths"):
+            check_gallery_markup(gallery.replace('class="cn-frame__img" src="https://pub-', 'class="cn-frame__img" src="https://other-', 1))
+
+    def test_gallery_cards_require_media(self):
         with self.assertRaisesRegex(ValueError, "no usable image"):
-            check_gallery_markup('<article class="cn-gallery-card" id="broken"><img src=""></article>')
+            check_gallery_markup('<article class="cn-gallery-card" id="broken"></article>')
         self.assertEqual(gallery_sources({"cdn_url": "javascript:alert(1)"}), ())
         self.assertEqual(gallery_sources({"cdn_url": "https://example.com/image.png"}),
                          ("https://example.com/image.png",))

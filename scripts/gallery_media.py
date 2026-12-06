@@ -2,7 +2,11 @@
 import re
 from urllib.parse import urlsplit
 
-R2_GALLERY = "https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev/gallery"
+R2_ORIGIN = "https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev"
+R2_GALLERY = f"{R2_ORIGIN}/gallery"
+R2_THUMBS = f"{R2_ORIGIN}/thumbs/"
+GALLERY_WIDTHS = (400, 800)
+GALLERY_SIZES = "(max-width: 640px) calc(100vw - 28px), (max-width: 1180px) 31vw, 23vw"
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
 
 
@@ -29,6 +33,19 @@ def gallery_sources(item):
                                if usable_media(value)))[:2]
 
 
+def gallery_thumbnail_key(item_id, width):
+    if not UUID.fullmatch(item_id) or width not in GALLERY_WIDTHS:
+        raise ValueError(f"Invalid gallery thumbnail ID or width: {item_id}, {width}")
+    return f"thumbs/{item_id.lower()}-{width}.webp"
+
+
+def gallery_thumbnail(item_id):
+    candidates = [f"{R2_ORIGIN}/{gallery_thumbnail_key(item_id, width)}"
+                  for width in GALLERY_WIDTHS]
+    return {"src": candidates[0],
+            "srcset": ", ".join(f"{url} {width}w" for url, width in zip(candidates, GALLERY_WIDTHS))}
+
+
 def homepage_thumbnail(item, hero=False):
     key = item["id"]
     if not UUID.fullmatch(key):
@@ -52,8 +69,13 @@ def check_gallery_markup(html):
             attrs = dict(attrs)
             if tag == "article" and "cn-gallery-card" in attrs.get("class", "").split():
                 self.card = attrs.get("id", "(missing id)")
+                self.item_id = attrs.get("data-item-id", "")
                 self.has_image = False
-            if self.card is not None and tag == "img" and usable_media(attrs.get("src")):
+            if self.card is not None and tag == "img":
+                expected = gallery_thumbnail(self.item_id)
+                if (attrs.get("src") != expected["src"] or
+                        attrs.get("srcset") != expected["srcset"]):
+                    raise ValueError("Gallery image must use both thumbnail widths: " + self.card)
                 self.has_image = True
 
         def handle_endtag(self, tag):

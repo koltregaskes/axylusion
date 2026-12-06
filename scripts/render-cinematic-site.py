@@ -11,7 +11,7 @@ from __future__ import annotations
 from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
-from gallery_media import gallery_sources, homepage_thumbnail
+from gallery_media import GALLERY_SIZES, gallery_sources, gallery_thumbnail, homepage_thumbnail
 
 import argparse
 import hashlib
@@ -287,6 +287,7 @@ def footer(current_path: str = "") -> str:
         f'<a href="{escape(local_link(current_path, href))}">{escape(label)}</a>'
         for label, href in main_links
     )
+    gallery_script = '    <script src="scripts/gallery.js" defer></script>\n' if current_path == "gallery.html" else ""
     return f"""
     <footer class="cn-footer">
       <div class="cn-footer__brand">
@@ -323,7 +324,7 @@ def footer(current_path: str = "") -> str:
       </section>
     </footer>
     <script src="{prefix}scripts/cinematic.js" defer></script>
-    <script src="{prefix}cross-site-nav.js" defer></script>"""
+{gallery_script}    <script src="{prefix}cross-site-nav.js" defer></script>"""
 
 
 def untitled_note(compact: bool = False) -> str:
@@ -344,9 +345,11 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
     if thumbnail:
         thumb = homepage_thumbnail(item)
         img = image_tag("cn-frame__img", thumb, escape(image_alt(item)), sizes="(max-width: 640px) calc(100vw - 32px), 42vw")
+    elif media:
+        img = image_tag("cn-frame__img", gallery_thumbnail(item["id"]),
+                        escape(image_alt(item)), sizes=GALLERY_SIZES)
     elif sources and sources[0]:
-        fallback = f' data-media-fallback="{escape(sources[1])}"' if len(sources) > 1 else ""
-        img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async"{fallback}>'
+        img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async">'
     cap = (
         f'<figcaption class="cn-frame__cap"><span class="cn-frame__cap-label">Prompt</span><span class="cn-frame__cap-text">{prompt}</span></figcaption>'
         if caption
@@ -360,13 +363,18 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
         <div class="cn-frame__vignette" aria-hidden="true"></div>
         <div class="cn-frame__corner"><span>{ref}</span><span>/</span><span>{date}</span></div>
         {cap}
-      </figure>{provenance_line(item) if img else ''}"""
+      </figure>{provenance_line(item, original=media[0] if media else '') if img else ''}"""
 
 
-def provenance_line(item: dict, hero: bool = False) -> str:
+def provenance_line(item: dict, hero: bool = False, original: str = "") -> str:
     live = ' data-hero-credit aria-live="polite"' if hero else ''
+    full_size = ""
+    if original:
+        ref = escape(str(item.get("ref") or ""))
+        full_size = (f' <a class="cn-gallery-original" href="{escape(original)}" '
+                     f'aria-label="View full size for {ref}">View full size</a>')
     return (f'<p class="cn-provenance"><span{live}>{escape(credit_text(item))}</span> '
-            f'<a href="{RIGHTS_PATH}">Image rights</a></p>')
+            f'<a href="{RIGHTS_PATH}">Image rights</a>{full_size}</p>')
 
 
 def base_schema() -> list[dict]:
@@ -452,7 +460,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     hero_thumb = homepage_thumbnail(hero, hero=True)
     reel = items
     strip = "".join(
-        f'<div class="cn-strip__item"><button class="cn-strip__cell{" is-on" if i == 0 else ""}" data-hero-index="{i}" aria-label="Show {escape(str(item.get("ref")))}">{image_tag("cn-strip__img", homepage_thumbnail(item), "", "(max-width: 767px) 100px, 12vw")}<span class="cn-strip__ref">{escape(str(item.get("ref")))}</span></button>{provenance_line(item)}</div>'
+        f'<div class="cn-strip__item"><button class="cn-strip__cell{" is-on" if i == 0 else ""}" data-hero-index="{i}" aria-label="Show {escape(str(item.get("ref")))}">{image_tag("cn-strip__img", homepage_thumbnail(item), "", "(max-width: 640px) 50vw, 12vw")}<span class="cn-strip__ref">{escape(str(item.get("ref")))}</span></button>{provenance_line(item)}</div>'
         for i, item in enumerate(items[:8])
     )
     rows = []
@@ -553,12 +561,12 @@ def render_gallery(gallery_items: list[dict]) -> str:
             "creator": {"@id": "https://koltregaskes.com/#person-kol"},
             "artMedium": f"AI image generation ({item.get('model') or item.get('source') or 'Midjourney'})",
             "artform": "Digital art",
-            "image": {"@id": urljoin(DOMAIN + "/", sources[0]) + "#image"},
+            "image": {"@id": gallery_thumbnail(item["id"])["src"] + "#image"},
             "dateCreated": item.get("created"),
             "url": f"{DOMAIN}/gallery.html#frame-{str(item.get('ref')).lower()}",
             "isPartOf": {"@id": f"{DOMAIN}/gallery.html#gallery"},
         }
-        for item, sources in media_items
+        for item, _ in media_items
     ]
     schema = [
         {

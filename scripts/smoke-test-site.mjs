@@ -17,6 +17,7 @@ const { values } = parseArgs({
     "base-url": { type: "string", default: "http://127.0.0.1:4173" },
     "wait-ms": { type: "string", default: "2500" },
     "chrome-executable": { type: "string" },
+    "fixture-gallery-thumbnails": { type: "boolean" },
   },
 });
 
@@ -143,12 +144,18 @@ let failed = false;
 try {
   for (const check of pageChecks) {
     const page = await browser.newPage();
+    if (check.mode === "gallery" && values["fixture-gallery-thumbnails"]) {
+      const fixture = path.join(REPO_DIR, "images/homepage/83eadd67-309b-4734-a5d5-10dd3fef18d0-640.webp");
+      const thumbnails = /^https:\/\/pub-7bea5d72ad544bb685e1335d2e6bdd10\.r2\.dev\/thumbs\/[0-9a-f-]+-(400|800)\.webp$/;
+      await page.route(thumbnails, (route) => route.fulfill({ path: fixture, contentType: "image/webp" }));
+    }
     const result = await capturePage(page, check.path);
     await page.close();
 
     const evaluation = evaluateResult(result, check, { localGalleryRead });
     const payload = {
       path: result.path,
+      thumbnailFixture: check.mode === "gallery" && Boolean(values["fixture-gallery-thumbnails"]),
       title: result.title,
       summary: evaluation.summary,
       consoleErrorCount: result.consoleErrors.length,

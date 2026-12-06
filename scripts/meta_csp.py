@@ -8,6 +8,7 @@ import re
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from gallery_media import R2_THUMBS
 ROOT=Path(__file__).resolve().parent.parent
 
 MIRROR_NOTICE = (
@@ -71,9 +72,14 @@ def pages():
     excluded={'node_modules','docs','tests','scripts'}
     return sorted(p for p in ROOT.rglob('*.html') if not any(part.startswith('.') or part in excluded for part in p.relative_to(ROOT).parts))
 
-def apply(text):
+def page_policy(relative):
+    value = policy()
+    return value if relative == 'gallery.html' else value.replace(' ' + R2_THUMBS, '')
+
+
+def apply(text, relative=''):
     text=re.sub(r'\s*<meta\b(?=[^>]*http-equiv=["\']Content-Security-Policy["\'])[^>]*>', '', text,flags=re.I)
-    tag='<meta http-equiv="Content-Security-Policy" content="'+escape(policy(),quote=False).replace('"','&quot;')+'">'
+    tag='<meta http-equiv="Content-Security-Policy" content="'+escape(page_policy(relative),quote=False).replace('"','&quot;')+'">'
     text,count=re.subn(r'<meta\b[^>]*charset[^>]*>',lambda m:m[0]+'\n  '+tag,text,count=1,flags=re.I)
     if count!=1: raise ValueError('Missing charset before CSP insertion')
     return text
@@ -98,7 +104,7 @@ def check():
     if not files: raise ValueError('No built HTML pages')
     for page in files:
         parser=MetaCheck(); parser.feed(page.read_text(encoding='utf-8'))
-        if parser.policies!=[policy()] or parser.late: raise ValueError(str(page.relative_to(ROOT))+': missing, duplicated, stale or late meta CSP')
+        if parser.policies!=[page_policy(page.relative_to(ROOT).as_posix())] or parser.late: raise ValueError(str(page.relative_to(ROOT))+': missing, duplicated, stale or late meta CSP')
     print(f'Cloudflare proposal and unused _headers mirror agree; meta CSP matches (without frame-ancestors) before scripts on all {len(files)} built HTML pages. Live headers are not checked.')
 
 if __name__=='__main__':
@@ -109,7 +115,7 @@ if __name__=='__main__':
         (ROOT / '_headers').write_text(headers_mirror(), encoding='utf-8', newline='\n')
         for page in pages():
             text = page.read_text(encoding='utf-8')
-            updated = apply(text)
+            updated = apply(text, page.relative_to(ROOT).as_posix())
             if updated != text:
                 page.write_text(updated, encoding='utf-8', newline='\n')
     check()

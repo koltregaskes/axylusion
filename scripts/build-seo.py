@@ -89,7 +89,8 @@ def outputs():
             ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = link
     result[ROOT / "feed.xml"] = xml(rss)
     for page in csp_pages():
-        result[page] = apply_csp(result.get(page, page.read_text(encoding="utf-8")))
+        result[page] = apply_csp(result.get(page, page.read_text(encoding="utf-8")),
+                                 page.relative_to(ROOT).as_posix())
     return result
 
 

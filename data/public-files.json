@@ -28,6 +28,7 @@
     "styles.css",
     "cross-site-nav.js",
     "scripts/cinematic.js",
+    "scripts/gallery.js",
     "scripts/tools-directory.js",
     "favicon.svg",
     "images/social-default.png",
