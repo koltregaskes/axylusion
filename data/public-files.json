@@ -45,7 +45,7 @@
     "sitemap.xml",
     "feed.xml",
     "llms.txt",
-    "news-digests/news-feed-latest.json"
+    "news-digests/index.json"
   ],
   "digest_manifest": "news-digests/index.json"
 }

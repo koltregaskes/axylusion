@@ -69,8 +69,10 @@ class PrivacyTests(unittest.TestCase):
         self.assertIn('cdn.example', errors)
 
     def test_new_runtime_json_media_is_rejected(self):
-        path = self.root / 'news-digests/news-feed-latest.json'
-        path.write_text('{"articles": [{"image": "https://media.example/a.png"}]}', encoding='utf-8')
+        path = self.root / 'news-digests/index.json'
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest["articles"] = [{"image": "https://media.example/a.png"}]
+        path.write_text(json.dumps(manifest), encoding="utf-8")
         self.assertTrue(any('media.example' in error for error in inventory(self.root)[1]))
 
     def test_new_storage_is_rejected(self):
@@ -94,6 +96,7 @@ class PrivacyTests(unittest.TestCase):
         draft.write_text('publish: false\nDraft must remain outside the artifact.', encoding='utf-8')
         destination = Path(self.temp.name) / 'public'
         names = builder.build(destination, self.root)
+        self.assertIn('news-digests/index.json', names)
         self.assertNotIn('content/blog/draft.md', names)
         self.assertFalse((destination / 'content').exists())
         for name in names:

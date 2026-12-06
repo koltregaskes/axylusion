@@ -37,6 +37,11 @@ stable URLs and publication dates come from the digest, never build time.
 `--check` fails CI if tracked output has gone stale. The refresh pipeline runs
 the generator after rendering, and both HTML renderers use the same metadata.
 
+The Mac publisher copies digests from the central news export at
+`~/Repos/websites/_pipeline-output/axylusion/news-digests/`. The news page
+and RSS use the same digest index. The scheduled RSS freshness check checks
+the latest indexed issue against the site's 36-hour publishing interval.
+
 The gallery image sitemap uses durable image URLs already recorded in the site.
 Midjourney URLs excluded by the renderer are excluded from the sitemap too.
 The default social card is `images/social-default.png`, a real 1200x630 PNG.
