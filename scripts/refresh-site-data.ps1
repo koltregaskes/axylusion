@@ -79,6 +79,7 @@ try {
             "news.html",
             "index.html",
             "gallery.html",
+            "data/gallery-archive.json",
             "gallery.js",
             "sitemap.xml",
             "feed.xml"

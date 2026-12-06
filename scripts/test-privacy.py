@@ -32,7 +32,7 @@ class PrivacyTests(unittest.TestCase):
     def test_current_tree(self):
         hosts, errors = inventory(self.root)
         self.assertEqual(errors, [])
-        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev', 'cdn.midjourney.com'})
+        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev'})
 
     def test_generated_notice_is_current(self):
         spec = importlib.util.spec_from_file_location('cinematic_privacy', ROOT / 'scripts/render-cinematic-site.py')

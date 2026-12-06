@@ -92,6 +92,9 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Test gallery image fallback and archive interactions
+        run: node --test tests/gallery-thumbnails.test.mjs
+
       - name: Start local preview server
         run: python3 -m http.server 4173 >/tmp/axylusion-http.log 2>&1 &
 

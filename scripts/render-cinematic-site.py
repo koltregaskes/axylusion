@@ -336,7 +336,7 @@ def untitled_note(compact: bool = False) -> str:
       </div>"""
 
 
-def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "", media: tuple[str, ...] | None = None, thumbnail: bool = False) -> str:
+def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "", media: tuple[str, ...] | None = None, thumbnail: bool = False, eager: bool = False) -> str:
     ref = escape(str(item.get("ref") or frame_ref(index)))
     date = escape(fmt_date(str(item.get("created") or "")))
     prompt = escape(prompt_for(item))
@@ -347,9 +347,10 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
         img = image_tag("cn-frame__img", thumb, escape(image_alt(item)), sizes="(max-width: 640px) calc(100vw - 32px), 42vw")
     elif media:
         img = image_tag("cn-frame__img", gallery_thumbnail(item["id"]),
-                        escape(image_alt(item)), sizes=GALLERY_SIZES)
+                        escape(image_alt(item)), sizes=GALLERY_SIZES, eager=eager)
     elif sources and sources[0]:
         img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async">'
+    unavailable = '<span class="cn-frame__unavailable" hidden>Image unavailable</span>' if media else ""
     cap = (
         f'<figcaption class="cn-frame__cap"><span class="cn-frame__cap-label">Prompt</span><span class="cn-frame__cap-text">{prompt}</span></figcaption>'
         if caption
@@ -359,6 +360,7 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
       <figure class="cn-frame cn-frame--{mode} {extra}" style="aspect-ratio:{escape(ratio)}">
         <div class="cn-frame__bg" style="{escape(frame_style(item, with_image=False))}"></div>
         {img}
+        {unavailable}
         <div class="cn-frame__grain" aria-hidden="true"></div>
         <div class="cn-frame__vignette" aria-hidden="true"></div>
         <div class="cn-frame__corner"><span>{ref}</span><span>/</span><span>{date}</span></div>
@@ -404,9 +406,17 @@ def page_shell(path: str, title: str, description: str, active: str, body: str, 
     prefix = "../" if path.startswith("a-list/") else ""
     graph = {"@context": "https://schema.org", "@graph": base_schema() + (schema or [])}
     canonical = page_url(path)
-    font_styles = '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
-    if path == "index.html":
-        font_styles = font_styles[:-1] + ' media="print" data-home-fonts>' + f'<noscript>{font_styles}</noscript>'
+    stylesheet = f'<link rel="stylesheet" href="{prefix}cinematic.css">'
+    if path in ("index.html", "gallery.html"):
+        font_styles = "\n  ".join(
+            f'<link rel="preload" href="fonts/{face}.woff2" as="font" type="font/woff2" crossorigin>'
+            for face in ("outfit", "plus-jakarta-sans", "jetbrains-mono")
+        ) + '\n  <link rel="stylesheet" href="fonts/fonts.css">'
+        font_styles = stylesheet + "\n  " + font_styles
+    else:
+        font_styles = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">''' + "\n  " + stylesheet
     return enhance_html(ensure_navigation(f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -426,10 +436,7 @@ def page_shell(path: str, title: str, description: str, active: str, body: str, 
   <link rel="manifest" href="{prefix}site.webmanifest">
   <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
   {preload}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {font_styles}
-  <link rel="stylesheet" href="{prefix}cinematic.css">
   <script type="application/ld+json" nonce="{SCHEMA_NONCE}">{json.dumps(graph, ensure_ascii=True)}</script>
 </head>
 <body>
@@ -482,7 +489,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
             {
                 "ref": item.get("ref"),
                 "date": fmt_date_long(str(item.get("created") or "")),
-                "prompt": prompt_for(item),
+                "caption": image_alt(item),
                 "image": homepage_thumbnail(item, hero=True),
                 "credit": credit_text(item),
             }
@@ -501,7 +508,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
           <div class="cn-hero__meta"><span class="cn-tick" aria-hidden="true"></span><span>Archive / <span data-hero-ref>{escape(str(hero.get('ref')))}</span> of {len(gallery_items):04d}</span><span class="cn-rule"></span><span data-hero-date>{escape(fmt_date_long(str(hero.get('created'))))}</span></div>
           <h1 class="cn-display">Axy Lusion</h1>
           <p class="cn-display-sub">AI Art / Video / Music</p>
-          <p class="cn-pull" data-hero-prompt>&quot;{escape(prompt_for(hero))}&quot;</p>
+          <p class="cn-pull" data-hero-caption>{escape(image_alt(hero))}</p>
           {provenance_line(hero, hero=True)}
           <div class="cn-cta-row"><a class="cn-cta cn-cta--primary" href="gallery.html">Enter the gallery</a><a class="cn-cta cn-cta--ghost" href="about.html">About the artist</a></div>
         </div>
@@ -534,9 +541,17 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     )
 
 
-def render_gallery(gallery_items: list[dict]) -> str:
+def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
     media_items = [(item, gallery_sources(item)) for item in gallery_items]
     media_items = [(item, sources) for item, sources in media_items if sources]
+    media_items.sort(key=lambda entry: str(entry[0].get("created") or ""), reverse=True)
+    page_size = 24
+    types = sorted({str(item.get("type") or "image").title() for item, _ in media_items})
+    type_options = (
+        '<button type="button" class="is-on" data-gallery-type="All" aria-pressed="true">All types</button>'
+        + "".join(f'<button type="button" data-gallery-type="{escape(kind)}" aria-pressed="false">{escape(kind)}</button>' for kind in types)
+        if len(types) > 1 else ""
+    )
     cards = []
     for index, (item, sources) in enumerate(media_items):
         prompt = prompt_for(item)
@@ -545,8 +560,8 @@ def render_gallery(gallery_items: list[dict]) -> str:
         haystack = " ".join([prompt, str(item.get("id")), str(item.get("ref")), fmt_date(str(item.get("created")))]).lower()
         cards.append(
             f"""
-            <article class="cn-gallery-card{' is-collapsed' if index >= 24 else ''}" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
-              {frame(item, index, caption=False, media=sources)}
+            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
+              {frame(item, index, caption=False, media=sources, eager=index == 0)}
             </article>"""
         )
     models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item, _ in media_items})
@@ -566,7 +581,7 @@ def render_gallery(gallery_items: list[dict]) -> str:
             "url": f"{DOMAIN}/gallery.html#frame-{str(item.get('ref')).lower()}",
             "isPartOf": {"@id": f"{DOMAIN}/gallery.html#gallery"},
         }
-        for item, _ in media_items
+        for item, _ in media_items[:page_size]
     ]
     schema = [
         {
@@ -578,25 +593,38 @@ def render_gallery(gallery_items: list[dict]) -> str:
         }
     ]
     body = f"""
-      <section class="cn-pagehead">
-        <div class="cn-pagehead__inner"><span class="cn-kicker">Archive / {len(media_items):04d} frames</span><h1 class="cn-h1">Gallery</h1><p class="cn-lede">The complete image archive. Search by prompt fragment, frame ref, ID, date, type, or model.</p>{untitled_note()}</div>
+      <section class="cn-pagehead cn-gallery-heading">
+        <div class="cn-pagehead__inner"><span class="cn-kicker">Archive / {len(media_items):,} frames</span><h1 class="cn-h1">Gallery</h1><p class="cn-lede">AI-generated artwork by Kol Tregaskes, indexed by date and frame reference.</p></div>
       </section>
       <section class="cn-controls" aria-label="Gallery controls">
-        <label class="cn-search" for="gallery-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="gallery-search" type="search" placeholder="Search prompts, frame refs, IDs or dates" data-gallery-search><span class="cn-search__hint">/</span></label>
+        <label class="cn-search" for="gallery-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="gallery-search" type="search" placeholder="Prompt, ref or date" data-gallery-search><span class="cn-search__hint">/</span></label>
         <div class="cn-filters" data-gallery-controls>
-          <button type="button" class="is-on" data-gallery-type="All" aria-pressed="true">All types</button><button type="button" data-gallery-type="Image" aria-pressed="false">Image</button><button type="button" data-gallery-type="Video" aria-pressed="false">Video</button><button type="button" data-gallery-type="Music" aria-pressed="false">Music</button>
-          <span class="cn-rule"></span>
+          {type_options}
           <button type="button" class="is-on" data-gallery-sort="newest" aria-pressed="true">Newest</button><button type="button" data-gallery-sort="oldest" aria-pressed="false">Oldest</button><button type="button" data-gallery-sort="random" aria-pressed="false">Random</button>
-          <span class="cn-rule"></span>
           <label class="sr-only" for="gallery-model">Model</label><select id="gallery-model" data-gallery-model><option value="All">All models</option>{model_options}</select>
-          <button type="button" data-caption-toggle aria-pressed="false">Show prompt captions</button>
+          <button type="button" data-caption-toggle aria-pressed="false">Show prompts</button>
           <button type="button" data-gallery-reset>Reset</button>
         </div>
       </section>
-      <section class="cn-grid" data-gallery-grid aria-live="polite">{''.join(cards)}</section>
-      <div class="cn-news-empty cn-hidden" data-gallery-empty><span class="cn-kicker">No matches</span><p>No frames match the current filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-gallery-reset>Reset filters</button></div>
-      <div class="cn-pager"><button class="cn-cta cn-cta--ghost" type="button" data-gallery-more>Load 24 more</button><span data-gallery-count>{("0001" if media_items else "0000")} - {min(24, len(media_items)):04d} of {len(media_items):04d}</span></div>"""
-    return page_shell("gallery.html", "Gallery | Axy Lusion", "Untitled AI-generated frames by Kol Tregaskes, indexed by frame reference and date.", "Gallery", body, schema)
+      <section class="cn-grid" data-gallery-grid>{''.join(cards[:page_size])}</section>
+      <p class="cn-gallery-status" data-gallery-status role="status" hidden></p>
+      <div class="cn-news-empty cn-hidden" data-gallery-empty><p>No frames match your search and filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-gallery-reset>Reset filters</button></div>
+      <div class="cn-pager"><button class="cn-cta cn-cta--ghost" type="button" data-gallery-more>Load 24 more</button><span data-gallery-count role="status">Showing {min(page_size, len(media_items)):,} of {len(media_items):,} frames</span></div>"""
+    preload = ""
+    if media_items:
+        first = gallery_thumbnail(media_items[0][0]["id"])
+        preload = f'<link rel="preload" as="image" imagesrcset="{first["srcset"]}" imagesizes="{GALLERY_SIZES}" fetchpriority="high">'
+    html = page_shell("gallery.html", "Gallery | Axy Lusion", "Untitled AI-generated frames by Kol Tregaskes, indexed by frame reference and date.", "Gallery", body, schema, preload)
+    return html, cards[page_size:]
+
+
+def write_gallery(gallery_items: list[dict]) -> None:
+    html, archive = render_gallery(gallery_items)
+    write_page(ROOT / "gallery.html", html)
+    (ROOT / "data" / "gallery-archive.json").write_text(
+        "[\n" + ",\n".join(json.dumps(card, ensure_ascii=False) for card in archive) + "\n]\n",
+        encoding="utf-8",
+    )
 
 
 def parse_digest(path: Path) -> dict:
@@ -790,7 +818,7 @@ def main() -> None:
 
     if args.page == "gallery":
         gallery_items = load_gallery_for_render()
-        write_page(ROOT / "gallery.html", render_gallery(gallery_items))
+        write_gallery(gallery_items)
         print("Rendered the gallery page.")
         return
 
@@ -802,7 +830,7 @@ def main() -> None:
 
     gallery_items, home_items = load_and_migrate_gallery()
     write_page(ROOT / "index.html", render_home(gallery_items, home_items))
-    write_page(ROOT / "gallery.html", render_gallery(gallery_items))
+    write_gallery(gallery_items)
     write_page(ROOT / "news.html", render_news(gallery_items))
     write_page(ROOT / "blog.html", render_blog(gallery_items))
     write_page(ROOT / "about.html", render_about(gallery_items))
