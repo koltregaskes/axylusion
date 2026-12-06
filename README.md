@@ -164,3 +164,23 @@ The A-List is withdrawn pending publishing permission (hub #615 and #1508).
 Its eight old routes are noindex holding pages. Acquisition and sync entrypoints
 explicitly skip all work; their legacy implementations are retained for restoration.
 Do not restore the archived snapshots to this public repository without permission.
+
+### Homepage thumbnails, sitemap dates and analytics
+
+After changing the curated images in `data/homepage-gallery.json`, run
+`python3 scripts/generate-homepage-thumbnails.py` with curl and FFmpeg installed.
+Commit the WebP files for the new selection and rerender with
+`python3 scripts/render-cinematic-site.py --page home`. GitHub Pages serves
+these derivatives from its allowlisted artifact. The gallery uses the public
+R2 originals with the provider URL as a fallback.
+
+For substantive edits to an indexable page, update its date in
+`data/sitemap-lastmod.json`, then run `python3 scripts/build-seo.py`. The
+sitemap also considers the latest image or digest date on dynamic routes. RSS
+`lastBuildDate` records the newest item publication date.
+
+To enable GoatCounter, register the `axylusion` site in GoatCounter and set
+the GitHub Actions repository variable `AXYLUSION_GOATCOUNTER_ENABLED` to
+`true`. Run the Pages workflow and verify a page view in the GoatCounter
+dashboard. The build loads analytics when the variable is enabled. No API key
+is needed. [GoatCounter setup](https://www.goatcounter.com/help/start)

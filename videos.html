@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'nonce-axylusion-cinematic-schema' https://gc.zgo.at/count.js; connect-src 'self' https://axylusion.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; upgrade-insecure-requests">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Videos | Axy Lusion</title>
     <meta name="description" content="AI-generated videos by Kol Tregaskes. Animated art, motion graphics, and experimental video content.">
@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="manifest" href="site.webmanifest">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<noscript><style>@media (max-width:767px){.site-menu-button[aria-expanded="false"] + #site-menu{display:grid}.site-menu-button{display:none}}</style></noscript>
 
   <!-- SEO:start -->
   <link rel="canonical" href="https://axylusion.com/videos.html">
@@ -47,7 +48,7 @@
             <a href="index.html" class="logo">
                 <span class="logo-text">Axy Lusion</span>
             </a>
-            <nav class="main-nav">
+            <button type="button" class="site-menu-button" data-site-menu-button aria-expanded="false" aria-controls="site-menu">Menu</button><nav class="main-nav" id="site-menu">
                 <a href="gallery.html" class="nav-link">Gallery</a>
                 <a href="videos.html" class="nav-link active">Videos</a>
                 <a href="music.html" class="nav-link">Music</a>
@@ -175,6 +176,8 @@
                 <a href="blog.html">Blog</a>
                 <a href="news.html">News</a>
         <a href="privacy.html">Privacy</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
             </nav>
             <nav class="footer-group" aria-label="Projects">
                 <span>Projects</span>

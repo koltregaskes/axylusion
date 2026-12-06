@@ -9,7 +9,7 @@ test('selecting each hero image updates its visible credit with its image and da
     .replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   const items = JSON.parse(decoded);
-  const nodes = Object.fromEntries(['bg', 'ref', 'date', 'prompt', 'credit'].map(key => [key, {
+  const nodes = Object.fromEntries(['image', 'ref', 'date', 'prompt', 'credit'].map(key => [key, {
     textContent: '', setAttribute(name, value) { this[name] = value; },
   }]));
   const buttons = items.map((_, index) => ({
@@ -20,6 +20,7 @@ test('selecting each hero image updates its visible credit with its image and da
   const document = {
     querySelector(selector) {
       if (selector === '[data-hero-strip]') return strip;
+      if (selector === '.cn-hero__img') return nodes.image;
       return nodes[selector.match(/^\[data-hero-(\w+)\]$/)?.[1]] || null;
     },
     querySelectorAll() { return []; },
@@ -28,7 +29,8 @@ test('selecting each hero image updates its visible credit with its image and da
   runInNewContext(readFileSync(new URL('./cinematic.js', import.meta.url), 'utf8'), {document});
   buttons.forEach((button, index) => {
     button.click();
-    assert.equal(nodes.bg.style, items[index].style);
+    assert.equal(nodes.image.src, items[index].image.src);
+    assert.equal(nodes.image.srcset, items[index].image.srcset);
     assert.equal(nodes.date.textContent, items[index].date);
     assert.equal(nodes.credit.textContent, items[index].credit);
     assert.match(nodes.credit.textContent, /Kol Tregaskes .* Midjourney v\d .* AI-generated/);

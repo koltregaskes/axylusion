@@ -13,6 +13,7 @@ Warnings:
 """
 
 from __future__ import annotations
+from gallery_media import gallery_sources
 
 from alist_status import publication_issues
 
@@ -316,7 +317,7 @@ def main() -> int:
 
     # Guard: data/gallery.json visible count must match rendered gallery.html card count.
     if gallery_items:
-        visible_count = sum(1 for item in gallery_items if str(item.get("media_status") or "") != "unavailable")
+        visible_count = sum(bool(gallery_sources(item)) for item in gallery_items)
         rendered_ids = extract_gallery_ids_from_html(PROJECT_DIR / "gallery.html")
         card_count = len(rendered_ids)
         html_card_count = count_gallery_cards_in_html(PROJECT_DIR / "gallery.html")

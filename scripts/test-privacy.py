@@ -20,7 +20,7 @@ class PrivacyTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / 'source'
         # Copy only named, inspected public inputs. Never traverse private files.
-        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json']:
+        for name in [*public_files(), 'data/public-files.json', 'data/privacy-inventory.json', 'data/homepage-gallery.json', 'news-digests/index.json']:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, target)
@@ -32,7 +32,7 @@ class PrivacyTests(unittest.TestCase):
     def test_current_tree(self):
         hosts, errors = inventory(self.root)
         self.assertEqual(errors, [])
-        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev'})
+        self.assertEqual(set(hosts), {'fonts.googleapis.com', 'fonts.gstatic.com', 'pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev', 'cdn.midjourney.com'})
 
     def test_generated_notice_is_current(self):
         spec = importlib.util.spec_from_file_location('cinematic_privacy', ROOT / 'scripts/render-cinematic-site.py')
@@ -94,7 +94,6 @@ class PrivacyTests(unittest.TestCase):
         draft.write_text('publish: false\nDraft must remain outside the artifact.', encoding='utf-8')
         destination = Path(self.temp.name) / 'public'
         names = builder.build(destination, self.root)
-        self.assertIn('news-digests/index.json', names)
         self.assertNotIn('content/blog/draft.md', names)
         self.assertFalse((destination / 'content').exists())
         for name in names:

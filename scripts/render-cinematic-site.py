@@ -11,6 +11,7 @@ from __future__ import annotations
 from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
+from gallery_media import gallery_sources, homepage_thumbnail
 
 import argparse
 import hashlib
@@ -19,7 +20,7 @@ import re
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from seo import enhance_html, gallery_images
 from provenance import (provenance_fields, credit_text, PRODUCTION, PROMPT_NOT_LOGGED,
                         RIGHTS_PATH, RIGHTS_STATEMENT, TERMS_URL)
@@ -334,12 +335,18 @@ def untitled_note(compact: bool = False) -> str:
       </div>"""
 
 
-def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "") -> str:
+def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "", media: tuple[str, ...] | None = None, thumbnail: bool = False) -> str:
     ref = escape(str(item.get("ref") or frame_ref(index)))
     date = escape(fmt_date(str(item.get("created") or "")))
     prompt = escape(prompt_for(item))
-    src = escape(image_source(item))
-    img = f'<img class="cn-frame__img" src="{src}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async">' if src else ""
+    sources = media if media is not None else (image_source(item),)
+    img = ""
+    if thumbnail:
+        thumb = homepage_thumbnail(item)
+        img = image_tag("cn-frame__img", thumb, escape(image_alt(item)), sizes="(max-width: 640px) calc(100vw - 32px), 42vw")
+    elif sources and sources[0]:
+        fallback = f' data-media-fallback="{escape(sources[1])}"' if len(sources) > 1 else ""
+        img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async"{fallback}>'
     cap = (
         f'<figcaption class="cn-frame__cap"><span class="cn-frame__cap-label">Prompt</span><span class="cn-frame__cap-text">{prompt}</span></figcaption>'
         if caption
@@ -353,7 +360,7 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
         <div class="cn-frame__vignette" aria-hidden="true"></div>
         <div class="cn-frame__corner"><span>{ref}</span><span>/</span><span>{date}</span></div>
         {cap}
-      </figure>{provenance_line(item) if src else ''}"""
+      </figure>{provenance_line(item) if img else ''}"""
 
 
 def provenance_line(item: dict, hero: bool = False) -> str:
@@ -385,11 +392,14 @@ def base_schema() -> list[dict]:
     ]
 
 
-def page_shell(path: str, title: str, description: str, active: str, body: str, schema: list[dict] | None = None) -> str:
+def page_shell(path: str, title: str, description: str, active: str, body: str, schema: list[dict] | None = None, preload: str = "") -> str:
     prefix = "../" if path.startswith("a-list/") else ""
     graph = {"@context": "https://schema.org", "@graph": base_schema() + (schema or [])}
     canonical = page_url(path)
-    return ensure_navigation(enhance_html(f"""<!doctype html>
+    font_styles = '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">'
+    if path == "index.html":
+        font_styles = font_styles[:-1] + ' media="print" data-home-fonts>' + f'<noscript>{font_styles}</noscript>'
+    return enhance_html(ensure_navigation(f"""<!doctype html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
@@ -407,9 +417,10 @@ def page_shell(path: str, title: str, description: str, active: str, body: str, 
   <link rel="canonical" href="{escape(canonical)}">
   <link rel="manifest" href="{prefix}site.webmanifest">
   <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+  {preload}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  {font_styles}
   <link rel="stylesheet" href="{prefix}cinematic.css">
   <script type="application/ld+json" nonce="{SCHEMA_NONCE}">{json.dumps(graph, ensure_ascii=True)}</script>
 </head>
@@ -424,15 +435,24 @@ def page_shell(path: str, title: str, description: str, active: str, body: str, 
   </div>
 </body>
 </html>
-""", path))
+"""), path)
+
+
+def image_tag(cls: str, thumb: dict, alt: str, sizes: str, eager: bool = False) -> str:
+    priority = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img class="{cls}" src="{thumb["src"]}" srcset="{thumb["srcset"]}" sizes="{sizes}" alt="{alt}" {priority}>'
+
+
+HERO_SIZES = "100vw"
 
 
 def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     items = home_items or gallery_items[:18]
     hero = items[0]
+    hero_thumb = homepage_thumbnail(hero, hero=True)
     reel = items
     strip = "".join(
-        f'<div class="cn-strip__item"><button class="cn-strip__cell{" is-on" if i == 0 else ""}" style="{escape(frame_style(item))}" data-hero-index="{i}" aria-label="Show {escape(str(item.get("ref")))}"><span class="cn-strip__ref">{escape(str(item.get("ref")))}</span></button>{provenance_line(item)}</div>'
+        f'<div class="cn-strip__item"><button class="cn-strip__cell{" is-on" if i == 0 else ""}" data-hero-index="{i}" aria-label="Show {escape(str(item.get("ref")))}">{image_tag("cn-strip__img", homepage_thumbnail(item), "", "(max-width: 767px) 100px, 12vw")}<span class="cn-strip__ref">{escape(str(item.get("ref")))}</span></button>{provenance_line(item)}</div>'
         for i, item in enumerate(items[:8])
     )
     rows = []
@@ -441,7 +461,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
             f"""
             <article class="cn-reel__row">
               <div class="cn-reel__num">{index + 1:02d}</div>
-              <div class="cn-reel__frame">{frame(item, index, ratio='16/9', mode='full')}</div>
+              <div class="cn-reel__frame">{frame(item, index, ratio='16/9', mode='full', thumbnail=True)}</div>
               <div class="cn-reel__meta">
                 <span class="cn-kicker cn-kicker--sm">{escape(str(item.get('ref')))} / {escape(fmt_date(str(item.get('created'))))}</span>
                 <p class="cn-reel__prompt">&quot;{escape(prompt_for(item))}&quot;</p>
@@ -455,7 +475,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
                 "ref": item.get("ref"),
                 "date": fmt_date_long(str(item.get("created") or "")),
                 "prompt": prompt_for(item),
-                "style": frame_style(item),
+                "image": homepage_thumbnail(item, hero=True),
                 "credit": credit_text(item),
             }
             for item in items[:8]
@@ -464,7 +484,8 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     )
     body = f"""
       <section class="cn-hero">
-        <div class="cn-hero__bg" data-hero-bg style="{escape(frame_style(hero))}">
+        <div class="cn-hero__bg" style="{escape(frame_style(hero, with_image=False))}">
+          {image_tag("cn-hero__img", hero_thumb, "", HERO_SIZES, eager=True)}
           <div class="cn-frame__grain" aria-hidden="true"></div>
           <div class="cn-frame__vignette" aria-hidden="true"></div>
         </div>
@@ -501,23 +522,26 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
         "Cinematic AI art, video, music, and creative tool coverage by Kol Tregaskes.",
         "",
         body,
+        preload=f'<link rel="preload" as="image" imagesrcset="{hero_thumb["srcset"]}" imagesizes="{HERO_SIZES}" fetchpriority="high">',
     )
 
 
 def render_gallery(gallery_items: list[dict]) -> str:
+    media_items = [(item, gallery_sources(item)) for item in gallery_items]
+    media_items = [(item, sources) for item, sources in media_items if sources]
     cards = []
-    for index, item in enumerate(gallery_items):
+    for index, (item, sources) in enumerate(media_items):
         prompt = prompt_for(item)
         model = str(item.get("model") or item.get("source") or "Unknown")
         type_label = str(item.get("type") or "image").title()
         haystack = " ".join([prompt, str(item.get("id")), str(item.get("ref")), fmt_date(str(item.get("created")))]).lower()
         cards.append(
             f"""
-            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
-              {frame(item, index, caption=False)}
+            <article class="cn-gallery-card{' is-collapsed' if index >= 24 else ''}" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
+              {frame(item, index, caption=False, media=sources)}
             </article>"""
         )
-    models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item in gallery_items})
+    models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item, _ in media_items})
     model_options = "".join(f'<option value="{escape(model)}">{escape(model)}</option>' for model in models)
     artwork = [
         {
@@ -529,12 +553,12 @@ def render_gallery(gallery_items: list[dict]) -> str:
             "creator": {"@id": "https://koltregaskes.com/#person-kol"},
             "artMedium": f"AI image generation ({item.get('model') or item.get('source') or 'Midjourney'})",
             "artform": "Digital art",
-            "image": {"@id": image_source(item) + "#image"},
+            "image": {"@id": urljoin(DOMAIN + "/", sources[0]) + "#image"},
             "dateCreated": item.get("created"),
             "url": f"{DOMAIN}/gallery.html#frame-{str(item.get('ref')).lower()}",
             "isPartOf": {"@id": f"{DOMAIN}/gallery.html#gallery"},
         }
-        for item in gallery_items if image_source(item)
+        for item, sources in media_items
     ]
     schema = [
         {
@@ -547,7 +571,7 @@ def render_gallery(gallery_items: list[dict]) -> str:
     ]
     body = f"""
       <section class="cn-pagehead">
-        <div class="cn-pagehead__inner"><span class="cn-kicker">Archive / {len(gallery_items):04d} frames</span><h1 class="cn-h1">Gallery</h1><p class="cn-lede">The complete image archive. Search by prompt fragment, frame ref, ID, date, type, or model.</p>{untitled_note()}</div>
+        <div class="cn-pagehead__inner"><span class="cn-kicker">Archive / {len(media_items):04d} frames</span><h1 class="cn-h1">Gallery</h1><p class="cn-lede">The complete image archive. Search by prompt fragment, frame ref, ID, date, type, or model.</p>{untitled_note()}</div>
       </section>
       <section class="cn-controls" aria-label="Gallery controls">
         <label class="cn-search" for="gallery-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="gallery-search" type="search" placeholder="Search prompts, frame refs, IDs or dates" data-gallery-search><span class="cn-search__hint">/</span></label>
@@ -563,7 +587,7 @@ def render_gallery(gallery_items: list[dict]) -> str:
       </section>
       <section class="cn-grid" data-gallery-grid aria-live="polite">{''.join(cards)}</section>
       <div class="cn-news-empty cn-hidden" data-gallery-empty><span class="cn-kicker">No matches</span><p>No frames match the current filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-gallery-reset>Reset filters</button></div>
-      <div class="cn-pager"><button class="cn-cta cn-cta--ghost" type="button" data-gallery-more>Load 24 more</button><span data-gallery-count>0001 - 0024 of {len(gallery_items):04d}</span></div>"""
+      <div class="cn-pager"><button class="cn-cta cn-cta--ghost" type="button" data-gallery-more>Load 24 more</button><span data-gallery-count>{("0001" if media_items else "0000")} - {min(24, len(media_items)):04d} of {len(media_items):04d}</span></div>"""
     return page_shell("gallery.html", "Gallery | Axy Lusion", "Untitled AI-generated frames by Kol Tregaskes, indexed by frame reference and date.", "Gallery", body, schema)
 
 
@@ -643,7 +667,7 @@ def render_blog(gallery_items: list[dict]) -> str:
     body = f"""
       <section class="cn-pagehead"><div class="cn-pagehead__inner"><span class="cn-kicker">Journal</span><h1 class="cn-h1">Blog</h1><p class="cn-lede">Notes behind the images, tools, videos, and decisions. Slower posts for process and project context.</p>{untitled_note(True)}</div></section>
       <section class="cn-blog-hero"><div class="cn-blog-hero__cover">{frame(cover, 3, ratio='3/2', mode='full')}</div><div class="cn-blog-hero__copy"><span class="cn-kicker">Featured / 2 April 2026</span><h2 class="cn-h2">Welcome to Axy Lusion</h2><p>A short introduction to the site, what lives on it, and why the project exists.</p><div class="cn-blog-hero__meta"><span>5 min read</span><span class="cn-rule"></span><span>Welcome / Intro</span></div><a class="cn-cta cn-cta--primary" href="blog-welcome.html">Read the post</a></div></section>
-      <section class="cn-blog-list"><div class="cn-blog-list__head"><span class="cn-kicker">All posts / 1</span><h2 class="cn-h2">Archive</h2></div><a class="cn-blog-row" href="blog-welcome.html"><span class="cn-blog-row__date">02 / 04 / 26</span><span class="cn-blog-row__body"><strong>Welcome to Axy Lusion</strong><span>Hello, this is me, this is what lives on the site, and this is what you can expect from the project going forward.</span><span class="cn-tags"><span>Welcome</span><span>Intro</span></span></span><span class="cn-blog-row__arrow">-&gt;</span></a><div class="cn-blog-empty"><span class="cn-kicker">Coming soon</span><p>Process notes on the comic series, the upcoming Suno EP, and a deeper writeup on how the news pipeline is built.</p></div></section>"""
+      <section class="cn-blog-list"><div class="cn-blog-list__head"><span class="cn-kicker">All posts / 1</span><h2 class="cn-h2">Archive</h2></div><a class="cn-blog-row" href="blog-welcome.html"><span class="cn-blog-row__date">02 / 04 / 26</span><span class="cn-blog-row__body"><strong>Welcome to Axy Lusion</strong><span>Hello, this is me, this is what lives on the site, and this is what you can expect from the project going forward.</span><span class="cn-tags"><span>Welcome</span><span>Intro</span></span></span><span class="cn-blog-row__arrow">-&gt;</span></a></section>"""
     return page_shell("blog.html", "Blog | Axy Lusion", "Process notes and updates from the Axy Lusion archive.", "Blog", body, [{"@type": "Blog", "@id": f"{DOMAIN}/blog.html#blog", "name": "Axy Lusion Blog", "publisher": {"@id": f"{DOMAIN}/#organization"}}])
 
 
@@ -665,6 +689,21 @@ def render_about(gallery_items: list[dict]) -> str:
     return page_shell("about.html", "About | Axy Lusion", "About Kol Tregaskes and the Axy Lusion creative archive.", "About", body, schema)
 
 
+def render_contact() -> str:
+    email = contact_link()
+    email_paragraph = f"<p>Email {email}.</p>" if email else ""
+    body = f"""
+      <section class="cn-pagehead"><div class="cn-pagehead__inner cn-about-grid__body cn-privacy">
+        <h1 class="cn-h1">Contact</h1>
+        <p class="cn-lede">Get in touch with Kol Tregaskes about Axy Lusion, collaborations or permission to use an image.</p>
+        {email_paragraph}
+        <p>For image enquiries, include the frame reference or gallery link and how you plan to use it.</p>
+        <p>You can also reach me on <a href="https://x.com/Axylusion">X</a> or <a href="https://www.instagram.com/axylusion">Instagram</a>.</p>
+      </div></section>"""
+    return page_shell("contact.html", "Contact | Axy Lusion",
+                      "Contact Kol Tregaskes about Axy Lusion, collaborations and image licensing.", "", body)
+
+
 def render_privacy() -> str:
     inventory = read_json(ROOT / "data/privacy-inventory.json")
     providers = "".join(
@@ -684,27 +723,27 @@ def render_privacy() -> str:
         <span class="cn-kicker">About this site</span><h1 class="cn-h1">Privacy</h1>
         <p>Last updated: <time datetime="{escape(inventory['last_updated'])}">{fmt_date_long(inventory['last_updated'])}</time>.</p>
         <h2 class="cn-h3">Who runs Axy Lusion</h2>
-        <p>I am Kol Tregaskes. I run this creative portfolio as an individual and am the controller responsible for personal information I handle through it. For a privacy question or request, use the contact links on the <a href="about.html">About page</a>, including <a href="https://x.com/Axylusion">X</a> or <a href="https://www.instagram.com/axylusion">Instagram</a>. There is no verified site email address published yet. Contacting me on a social platform also involves that platform.</p>
+        <p>I am Kol Tregaskes. I run this creative portfolio as an individual and am the controller responsible for personal information I handle through it. For a privacy question or request, use the contact links on the <a href="contact.html">Contact page</a>, including <a href="https://x.com/Axylusion">X</a> or <a href="https://www.instagram.com/axylusion">Instagram</a>. Contacting me on a social platform also involves that platform.</p>
         <h2 class="cn-h3">What happens when you browse</h2>
-        <p>The current site has no forms, accounts, analytics or newsletter sign-up. Its scripts set no cookies and use neither localStorage nor sessionStorage. Gallery search and news filters stay in page memory and reset when you reload. Your browser may cache files in the usual way.</p>
-        <p>Pages are served directly by GitHub Pages. Fonts and some images come from the providers below. Each request gives the provider your IP address, user agent (browser details), the requested file and the time of the request. A referrer may also be sent, depending on your browser and referrer policy; cross-site requests from pages using this site's strict-origin-when-cross-origin policy normally send only the site's origin, not the full page address.</p>
+        <p>The current site has no forms, accounts or newsletter sign-up. Its scripts set no cookies and use neither localStorage nor sessionStorage. Gallery search and news filters stay in page memory and reset when you reload. Your browser may cache files in the usual way.</p>
+        <p>Pages are served directly by GitHub Pages. Fonts, some images and optional analytics use the providers below. Each request gives the provider your IP address, user agent (browser details), the requested file and the time of the request. A referrer may also be sent, depending on your browser and referrer policy; cross-site requests from pages using this site's strict-origin-when-cross-origin policy normally send only the site's origin, not the full page address.</p>
         <ul>{providers}</ul>
-        <p>I use these services to display and protect the portfolio, relying on my legitimate interests in running a working, secure website. Provider logs are not an analytics dashboard operated by this site. Their retention settings have not been confirmed. Providers may process information outside the UK; their policies explain their own practices, retention and transfer arrangements. I do not promise a particular retention period or UK-only processing.</p>
+        <p>I use these services to display and protect the portfolio, relying on my legitimate interests in running a working, secure website. The provider policies below describe how each service retains information. Providers may process information outside the UK; their policies explain their own practices, retention and transfer arrangements. I do not promise a particular retention period or UK-only processing.</p>
         <p>Cloudflare provides DNS and the R2 image service. A Cloudflare proxy for page traffic is only proposed and awaits Kol's approval; it is not the current page-serving setup.</p>
         <h2 class="cn-h3">External links and media</h2>
         <p>Links lead to Kol's other websites, social profiles, creative tools, news sources and ElevenLabs music listings and licence pages. These include X, Instagram, YouTube, TikTok, Midjourney, Suno and GitHub. When you follow a link, the destination's privacy practices apply.</p>
         <p>There are no embedded social feeds, audio players or video players on the current pages. Music and video links take you to the external provider.</p>
-        <h2 class="cn-h3">No analytics or newsletter yet</h2>
-        <p><strong>Planned, not active:</strong> Axy's own cookieless analytics would measure site use. No collector is connected today. Cookieless does not automatically mean anonymous or exempt from privacy and storage rules; the data fields, purpose, retention and any consent requirements will be reviewed before activation.</p>
-        <p><strong>Planned, not active:</strong> a newsletter using Resend would store your email address, chosen categories and consent time. The plan is double opt-in, with an unsubscribe link in each email. There is no subscription or sending service connected today. I will update this page with the actual arrangements before either service goes live.</p>
+        <h2 class="cn-h3">Analytics and newsletter</h2>
+        <p>When enabled, GoatCounter measures page use so I can understand which parts of the portfolio people visit. It processes the page path, referral, browser and screen information to produce aggregate counts. GoatCounter says it sets no visitor cookies and does not retain IP addresses or full browser user agents. See <a href="https://www.goatcounter.com/help/privacy">GoatCounter's privacy policy</a> for its processing and retention details.</p>
+        <p>There is currently no newsletter subscription or email sending service connected to this site.</p>
         <h2 class="cn-h3">Your rights and complaints</h2>
         <p>Under UK GDPR, you can ask for access to personal information held about you and for inaccurate information to be corrected. Depending on the circumstances, you can ask for deletion or restriction, object to processing (including processing based on legitimate interests), or request portability. Where processing relies on consent, you can withdraw it. These rights have conditions and do not all apply to every type of processing.</p>
-        <p>Use the About page contact routes above to make a request. You can also <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner's Office (ICO)</a>, the UK's data protection regulator.</p>
+        <p>Use the Contact page routes above to make a request. You can also <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner's Office (ICO)</a>, the UK's data protection regulator.</p>
         <h2 class="cn-h3">Change history</h2>
         <ul>{history}</ul>
       </div></section>"""
     return page_shell("privacy.html", "Privacy | Axy Lusion",
-                      "How Axy Lusion uses hosting, Google Fonts, image delivery and external links.", "", body)
+                      "How Axy Lusion uses hosting, image delivery, external links and optional analytics.", "", body)
 
 
 def render_alist(snapshot: dict | None = None) -> str:
@@ -716,15 +755,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--page",
-        choices=("all", "home", "news", "gallery", "about", "blog", "privacy"),
+        choices=("all", "home", "news", "gallery", "about", "blog", "privacy", "contact"),
         default="all",
         help="Render every cinematic page or a selected page without migrating data.",
     )
     args = parser.parse_args()
 
-    if args.page == "privacy":
-        write_page(ROOT / "privacy.html", render_privacy())
-        print("Rendered the privacy page.")
+    if args.page in ("privacy", "contact"):
+        render = render_privacy if args.page == "privacy" else render_contact
+        write_page(ROOT / f"{args.page}.html", render())
+        print(f"Rendered the {args.page} page.")
         return
 
     if args.page in ("about", "blog"):
@@ -759,6 +799,7 @@ def main() -> None:
     write_page(ROOT / "blog.html", render_blog(gallery_items))
     write_page(ROOT / "about.html", render_about(gallery_items))
     write_page(ROOT / "privacy.html", render_privacy())
+    write_page(ROOT / "contact.html", render_contact())
     # No snapshot is read, including on the default full render (#615, #1508).
     for path, html in holding_outputs().items():
         write_page(path, html)

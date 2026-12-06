@@ -1,23 +1,47 @@
 {
-  "last_updated": "2026-11-15",
+  "last_updated": "2026-12-06",
   "providers": [
     {
       "name": "GitHub Pages",
-      "hosts": ["axylusion.com"],
+      "hosts": [
+        "axylusion.com"
+      ],
       "purpose": "Delivers this site's pages and files. GitHub receives standard request logs, including your IP address and request details.",
       "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
     },
     {
       "name": "Google Fonts",
-      "hosts": ["fonts.googleapis.com", "fonts.gstatic.com"],
+      "hosts": [
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ],
       "purpose": "Delivers the stylesheet and font files used by these pages.",
       "policy": "https://policies.google.com/privacy"
     },
     {
       "name": "Cloudflare R2",
-      "hosts": ["pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev"],
-      "purpose": "Delivers gallery and homepage images when your browser loads them.",
+      "hosts": [
+        "pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev"
+      ],
+      "purpose": "Delivers archive images when your browser loads them.",
       "policy": "https://www.cloudflare.com/privacypolicy/"
+    },
+    {
+      "name": "Midjourney CDN",
+      "hosts": [
+        "cdn.midjourney.com"
+      ],
+      "purpose": "Provides a fallback gallery image when the R2 copy cannot load.",
+      "policy": "https://docs.midjourney.com/hc/en-us/articles/32083472637453-Privacy-Policy"
+    },
+    {
+      "name": "GoatCounter",
+      "hosts": [
+        "gc.zgo.at",
+        "axylusion.goatcounter.com"
+      ],
+      "purpose": "Delivers the analytics script and receives page views when analytics is enabled.",
+      "policy": "https://www.goatcounter.com/help/privacy"
     }
   ],
   "link_only_js_hosts": [
@@ -31,6 +55,10 @@
     {
       "date": "2026-11-15",
       "change": "Expanded the existing notice with contact routes, provider disclosures, browser storage, planned services and visitors' rights. No new service was activated."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Documented gallery image fallback, the contact page and the optional GoatCounter integration."
     }
   ]
 }
