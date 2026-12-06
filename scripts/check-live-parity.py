@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://axylusion.com"
-EXTRA = {"sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "styles.css", "cinematic.css", "cross-site-nav.js", "scripts/cinematic.js", "favicon.svg", "site.webmanifest", "images/social-default.png", "data/gallery.json", "data/homepage-gallery.json"}
+EXTRA = {"sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "styles.css", "cinematic.css", "cross-site-nav.js", "scripts/cinematic.js", "scripts/gallery.js", "favicon.svg", "site.webmanifest", "images/social-default.png", "data/gallery.json", "data/homepage-gallery.json"}
 HEADERS = ("Server", "Content-Security-Policy", "Strict-Transport-Security", "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy")
 
 def git(*args):

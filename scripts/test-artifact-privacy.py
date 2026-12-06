@@ -21,6 +21,18 @@ class ArtifactPrivacy(unittest.TestCase):
         print('Retained fixture:', cls.fixture)
     def test_exact_artifact(self):
         self.assertEqual(inventory(self.site, ROOT)[1], [])
+    def test_enabled_analytics_has_narrow_csp_and_disclosure(self):
+        site = self.fixture / 'analytics-enabled'
+        builder.build(site, analytics=True)
+        evidence, errors = inventory(site, ROOT)
+        self.assertEqual(errors, [])
+        self.assertIn('gc.zgo.at', evidence)
+        self.assertIn('axylusion.goatcounter.com', evidence)
+        html = (site / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('data-goatcounter="https://axylusion.goatcounter.com/count"', html)
+        self.assertIn("connect-src 'self' https://axylusion.goatcounter.com/count;", html)
+        self.assertNotIn('data-goatcounter=', (self.site / 'index.html').read_text(encoding='utf-8'))
+
     def test_artifact_only_tracker_fails_source_still_passes(self):
         path = self.site / 'scripts/cinematic.js'
         original = path.read_bytes()

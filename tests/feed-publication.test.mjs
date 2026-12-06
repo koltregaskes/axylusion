@@ -1,27 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 
-const refresh=readFileSync('.github/workflows/refresh-routed-feed.yml','utf8');
-const pages=readFileSync('.github/workflows/pages.yml','utf8');
+const pages = readFileSync(".github/workflows/pages.yml", "utf8");
 
-test('the feed refresh no longer requests a legacy Pages build', () => {
-  // GITHUB_TOKEN pushes do not start push-triggered workflows, so pages.yml
-  // deploys when the refresh finishes on main.
-  assert.doesNotMatch(refresh,/pages\/builds/);
-  assert.doesNotMatch(refresh,/pages:\s*write/);
-  assert.doesNotMatch(refresh,/actions\/deploy-pages|actions\/upload-pages-artifact/);
-  assert.match(refresh,/^name: Refresh routed feed$/m);
-});
-
-test('pages.yml deploys after every finished refresh on main, including partial coverage', () => {
-  const trigger=pages.slice(pages.indexOf('workflow_run:'),pages.indexOf('\npermissions:'));
-  assert.match(trigger,/workflows: \["Refresh routed feed"\]/);
-  assert.match(trigger,/types: \[completed\]/);
-  assert.match(trigger,/branches: \["main"\]/);
-  // checkout must build main, not the refresh run's older commit.
-  assert.match(pages,/uses: actions\/checkout@v\d+\s+with:\s+ref: main/);
-  assert.match(pages,/contains\(fromJSON\('\["success", "failure"\]'\), github\.event\.workflow_run\.conclusion\)/);
+test("Pages builds from main when the Mac publisher pushes", () => {
+  assert.equal(existsSync(".github/workflows/refresh-routed-feed.yml"), false);
+  assert.doesNotMatch(pages, /workflow_run:|news-feed-latest/);
+  assert.match(pages, /push:\s+branches: \["main"\]/);
+  assert.match(pages, /uses: actions\/checkout@v\d+\s+with:\s+ref: main/);
+  assert.match(pages, /test -f news-digests\/index\.json/);
 });
 
 test('pages.yml publishes only the allowlisted build', () => {
