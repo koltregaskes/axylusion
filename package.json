@@ -23,6 +23,6 @@
   },
   "homepage": "https://github.com/koltregaskes/axylusion#readme",
   "dependencies": {
-    "playwright": "^1.65.1"
+    "playwright": "^1.65.2"
   }
 }
