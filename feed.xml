@@ -7,20 +7,38 @@
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Creative AI digest: 2026-12-06</title>
-      <link>https://axylusion.com/news-digests/digest-2026-12-06.md</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Image Generation: https://docs.grok.com/developers/tools/image-generation
+      <title>Creative AI digest: 2026-12-07</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-07.md</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Tidal Is Building a Safe Haven From AI Music Slop: https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/
+YouTube is demonetizing AI music: https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music
+Image Generation: https://docs.grok.com/developers/tools/image-generation
 Video Generation: https://docs.grok.com/developers/model-capabilities/video/generation
 Image Generation: https://docs.grok.com/developers/model-capabilities/images/generation
-8 more iPhone Duo apps that put its foldable screen to good use: https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/</description>
+Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space: https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</description>
       <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-06.md</guid>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-07.md</guid>
+    </item>
+    <item>
+      <title>Tidal Is Building a Safe Haven From AI Music Slop</title>
+      <link>https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Wired AI</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</guid>
+    </item>
+    <item>
+      <title>YouTube is demonetizing AI music</title>
+      <link>https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The Verge AI</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music</guid>
     </item>
     <item>
       <title>Image Generation</title>
       <link>https://docs.grok.com/developers/tools/image-generation</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>xAI API release notes</description>
       <category>Image</category>
       <guid isPermaLink="true">https://docs.grok.com/developers/tools/image-generation</guid>
@@ -28,7 +46,7 @@ Image Generation: https://docs.grok.com/developers/model-capabilities/images/gen
     <item>
       <title>Video Generation</title>
       <link>https://docs.grok.com/developers/model-capabilities/video/generation</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>xAI API release notes</description>
       <category>Video</category>
       <guid isPermaLink="true">https://docs.grok.com/developers/model-capabilities/video/generation</guid>
@@ -36,10 +54,32 @@ Image Generation: https://docs.grok.com/developers/model-capabilities/images/gen
     <item>
       <title>Image Generation</title>
       <link>https://docs.grok.com/developers/model-capabilities/images/generation</link>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <description>xAI API release notes</description>
       <category>Image</category>
       <guid isPermaLink="true">https://docs.grok.com/developers/model-capabilities/images/generation</guid>
+    </item>
+    <item>
+      <title>Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
+      <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Cognitive Revolution</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</guid>
+    </item>
+    <item>
+      <title>Creative AI digest: 2026-12-06</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-06.md</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Tidal Is Building a Safe Haven From AI Music Slop: https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/
+Image Generation: https://docs.grok.com/developers/tools/image-generation
+Video Generation: https://docs.grok.com/developers/model-capabilities/video/generation
+Image Generation: https://docs.grok.com/developers/model-capabilities/images/generation
+8 more iPhone Duo apps that put its foldable screen to good use: https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/
+YouTube is demonetizing AI music: https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music
+Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space: https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-06.md</guid>
     </item>
     <item>
       <title>8 more iPhone Duo apps that put its foldable screen to good use</title>
@@ -1099,41 +1139,6 @@ ElevenLabs CEO Says Annual Recurring Revenue Has Reached $600 Million: https://s
       <description>Superpower Daily</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/elevenlabs-ceo-says-annual-recurring-revenue-has-reached-600-million</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-24</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-24.md</link>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
-      <description>20 minutes with the CEO of ElevenLabs, now reportedly valued at $22B: https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/
-Vogue sent robots down the runway at Vogue World, and people were not impressed: https://techcrunch.com/2026/09/23/vogue-sent-robots-down-the-runway-at-vogue-world-and-people-were-not-impressed/
-YouTube Adds AI Video Feedback and Thumbnail Testing to Studio: https://superpowerdaily.com/posts/youtube-adds-ai-video-feedback-and-thumbnail-testing-to-studio
-YouTube Will Let Viewers Create AI Video Feeds From Written Requests: https://superpowerdaily.com/posts/youtube-will-let-viewers-create-ai-video-feeds-from-written-requests</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-24.md</guid>
-    </item>
-    <item>
-      <title>Vogue sent robots down the runway at Vogue World, and people were not impressed</title>
-      <link>https://techcrunch.com/2026/09/23/vogue-sent-robots-down-the-runway-at-vogue-world-and-people-were-not-impressed/</link>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/09/23/vogue-sent-robots-down-the-runway-at-vogue-world-and-people-were-not-impressed/</guid>
-    </item>
-    <item>
-      <title>YouTube Adds AI Video Feedback and Thumbnail Testing to Studio</title>
-      <link>https://superpowerdaily.com/posts/youtube-adds-ai-video-feedback-and-thumbnail-testing-to-studio</link>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/youtube-adds-ai-video-feedback-and-thumbnail-testing-to-studio</guid>
-    </item>
-    <item>
-      <title>YouTube Will Let Viewers Create AI Video Feeds From Written Requests</title>
-      <link>https://superpowerdaily.com/posts/youtube-will-let-viewers-create-ai-video-feeds-from-written-requests</link>
-      <pubDate>Thu, 24 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/youtube-will-let-viewers-create-ai-video-feeds-from-written-requests</guid>
     </item>
   </channel>
 </rss>
