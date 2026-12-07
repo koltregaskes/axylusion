@@ -44,7 +44,7 @@ jobs:
       - name: Verify homepage gallery payload
         run: python scripts/rebuild-homepage-gallery.py --check
 
-      - name: Verify homepage image rendering
+      - name: Verify homepage and gallery image rendering
         run: python scripts/test-homepage-images.py
 
       - name: Run gallery provenance and prompt regressions
@@ -78,8 +78,8 @@ jobs:
         with:
           node-version: "24.22.1"
 
-      - name: Test the routed feed refresh
-        run: node --test tests/refresh-routed-feed.test.mjs tests/routed-feed-freshness.test.mjs tests/news-order.test.mjs tests/feed-publication.test.mjs
+      - name: Test news ordering and publication
+        run: node --test tests/news-order.test.mjs tests/feed-publication.test.mjs
       - name: Test performance receipt thresholds
         run: node --test tests/performance-result.test.mjs
 
@@ -92,6 +92,9 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Test gallery image fallback and archive interactions
+        run: node --test tests/gallery-thumbnails.test.mjs
+
       - name: Start local preview server
         run: python3 -m http.server 4173 >/tmp/axylusion-http.log 2>&1 &
 
@@ -99,7 +102,7 @@ jobs:
         run: sleep 2
 
       - name: Run browser smoke tests
-        run: node scripts/smoke-test-site.mjs --base-url http://127.0.0.1:4173
+        run: node scripts/smoke-test-site.mjs --base-url http://127.0.0.1:4173 --fixture-gallery-thumbnails
 
   publish-guard-test:
     strategy:

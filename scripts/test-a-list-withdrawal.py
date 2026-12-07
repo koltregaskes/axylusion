@@ -82,7 +82,7 @@ class WithdrawalTests(unittest.TestCase):
     def test_privacy_notice_does_not_advertise_withdrawn_rankings(self):
         text = (ROOT / 'privacy.html').read_text(encoding='utf-8')
         self.assertNotRegex(text, r'(?i)a-list|artificial\s*analysis|artificialanalysis|arena Elo|tool rankings')
-        self.assertIn('No analytics or newsletter yet', text)
+        self.assertIn('Analytics and newsletter', text)
 
 
 if __name__ == '__main__':

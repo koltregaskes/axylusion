@@ -87,10 +87,16 @@ def inventory(root=ROOT, policy_root=None):
                 for part in attrs.get(key, '').split(','):
                     if part.strip():
                         reference(part.strip().split()[0], self.name, line, tag + '.' + key)
-            if tag == 'link' and set(attrs.get('rel', '').split()) & {'stylesheet', 'preconnect', 'dns-prefetch', 'preload', 'modulepreload', 'prefetch', 'icon', 'manifest'}:
+            if tag == 'script' and attrs.get('data-goatcounter'):
+                reference(attrs['data-goatcounter'], self.name, line, 'analytics endpoint')
+            if tag == 'link' and attrs.get('href') and set(attrs.get('rel', '').split()) & {'stylesheet', 'preconnect', 'dns-prefetch', 'preload', 'modulepreload', 'prefetch', 'icon', 'manifest'}:
                 reference(attrs.get('href', ''), self.name, line, 'link.' + attrs.get('rel', ''))
             if tag in ('a', 'area') and attrs.get('href'):
-                reference(attrs['href'], self.name, line, 'navigation', navigation=True)
+                is_image_fallback = 'cn-gallery-original' in attrs.get('class', '').split()
+                reference(attrs['href'], self.name, line, 'gallery fallback' if is_image_fallback else 'navigation',
+                          navigation=not is_image_fallback)
+            if attrs.get('data-media-fallback'):
+                reference(attrs['data-media-fallback'], self.name, line, 'image fallback')
             for value in attrs.get('ping', '').split():
                 reference(value, self.name, line, 'link ping')
             css(attrs.get('style', ''), self.name, line)
@@ -133,7 +139,9 @@ def inventory(root=ROOT, policy_root=None):
         elif isinstance(value, list):
             for child in value: media_fields(child, name)
     for name in names:
-        if name.endswith('.json'):
+        if name == 'data/gallery-archive.json':
+            Page('gallery.html').feed(''.join(json.loads((root / name).read_text(encoding='utf-8'))))
+        elif name.endswith('.json'):
             media_fields(json.loads((root / name).read_text(encoding='utf-8')), name)
     for host, refs in sorted(evidence.items()):
         if host not in allowed:

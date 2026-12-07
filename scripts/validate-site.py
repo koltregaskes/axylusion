@@ -13,6 +13,7 @@ Warnings:
 """
 
 from __future__ import annotations
+from gallery_media import gallery_sources
 
 from alist_status import publication_issues
 
@@ -23,6 +24,7 @@ import subprocess
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from gallery_media import read_gallery_markup
 from urllib.parse import urlparse
 
 
@@ -52,7 +54,7 @@ INSECURE_HTTP_PATTERN = re.compile(r"http://(?!127\.0\.0\.1|localhost)[^\s)>\"]+
 def extract_gallery_ids_from_html(path: Path) -> list[str]:
     """Extract rendered gallery card IDs from gallery.html via data-item-id attributes."""
     try:
-        contents = path.read_text(encoding="utf-8", errors="ignore")
+        contents = read_gallery_markup(path)
     except OSError:
         return []
     return re.findall(r'data-item-id=["\']([^"\']+)["\']', contents)
@@ -60,7 +62,7 @@ def extract_gallery_ids_from_html(path: Path) -> list[str]:
 def count_gallery_cards_in_html(path: Path) -> int:
     """Count rendered gallery cards by detecting <article class=... cn-gallery-card ...>."""
     try:
-        contents = path.read_text(encoding="utf-8", errors="ignore")
+        contents = read_gallery_markup(path)
     except OSError:
         return 0
     pattern = re.compile(r'<article\b[^>]*class=["\'][^"\']*\bcn-gallery-card\b[^"\']*["\']', re.IGNORECASE)
@@ -316,7 +318,7 @@ def main() -> int:
 
     # Guard: data/gallery.json visible count must match rendered gallery.html card count.
     if gallery_items:
-        visible_count = sum(1 for item in gallery_items if str(item.get("media_status") or "") != "unavailable")
+        visible_count = sum(bool(gallery_sources(item)) for item in gallery_items)
         rendered_ids = extract_gallery_ids_from_html(PROJECT_DIR / "gallery.html")
         card_count = len(rendered_ids)
         html_card_count = count_gallery_cards_in_html(PROJECT_DIR / "gallery.html")

@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+from gallery_media import R2_THUMBS
 ROOT = Path(__file__).resolve().parent.parent
 
 def classify(status=None, error=None, final_url=None):
@@ -26,6 +27,11 @@ class Links(HTMLParser):
             return
         for key in ("href", "src"):
             value = attrs.get(key, "")
+
+            # Generated R2 thumbnails are staged independently of GitHub CI.
+            # The build validates every candidate URL and the upload checks inventory.
+            if tag == "img" and key == "src" and value.startswith(R2_THUMBS):
+                continue
             if urlsplit(value).scheme in ("https", "http") and urlsplit(value).hostname != "axylusion.com":
                 self.urls.add(value.split("#")[0])
 
