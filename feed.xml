@@ -6,33 +6,78 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Creative AI digest: 2026-12-07</title>
-      <link>https://axylusion.com/news-digests/digest-2026-12-07.md</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Tidal Is Building a Safe Haven From AI Music Slop: https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/
-Guardian finds unlabelled AI music across five major streaming platforms: https://superpowerdaily.com/posts/guardian-finds-unlabelled-ai-music-across-five-major-streaming-platforms
-YouTube is demonetizing AI music: https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music
-Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space: https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</description>
+      <title>Creative AI digest: 2026-12-08</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-08.md</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Guardian finds unlabelled AI music across five major streaming platforms: https://superpowerdaily.com/posts/guardian-finds-unlabelled-ai-music-across-five-major-streaming-platforms
+Suno wants to redefine what counts as AI-generated music with new label: https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/
+Suno proposes ‘human-authored’ labels for AI-assisted songs: https://superpowerdaily.com/posts/suno-proposes-human-authored-labels-for-ai-assisted-songs
+Google prepares Neon Banana image generation for Antigravity: https://www.testingcatalog.com/google-prepares-neon-banana-image-generation-for-antigravity/
+Indie artist Zanther sues Udio, alleging an artist-name prompt recreated his chorus: https://superpowerdaily.com/posts/indie-artist-zanther-sues-udio-alleging-an-artist-name-prompt-recreated-his-chorus
+Suno moves to label AI songs with human input as streaming platforms tighten the screws: https://superintelligencenews.com/applications/ai-music-labeling-suno-human-input-tag/</description>
       <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-07.md</guid>
-    </item>
-    <item>
-      <title>Tidal Is Building a Safe Haven From AI Music Slop</title>
-      <link>https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Wired AI</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</guid>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-08.md</guid>
     </item>
     <item>
       <title>Guardian finds unlabelled AI music across five major streaming platforms</title>
       <link>https://superpowerdaily.com/posts/guardian-finds-unlabelled-ai-music-across-five-major-streaming-platforms</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <description>Superpower Daily</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/guardian-finds-unlabelled-ai-music-across-five-major-streaming-platforms</guid>
+    </item>
+    <item>
+      <title>Suno wants to redefine what counts as AI-generated music with new label</title>
+      <link>https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TechCrunch AI</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/</guid>
+    </item>
+    <item>
+      <title>Suno proposes ‘human-authored’ labels for AI-assisted songs</title>
+      <link>https://superpowerdaily.com/posts/suno-proposes-human-authored-labels-for-ai-assisted-songs</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superpower Daily</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superpowerdaily.com/posts/suno-proposes-human-authored-labels-for-ai-assisted-songs</guid>
+    </item>
+    <item>
+      <title>Google prepares Neon Banana image generation for Antigravity</title>
+      <link>https://www.testingcatalog.com/google-prepares-neon-banana-image-generation-for-antigravity/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TestingCatalog (AI leaks and rumours)</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://www.testingcatalog.com/google-prepares-neon-banana-image-generation-for-antigravity/</guid>
+    </item>
+    <item>
+      <title>Indie artist Zanther sues Udio, alleging an artist-name prompt recreated his chorus</title>
+      <link>https://superpowerdaily.com/posts/indie-artist-zanther-sues-udio-alleging-an-artist-name-prompt-recreated-his-chorus</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superpower Daily</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superpowerdaily.com/posts/indie-artist-zanther-sues-udio-alleging-an-artist-name-prompt-recreated-his-chorus</guid>
+    </item>
+    <item>
+      <title>Suno moves to label AI songs with human input as streaming platforms tighten the screws</title>
+      <link>https://superintelligencenews.com/applications/ai-music-labeling-suno-human-input-tag/</link>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superintelligence Newsletter</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superintelligencenews.com/applications/ai-music-labeling-suno-human-input-tag/</guid>
+    </item>
+    <item>
+      <title>Creative AI digest: 2026-12-07</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-07.md</link>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Guardian finds unlabelled AI music across five major streaming platforms: https://superpowerdaily.com/posts/guardian-finds-unlabelled-ai-music-across-five-major-streaming-platforms
+YouTube is demonetizing AI music: https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music
+Google prepares Neon Banana image generation for Antigravity: https://www.testingcatalog.com/google-prepares-neon-banana-image-generation-for-antigravity/
+Indie artist Zanther sues Udio, alleging an artist-name prompt recreated his chorus: https://superpowerdaily.com/posts/indie-artist-zanther-sues-udio-alleging-an-artist-name-prompt-recreated-his-chorus</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-07.md</guid>
     </item>
     <item>
       <title>YouTube is demonetizing AI music</title>
@@ -41,14 +86,6 @@ Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/
       <description>The Verge AI</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music</guid>
-    </item>
-    <item>
-      <title>Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
-      <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</link>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Cognitive Revolution</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-06</title>
@@ -63,6 +100,14 @@ YouTube is demonetizing AI music: https://www.theverge.com/ai-artificial-intelli
 Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space: https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-06.md</guid>
+    </item>
+    <item>
+      <title>Tidal Is Building a Safe Haven From AI Music Slop</title>
+      <link>https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Wired AI</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/</guid>
     </item>
     <item>
       <title>Image Generation</title>
@@ -95,6 +140,14 @@ Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/
       <description>TechCrunch AI</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/</guid>
+    </item>
+    <item>
+      <title>Jev, the System 1 Model: TypeSafe AI's Diogo Almeida on Maximizing Intelligence/$, from Latent.Space</title>
+      <link>https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</link>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Cognitive Revolution</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://www.cognitiverevolution.ai/jev-the-system-1-model-typesafe-ai-s-diogo-almeida-on-maximizing-intelligence-from-latent-space-newsletter/</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-05</title>
@@ -1121,31 +1174,6 @@ British celebrities beat AI companies lobbying to get free use of their work. Th
       <description>British celebrities beat AI companies lobbying to get free use of their work. They have a warning for Australia: https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-27.md</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-25</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-25.md</link>
-      <pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate>
-      <description>ElevenLabs’ CEO on margins, IPO timing, and telling customers they’re talking to a bot: https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/
-ElevenLabs CEO Says Annual Recurring Revenue Has Reached $600 Million: https://superpowerdaily.com/posts/elevenlabs-ceo-says-annual-recurring-revenue-has-reached-600-million</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-25.md</guid>
-    </item>
-    <item>
-      <title>ElevenLabs’ CEO on margins, IPO timing, and telling customers they’re talking to a bot</title>
-      <link>https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/</link>
-      <pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/</guid>
-    </item>
-    <item>
-      <title>ElevenLabs CEO Says Annual Recurring Revenue Has Reached $600 Million</title>
-      <link>https://superpowerdaily.com/posts/elevenlabs-ceo-says-annual-recurring-revenue-has-reached-600-million</link>
-      <pubDate>Fri, 25 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/elevenlabs-ceo-says-annual-recurring-revenue-has-reached-600-million</guid>
     </item>
   </channel>
 </rss>
