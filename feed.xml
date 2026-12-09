@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-09</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-09.md</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I SOLVED AI Video Editing: https://www.youtube.com/shorts/gv5jE511B9o</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-09.md</guid>
+    </item>
+    <item>
+      <title>I SOLVED AI Video Editing</title>
+      <link>https://www.youtube.com/shorts/gv5jE511B9o</link>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Matthew Berman (YouTube)</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://www.youtube.com/shorts/gv5jE511B9o</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-08</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-08.md</link>
@@ -1165,14 +1181,6 @@ British celebrities beat AI companies lobbying to get free use of their work. Th
       <description>The Guardian (World)</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-27</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-27.md</link>
-      <pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate>
-      <description>British celebrities beat AI companies lobbying to get free use of their work. They have a warning for Australia: https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-27.md</guid>
     </item>
   </channel>
 </rss>
