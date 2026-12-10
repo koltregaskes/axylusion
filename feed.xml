@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-10</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-10.md</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Text-to-Speech docs: https://docs.grok.com/developers/model-capabilities/audio/text-to-speech</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-10.md</guid>
+    </item>
+    <item>
+      <title>Text-to-Speech docs</title>
+      <link>https://docs.grok.com/developers/model-capabilities/audio/text-to-speech</link>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>xAI API release notes</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://docs.grok.com/developers/model-capabilities/audio/text-to-speech</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-09</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-09.md</link>
@@ -1164,23 +1180,6 @@ Instagram Bets on AI Coaching to Help Creators Game the Algorithm: https://super
       <description>TechCrunch AI</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-09-28</title>
-      <link>https://axylusion.com/news-digests/digest-2026-09-28.md</link>
-      <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
-      <description>ElevenLabs’ new v4 speech model supports more expression control and 90 languages: https://techcrunch.com/2026/09/28/elevenlabs-new-v4-speech-model-supports-more-expression-control-and-90-languages/
-British celebrities beat AI companies lobbying to get free use of their work. They have a warning for Australia: https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-09-28.md</guid>
-    </item>
-    <item>
-      <title>British celebrities beat AI companies lobbying to get free use of their work. They have a warning for Australia</title>
-      <link>https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</link>
-      <pubDate>Mon, 28 Sep 2026 00:00:00 +0000</pubDate>
-      <description>The Guardian (World)</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://www.theguardian.com/australia-news/2026/sep/28/uk-celebrity-warning-for-australia-ai-copyright</guid>
     </item>
   </channel>
 </rss>
