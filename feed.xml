@@ -11,7 +11,8 @@
       <title>Creative AI digest: 2026-12-12</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-12.md</link>
       <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11): https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/</description>
+      <description>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11): https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/
+release-publish/b82b0fe86359-1797043086: fix(macos): use the configured ElevenLabs key for Talk (#218716): https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fb82b0fe86359-1797043086</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-12.md</guid>
     </item>
@@ -22,6 +23,14 @@
       <description>Simon Willison's Blog</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/</guid>
+    </item>
+    <item>
+      <title>release-publish/b82b0fe86359-1797043086: fix(macos): use the configured ElevenLabs key for Talk (#218716)</title>
+      <link>https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fb82b0fe86359-1797043086</link>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+      <description>GitHub Releases · OpenClaw</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://github.com/openclaw/openclaw/releases/tag/release-publish%2Fb82b0fe86359-1797043086</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-11</title>
