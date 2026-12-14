@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-14</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-14.md</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>3D AI, short runway: @nmwsharp flagged UW PhD recruitment: https://www.digg.com/ai/t3tx08mf</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-14.md</guid>
+    </item>
+    <item>
+      <title>3D AI, short runway: @nmwsharp flagged UW PhD recruitment</title>
+      <link>https://www.digg.com/ai/t3tx08mf</link>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Digg AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://www.digg.com/ai/t3tx08mf</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-12</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-12.md</link>
@@ -1172,49 +1188,6 @@ FLUX 3 Image: https://bfl.ai/models/flux-3-image</description>
       <description>Hacker News</description>
       <category>Image</category>
       <guid isPermaLink="true">https://bfl.ai/models/flux-3-image</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-01</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-01.md</link>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Instagram rolls out an AI video assistant for creators: https://techcrunch.com/2026/09/30/instagram-rolls-out-an-ai-video-assistant-for-creators/
-Runway Brings Video Pretraining to Robot Control With Praxis-1: https://superpowerdaily.com/posts/runway-brings-video-pretraining-to-robot-control-with-praxis-1
-Google figures out how to watermark AI-designed proteins: https://arstechnica.com/science/2026/09/google-figures-out-how-to-watermark-ai-designed-proteins/
-Instagram Bets on AI Coaching to Help Creators Game the Algorithm: https://superintelligencenews.com/applications/instagram-ai-creative-assistant-creators/</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-01.md</guid>
-    </item>
-    <item>
-      <title>Instagram rolls out an AI video assistant for creators</title>
-      <link>https://techcrunch.com/2026/09/30/instagram-rolls-out-an-ai-video-assistant-for-creators/</link>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/09/30/instagram-rolls-out-an-ai-video-assistant-for-creators/</guid>
-    </item>
-    <item>
-      <title>Runway Brings Video Pretraining to Robot Control With Praxis-1</title>
-      <link>https://superpowerdaily.com/posts/runway-brings-video-pretraining-to-robot-control-with-praxis-1</link>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/runway-brings-video-pretraining-to-robot-control-with-praxis-1</guid>
-    </item>
-    <item>
-      <title>Google figures out how to watermark AI-designed proteins</title>
-      <link>https://arstechnica.com/science/2026/09/google-figures-out-how-to-watermark-ai-designed-proteins/</link>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Ars Technica Science</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://arstechnica.com/science/2026/09/google-figures-out-how-to-watermark-ai-designed-proteins/</guid>
-    </item>
-    <item>
-      <title>Instagram Bets on AI Coaching to Help Creators Game the Algorithm</title>
-      <link>https://superintelligencenews.com/applications/instagram-ai-creative-assistant-creators/</link>
-      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superintelligence Newsletter</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://superintelligencenews.com/applications/instagram-ai-creative-assistant-creators/</guid>
     </item>
   </channel>
 </rss>
