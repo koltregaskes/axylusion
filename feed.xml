@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-15</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-15.md</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>teortaxesTex on a Kling 4.5 Preview demo: “I'm never watching anime again”: https://www.digg.com/ai/7rrqrduc</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-15.md</guid>
+    </item>
+    <item>
+      <title>teortaxesTex on a Kling 4.5 Preview demo: “I'm never watching anime again”</title>
+      <link>https://www.digg.com/ai/7rrqrduc</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Digg AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://www.digg.com/ai/7rrqrduc</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-14</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-14.md</link>
@@ -1163,31 +1179,6 @@ King Charles and Elton John in the audience for Apple music workshop: https://ww
       <description>BBC News (World)</description>
       <category>Video</category>
       <guid isPermaLink="true">https://www.bbc.co.uk/news/articles/cwgkvygg5nzvo?at_medium=RSS&amp;at_campaign=rss</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-02</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-02.md</link>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Suno Opens Speech Beta to Generate Spoken Words and Music in One Track: https://superpowerdaily.com/posts/suno-opens-speech-beta-to-generate-spoken-words-and-music-in-one-track
-FLUX 3 Image: https://bfl.ai/models/flux-3-image</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-02.md</guid>
-    </item>
-    <item>
-      <title>Suno Opens Speech Beta to Generate Spoken Words and Music in One Track</title>
-      <link>https://superpowerdaily.com/posts/suno-opens-speech-beta-to-generate-spoken-words-and-music-in-one-track</link>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/suno-opens-speech-beta-to-generate-spoken-words-and-music-in-one-track</guid>
-    </item>
-    <item>
-      <title>FLUX 3 Image</title>
-      <link>https://bfl.ai/models/flux-3-image</link>
-      <pubDate>Fri, 02 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Hacker News</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://bfl.ai/models/flux-3-image</guid>
     </item>
   </channel>
 </rss>
