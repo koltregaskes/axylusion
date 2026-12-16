@@ -37,6 +37,12 @@ jobs:
           AXYLUSION_GOATCOUNTER_ENABLED: ${{ vars.AXYLUSION_GOATCOUNTER_ENABLED }}
         run: python scripts/build-public.py --output "$RUNNER_TEMP/_site"
 
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public "$RUNNER_TEMP/_site"
+
+      - name: Include published articles
+        run: python3 scripts/article-queue.py copy-public "$RUNNER_TEMP/_site"
+
       - name: Prove nothing outside the allowlist is published
         run: |
           cd "$RUNNER_TEMP/_site"
