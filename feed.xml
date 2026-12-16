@@ -6,7 +6,32 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-16</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-16.md</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>A more helpful creative agent in Google Flow: https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/
+Google pushes AI music into editable production with Lyria 4: https://superintelligencenews.com/applications/ai-music-google-lyria-4/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-16.md</guid>
+    </item>
+    <item>
+      <title>A more helpful creative agent in Google Flow</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google AI Blog</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/</guid>
+    </item>
+    <item>
+      <title>Google pushes AI music into editable production with Lyria 4</title>
+      <link>https://superintelligencenews.com/applications/ai-music-google-lyria-4/</link>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superintelligence Newsletter</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superintelligencenews.com/applications/ai-music-google-lyria-4/</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-15</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-15.md</link>
@@ -1163,22 +1188,6 @@ King Charles and Elton John in the audience for Apple music workshop: https://ww
       <description>Superpower Daily</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/melius-raises-25-million-to-automate-creative-production-with-ai-agents</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-03</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-03.md</link>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>
-      <description>US road rage killer's sentence quashed because AI video of victim was shown in court: https://www.bbc.co.uk/news/articles/cwgkvygg5nzvo?at_medium=RSS&amp;at_campaign=rss</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-03.md</guid>
-    </item>
-    <item>
-      <title>US road rage killer's sentence quashed because AI video of victim was shown in court</title>
-      <link>https://www.bbc.co.uk/news/articles/cwgkvygg5nzvo?at_medium=RSS&amp;at_campaign=rss</link>
-      <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>
-      <description>BBC News (World)</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://www.bbc.co.uk/news/articles/cwgkvygg5nzvo?at_medium=RSS&amp;at_campaign=rss</guid>
     </item>
   </channel>
 </rss>
