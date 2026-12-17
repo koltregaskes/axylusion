@@ -6,7 +6,50 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-17</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-17.md</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What artists taught us about creative tools in 2026: https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/
+How Higgsfield built a fast-growing business around AI video: https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/
+ByteDance announced Seedance 2.6, its new video generation model: https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/
+Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40: https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-17.md</guid>
+    </item>
+    <item>
+      <title>What artists taught us about creative tools in 2026</title>
+      <link>https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google AI Blog</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</guid>
+    </item>
+    <item>
+      <title>How Higgsfield built a fast-growing business around AI video</title>
+      <link>https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TechCrunch AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</guid>
+    </item>
+    <item>
+      <title>ByteDance announced Seedance 2.6, its new video generation model</title>
+      <link>https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TestingCatalog (AI leaks and rumours)</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</guid>
+    </item>
+    <item>
+      <title>Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40</title>
+      <link>https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</link>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>VentureBeat AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-16</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-16.md</link>
@@ -24,14 +67,6 @@ Google pushes AI music into editable production with Lyria 4: https://superintel
       <description>Google AI Blog</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/</guid>
-    </item>
-    <item>
-      <title>ByteDance announced Seedance 2.6, its new video generation model</title>
-      <link>https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</link>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <description>TestingCatalog (AI leaks and rumours)</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</guid>
     </item>
     <item>
       <title>Google pushes AI music into editable production with Lyria 4</title>
@@ -1181,22 +1216,6 @@ King Charles and Elton John in the audience for Apple music workshop: https://ww
       <description>BBC Entertainment &amp; Arts</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://www.bbc.co.uk/news/articles/c6398n8x13zyo?at_medium=RSS&amp;at_campaign=rss</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-06</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-06.md</link>
-      <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Melius Raises $25 Million to Automate Creative Production With AI Agents: https://superpowerdaily.com/posts/melius-raises-25-million-to-automate-creative-production-with-ai-agents</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-06.md</guid>
-    </item>
-    <item>
-      <title>Melius Raises $25 Million to Automate Creative Production With AI Agents</title>
-      <link>https://superpowerdaily.com/posts/melius-raises-25-million-to-automate-creative-production-with-ai-agents</link>
-      <pubDate>Tue, 06 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/melius-raises-25-million-to-automate-creative-production-with-ai-agents</guid>
     </item>
   </channel>
 </rss>
