@@ -6,7 +6,77 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-18</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-18.md</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Higgsfield CTO explains why cheaper AI video still needs creative specialists: https://superpowerdaily.com/posts/higgsfield-cto-explains-why-cheaper-ai-video-still-needs-creative-specialists
+What artists taught us about creative tools in 2026: https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/
+How Higgsfield built a fast-growing business around AI video: https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/
+Suno introduces Spin to remix AI music with sliders and presets: https://superpowerdaily.com/posts/suno-introduces-spin-to-remix-ai-music-with-sliders-and-presets
+Suno’s new Spin feature lets users remix AI music without writing prompts: https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/
+Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40: https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40
+Meta opens its voice AI to developers, with background task handoffs: https://superpowerdaily.com/posts/meta-opens-its-voice-ai-to-developers-with-background-task-handoffs</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-18.md</guid>
+    </item>
+    <item>
+      <title>Higgsfield CTO explains why cheaper AI video still needs creative specialists</title>
+      <link>https://superpowerdaily.com/posts/higgsfield-cto-explains-why-cheaper-ai-video-still-needs-creative-specialists</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superpower Daily</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://superpowerdaily.com/posts/higgsfield-cto-explains-why-cheaper-ai-video-still-needs-creative-specialists</guid>
+    </item>
+    <item>
+      <title>What artists taught us about creative tools in 2026</title>
+      <link>https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google AI Blog</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</guid>
+    </item>
+    <item>
+      <title>How Higgsfield built a fast-growing business around AI video</title>
+      <link>https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TechCrunch AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</guid>
+    </item>
+    <item>
+      <title>Suno introduces Spin to remix AI music with sliders and presets</title>
+      <link>https://superpowerdaily.com/posts/suno-introduces-spin-to-remix-ai-music-with-sliders-and-presets</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superpower Daily</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superpowerdaily.com/posts/suno-introduces-spin-to-remix-ai-music-with-sliders-and-presets</guid>
+    </item>
+    <item>
+      <title>Suno’s new Spin feature lets users remix AI music without writing prompts</title>
+      <link>https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>TechCrunch AI</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/</guid>
+    </item>
+    <item>
+      <title>Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40</title>
+      <link>https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>VentureBeat AI</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</guid>
+    </item>
+    <item>
+      <title>Meta opens its voice AI to developers, with background task handoffs</title>
+      <link>https://superpowerdaily.com/posts/meta-opens-its-voice-ai-to-developers-with-background-task-handoffs</link>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Superpower Daily</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://superpowerdaily.com/posts/meta-opens-its-voice-ai-to-developers-with-background-task-handoffs</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-17</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-17.md</link>
@@ -19,36 +89,12 @@ Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globa
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-17.md</guid>
     </item>
     <item>
-      <title>What artists taught us about creative tools in 2026</title>
-      <link>https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</link>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Google AI Blog</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/</guid>
-    </item>
-    <item>
-      <title>How Higgsfield built a fast-growing business around AI video</title>
-      <link>https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</link>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/</guid>
-    </item>
-    <item>
       <title>ByteDance announced Seedance 2.6, its new video generation model</title>
       <link>https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</link>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>TestingCatalog (AI leaks and rumours)</description>
       <category>Video</category>
       <guid isPermaLink="true">https://www.testingcatalog.com/capcut-says-bytedances-seedance-2-6-is-coming-soon/</guid>
-    </item>
-    <item>
-      <title>Meta's Muse Video 2 overtakes Google as the highest scoring AI video model globally, offering 30-second clips for $2.40</title>
-      <link>https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</link>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <description>VentureBeat AI</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-16</title>
@@ -1191,31 +1237,6 @@ One Nation Reportedly Screens AI Video With Racist Tropes at Victorian Campaign 
 One Nation’s AI video is vile and tired – but the ensloppification of Australian politics doesn’t stop there: https://www.theguardian.com/australia-news/2026/oct/09/one-nations-ai-video-is-vile-and-tired-but-the-ensloppification-of-australian-politics-doesnt-stop-there-ntwnfb</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-08.md</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-07</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-07.md</link>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product: https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/
-King Charles and Elton John in the audience for Apple music workshop: https://www.bbc.co.uk/news/articles/c6398n8x13zyo?at_medium=RSS&amp;at_campaign=rss</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-07.md</guid>
-    </item>
-    <item>
-      <title>Ex-Ramp engineers raise $20M for platform Melius after scrapping their first product</title>
-      <link>https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/</link>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/10/06/ex-ramp-engineers-raise-20m-for-platform-melius-after-scrapping-their-first-product/</guid>
-    </item>
-    <item>
-      <title>King Charles and Elton John in the audience for Apple music workshop</title>
-      <link>https://www.bbc.co.uk/news/articles/c6398n8x13zyo?at_medium=RSS&amp;at_campaign=rss</link>
-      <pubDate>Wed, 07 Oct 2026 00:00:00 +0000</pubDate>
-      <description>BBC Entertainment &amp; Arts</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://www.bbc.co.uk/news/articles/c6398n8x13zyo?at_medium=RSS&amp;at_campaign=rss</guid>
     </item>
   </channel>
 </rss>
