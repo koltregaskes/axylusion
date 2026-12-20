@@ -184,7 +184,7 @@ img {
   align-items: center;
   color: var(--axl-muted);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 600;
   letter-spacing: 0.15em;
   text-decoration: none;
@@ -223,7 +223,7 @@ img {
   border-radius: 999px;
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -248,14 +248,14 @@ img {
 .cn-kicker {
   color: var(--axyl-amber-light);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
 
 .cn-kicker--sm {
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.18em;
 }
 
@@ -331,7 +331,7 @@ img {
   border-radius: 999px;
   padding: 13px 24px;
   font-family: var(--display);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.16em;
   text-decoration: none;
@@ -362,7 +362,7 @@ img {
 .cn-cta--sm {
   min-height: 38px;
   padding: 9px 16px;
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
 }
 
 .cn-note {
@@ -500,7 +500,7 @@ img {
   background: rgba(6, 6, 6, 0.74);
   color: var(--axl-cream);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
@@ -523,7 +523,7 @@ img {
 .cn-frame__cap-label {
   color: var(--axyl-amber-light);
   font-family: var(--mono);
-  font-size: max(9px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -582,7 +582,7 @@ img {
   margin-bottom: 20px;
   color: var(--axyl-amber-light);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -669,7 +669,7 @@ img {
   bottom: 10px;
   z-index: 2;
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -734,7 +734,7 @@ img {
   margin: 0;
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -826,7 +826,7 @@ img {
 .cn-search__hint {
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -885,7 +885,7 @@ img {
   color: var(--axl-muted);
   background: #100e0b;
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -951,7 +951,7 @@ img {
   margin: 34px auto 92px;
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1055,7 +1055,7 @@ img {
 .cn-digest__yr {
   color: var(--axyl-amber-light);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.15em;
 }
@@ -1102,7 +1102,7 @@ img {
   border-radius: 999px;
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1134,7 +1134,7 @@ img {
   margin: 22px 0;
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1164,7 +1164,7 @@ img {
 .cn-blog-row__arrow {
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.11em;
   text-transform: uppercase;
@@ -1267,7 +1267,7 @@ img {
   border-radius: 999px;
   color: var(--axl-muted);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-decoration: none;
@@ -1355,7 +1355,7 @@ img {
   margin: 4px 0 14px;
   color: var(--axyl-amber-light);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1370,7 +1370,7 @@ img {
   margin: 12px 0;
   color: var(--axl-cream);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
 }
 
@@ -1416,7 +1416,7 @@ img {
   border-radius: 14px;
   color: var(--axl-muted);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
 }
 
 .cn-alist__arena strong {
@@ -1455,7 +1455,7 @@ img {
 .cn-footer__copy {
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1475,7 +1475,7 @@ img {
   margin: 0 0 4px;
   color: var(--axl-amber);
   font-family: var(--mono);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -1483,7 +1483,7 @@ img {
 .cn-footer__group a {
   color: var(--axl-faint);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
@@ -1518,7 +1518,7 @@ img {
 .cn-footer__estate p {
   margin: 0 0 4px;
   color: var(--axl-amber);
-  font-size: max(10px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.16em;
 }
 
@@ -1537,7 +1537,7 @@ img {
 .cn-footer__estate-cta {
   justify-self: end;
   color: var(--axl-amber);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   letter-spacing: 0.12em;
   text-decoration: none;
   white-space: nowrap;
@@ -1642,7 +1642,7 @@ img {
 
   .cn-nav a {
     min-height: 28px;
-    font-size: max(9px, var(--mobile-label-size, 0px));
+    font-size: max(12px, var(--mobile-label-size, 12px));
   }
 
   .cn-nav a.is-active::after {
@@ -1779,7 +1779,7 @@ img {
   .cn-frame__corner {
     top: 10px;
     left: 10px;
-    font-size: max(9px, var(--mobile-label-size, 0px));
+    font-size: max(12px, var(--mobile-label-size, 12px));
   }
 
 }
@@ -1829,7 +1829,7 @@ img {
 .cn-store-meta dt {
   color: var(--axyl-amber, #f0b453);
   font-family: var(--mono);
-  font-size: max(11px, var(--mobile-label-size, 0px));
+  font-size: max(12px, var(--mobile-label-size, 12px));
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
