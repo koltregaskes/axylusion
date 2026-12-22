@@ -8,7 +8,7 @@ test("Pages builds from main when the Mac publisher pushes", () => {
   assert.equal(existsSync(".github/workflows/refresh-routed-feed.yml"), false);
   assert.doesNotMatch(pages, /workflow_run:|news-feed-latest/);
   assert.match(pages, /push:\s+branches: \["main"\]/);
-  assert.match(pages, /uses: actions\/checkout@v\d+\s+with:\s+ref: main/);
+  assert.match(pages, /uses: actions\/checkout@v\d+\s+with:\s+ref: \$\{\{ github\.ref == 'refs\/heads\/main' && 'main' \|\| github\.ref \}\}/);
   assert.match(pages, /test -f news-digests\/index\.json/);
 });
 
