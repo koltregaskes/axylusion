@@ -422,9 +422,17 @@ img {
   margin-bottom: 12px;
 }
 
-.cn-hero__meta,
 .cn-hero__inner > .cn-display-sub {
   color: var(--axl-cream);
+}
+
+/* The archive reference and date sit over changing artwork, so they carry their
+   own backing. The child selector outranks the later .cn-hero__meta rule. */
+.cn-hero__inner > .cn-hero__meta {
+  width: fit-content;
+  padding: 8px 12px;
+  background: #120f0b;
+  color: #f5e6c8;
 }
 
 .cn-provenance {
