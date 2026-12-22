@@ -34,7 +34,12 @@ try {
       const file = resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
       if (!file.startsWith(root + sep) || url.pathname.split('/').some(p => p.startsWith('.'))) return route.fulfill({ status: 403, body: '' });
       const mime = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp' };
-      try { await route.fulfill({ body: await readFile(file), contentType: mime[extname(file)] || 'application/octet-stream' }); }
+      try {
+        let body = await readFile(file);
+        // Audit a forwarding page itself: following it leaves the artifact and audits the browser's error page.
+        if (extname(file) === '.html') body = body.toString().replace(/<meta http-equiv="refresh"[^>]*>/i, '');
+        await route.fulfill({ body, contentType: mime[extname(file)] || 'application/octet-stream' });
+      }
       catch { await route.fulfill({ status: 404, body: '' }); }
     });
     for (const path of routes) {
