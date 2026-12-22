@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-22</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-22.md</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS: https://mesmer.tools/free-tools/tts-generator</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-22.md</guid>
+    </item>
+    <item>
+      <title>Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS</title>
+      <link>https://mesmer.tools/free-tools/tts-generator</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://mesmer.tools/free-tools/tts-generator</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-19</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-19.md</link>
@@ -1207,40 +1223,6 @@ Black Forest Labs opens FLUX 3 Image Klein weights, with free commercial use lim
       <description>ArtCraft releases 13 free, AI-assisted alternatives to Adobe and Microsoft apps: https://superpowerdaily.com/posts/artcraft-releases-13-free-ai-assisted-alternatives-to-adobe-and-microsoft-apps</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-14.md</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-09</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-09.md</link>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Navy and Shield AI Commit Another $300 Million to AI-Piloted X-BAT Aircraft: https://superpowerdaily.com/posts/navy-and-shield-ai-commit-another-300-million-to-ai-piloted-x-bat-aircraft
-One Nation Reportedly Screens AI Video With Racist Tropes at Victorian Campaign Launch: https://superpowerdaily.com/posts/one-nation-reportedly-screens-ai-video-with-racist-tropes-at-victorian-campaign-launch
-One Nation’s AI video is vile and tired – but the ensloppification of Australian politics doesn’t stop there: https://www.theguardian.com/australia-news/2026/oct/09/one-nations-ai-video-is-vile-and-tired-but-the-ensloppification-of-australian-politics-doesnt-stop-there-ntwnfb</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-09.md</guid>
-    </item>
-    <item>
-      <title>Navy and Shield AI Commit Another $300 Million to AI-Piloted X-BAT Aircraft</title>
-      <link>https://superpowerdaily.com/posts/navy-and-shield-ai-commit-another-300-million-to-ai-piloted-x-bat-aircraft</link>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/navy-and-shield-ai-commit-another-300-million-to-ai-piloted-x-bat-aircraft</guid>
-    </item>
-    <item>
-      <title>One Nation Reportedly Screens AI Video With Racist Tropes at Victorian Campaign Launch</title>
-      <link>https://superpowerdaily.com/posts/one-nation-reportedly-screens-ai-video-with-racist-tropes-at-victorian-campaign-launch</link>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/one-nation-reportedly-screens-ai-video-with-racist-tropes-at-victorian-campaign-launch</guid>
-    </item>
-    <item>
-      <title>One Nation’s AI video is vile and tired – but the ensloppification of Australian politics doesn’t stop there</title>
-      <link>https://www.theguardian.com/australia-news/2026/oct/09/one-nations-ai-video-is-vile-and-tired-but-the-ensloppification-of-australian-politics-doesnt-stop-there-ntwnfb</link>
-      <pubDate>Fri, 09 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Guardian (World)</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://www.theguardian.com/australia-news/2026/oct/09/one-nations-ai-video-is-vile-and-tired-but-the-ensloppification-of-australian-politics-doesnt-stop-there-ntwnfb</guid>
     </item>
   </channel>
 </rss>
