@@ -75,6 +75,15 @@ class CopyTool(unittest.TestCase):
             self.assertEqual(list(found), [HELD])
             self.assertEqual(found[HELD](), b"first")
 
+    def test_stored_original_still_counts_new_thumbnails(self):
+        thumbnails = ["t400", "t800"]
+        allowance = upload.THUMBNAIL_ALLOWANCE
+        self.assertEqual(upload.space_needed({}, "k", 100, thumbnails), 100 + allowance)
+        self.assertEqual(upload.space_needed({"k": 100}, "k", 100, thumbnails), allowance)
+        self.assertEqual(upload.space_needed({"k": 100, "t400": 1, "t800": 1}, "k", 100, thumbnails), 0)
+        with self.assertRaises(ValueError):
+            upload.space_needed({"k": 99}, "k", 100, thumbnails)
+
     def test_refuses_truncated_source(self):
         with TemporaryDirectory() as directory, self.assertRaises(ValueError):
             upload.to_lossless_webp(b"\x89PNG truncated", directory)

@@ -74,6 +74,15 @@ def to_lossless_webp(data, directory):
     return target
 
 
+def space_needed(objects, key, size, thumbnail_keys):
+    """Bytes this image would still add to a bucket holding `objects` (key -> size)."""
+    if key in objects and objects[key] != size:
+        raise ValueError(f"{key} already exists with a different size")
+    original = 0 if key in objects else size
+    thumbnails = 0 if all(k in objects for k in thumbnail_keys) else THUMBNAIL_ALLOWANCE
+    return original + thumbnails
+
+
 def restore(item):
     item["r2_url"] = f"{R2_GALLERY}/{item['id']}.webp"
     item.pop("media_status", None)
@@ -109,8 +118,9 @@ def main():
         aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
     )
     bucket = os.environ["R2_BUCKET_NAME"]
-    used = sum(obj["Size"] for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket)
-               for obj in page.get("Contents", []))
+    objects = {obj["Key"]: obj["Size"] for page in client.get_paginator("list_objects_v2").paginate(Bucket=bucket)
+               for obj in page.get("Contents", [])}
+    used = sum(objects.values())
     thumbs = thumbnails_module()
     done, over, failed = [], [], []
     with TemporaryDirectory(prefix="gallery-copies-") as directory:
@@ -118,20 +128,17 @@ def main():
             try:
                 target = to_lossless_webp(found[item_id](), directory)
                 size = target.stat().st_size
-                if used + size + THUMBNAIL_ALLOWANCE > args.max_bytes:
+                key = f"gallery/{item_id}.webp"
+                thumbnail_keys = [gallery_thumbnail_key(item_id, width) for width in GALLERY_WIDTHS]
+                needed = space_needed(objects, key, size, thumbnail_keys)
+                if used + needed > args.max_bytes:
                     over.append((item_id, size))
                     continue
-                key = f"gallery/{item_id}.webp"
-                try:
+                if key not in objects:
                     with target.open("rb") as body:
                         client.put_object(Bucket=bucket, Key=key, Body=body, IfNoneMatch="*",
                                           ContentType="image/webp", CacheControl="public, max-age=31536000")
-                    used += size + THUMBNAIL_ALLOWANCE
-                except ClientError as error:
-                    if error.response["ResponseMetadata"]["HTTPStatusCode"] != 412:
-                        raise
-                    if client.head_object(Bucket=bucket, Key=key)["ContentLength"] != size:
-                        raise ValueError(f"{key} already exists with a different size") from error
+                used += needed  # counted before the thumbnails, so a failure can only over-count
                 planned = [(item_id, (f"{R2_GALLERY}/{item_id}.webp",),
                             [(width, gallery_thumbnail_key(item_id, width)) for width in GALLERY_WIDTHS])]
                 if thumbs.upload_missing(client, bucket, planned, ClientError):
