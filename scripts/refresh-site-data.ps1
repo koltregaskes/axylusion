@@ -100,6 +100,12 @@ try {
             return
         }
 
+        # Stop, naming the image, if gallery data lacks a complete copy in our own storage.
+        python scripts/check-gallery-copies.py
+        if ($LASTEXITCODE -ne 0) {
+            throw "Gallery copy check failed; nothing was staged or published."
+        }
+
         git add -- $publishPaths
         if ($LASTEXITCODE -ne 0) {
             throw "git add failed with exit code $LASTEXITCODE."

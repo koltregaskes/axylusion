@@ -66,6 +66,11 @@ jobs:
       - name: Validate static site structure
         run: python scripts/validate-site.py
 
+      - name: Require our own copy of every gallery image
+        run: |
+          python -B scripts/test-gallery-copies.py
+          python -B scripts/check-gallery-copies.py
+
   smoke-test:
     runs-on: ubuntu-latest
 
