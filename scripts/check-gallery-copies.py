@@ -84,7 +84,7 @@ def item_problems(item, get=fetch):
     return [problem for problem in problems if problem]
 
 
-def check(items, gaps, get=fetch, workers=12):
+def check(items, gaps, get=fetch, workers=6):
     """Return {item_id: [problem, ...]} for everything that should block a publish."""
     failures, wanted = {}, []
     for item in items:
