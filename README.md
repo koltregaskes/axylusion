@@ -199,6 +199,7 @@ is missing, copy it from the Midjourney export ZIPs (set `R2_BUCKET_NAME=axylusi
 ```bash
 python3 scripts/upload-gallery-copies.py <zips-or-folders> --id <id> --upload
 python3 scripts/render-cinematic-site.py --page gallery
+python3 scripts/render-cinematic-site.py --page home
 python3 scripts/build-seo.py
 ```
 

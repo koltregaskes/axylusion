@@ -128,6 +128,7 @@ def fix_instructions(failures):
                      "R2_BUCKET_NAME=axylusion-media (needs boto3 and ffmpeg), then run "
                      f"{PYTHON} scripts/upload-gallery-copies.py ZIPS_OR_FOLDERS {ids} --upload ; "
                      f"then {PYTHON} scripts/render-cinematic-site.py --page gallery ; "
+                     f"then {PYTHON} scripts/render-cinematic-site.py --page home ; "
                      f"then {PYTHON} scripts/build-seo.py ; then commit and push.")
     if len(originals) < len(failures):
         steps.append(f"Missing thumbnail only: run {PYTHON} scripts/generate-gallery-thumbnails.py --upload, "
