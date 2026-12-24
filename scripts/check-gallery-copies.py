@@ -116,7 +116,9 @@ def main():
         print(f"{item_id}: {'; '.join(problems)}", file=sys.stderr)
     if failures:
         print(f"STOP: {len(failures)} gallery image(s) lack a complete copy in our storage. "
-              "Run scripts/upload-gallery-copies.py with the source ZIPs, then publish again.", file=sys.stderr)
+              "Missing original: python scripts/upload-gallery-copies.py ZIPS --id ID --upload. "
+              "Missing thumbnail only: python scripts/generate-gallery-thumbnails.py --upload. "
+              "Then publish again.", file=sys.stderr)
         return 1
     print(f"Gallery copies complete: {len(items) - len(gaps & {i['id'] for i in items})} images checked, "
           f"{len(gaps)} known gaps still hidden.")

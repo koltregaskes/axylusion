@@ -6,6 +6,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -74,6 +75,18 @@ class CopyTool(unittest.TestCase):
             found = upload.find_sources([Path(directory)], {HELD, NEW})
             self.assertEqual(list(found), [HELD])
             self.assertEqual(found[HELD](), b"first")
+
+    def test_named_image_missing_from_the_sources_fails(self):
+        real = json.loads(upload.GALLERY.read_text(encoding="utf-8"))["items"][0]["id"]
+        with TemporaryDirectory() as directory, mock.patch("sys.argv", ["upload", directory, "--id", real]):
+            self.assertEqual(upload.main(), 1)
+
+    def test_named_new_image_is_copied_as_well_as_the_gaps(self):
+        by_id = {HELD: {}, NEW: {}}
+        self.assertEqual(upload.wanted_ids(by_id, [HELD], []), {HELD})
+        self.assertEqual(upload.wanted_ids(by_id, [HELD], [NEW]), {HELD, NEW})
+        with self.assertRaises(ValueError):
+            upload.wanted_ids(by_id, [], ["not-in-the-gallery"])
 
     def test_stored_original_still_counts_new_thumbnails(self):
         thumbnails = ["t400", "t800"]

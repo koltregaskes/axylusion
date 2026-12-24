@@ -192,6 +192,14 @@ Use `--dry-run` in place of `--upload` to list planned keys offline. Upload
 mode lists existing keys and creates missing derivatives only. Rerunning after a
 partial failure skips completed objects. Resolve failed items before merging.
 
+A new image also needs its full-size original in the bucket, or the publish check
+(`scripts/check-gallery-copies.py`) stops the deploy and names it. If the original
+is missing, copy it from the Midjourney export ZIPs (set `R2_BUCKET_NAME=axylusion-media`):
+
+```bash
+python3 scripts/upload-gallery-copies.py <zips-or-folders> --id <id> --upload
+```
+
 Gallery cards link to the full-size image. An automatic fallback uses the
 original only after a readable HTTP 404 for the selected thumbnail. The public R2
 thumbnail endpoint must expose CORS on missing-object HEAD responses to
