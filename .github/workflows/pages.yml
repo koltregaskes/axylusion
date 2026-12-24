@@ -64,6 +64,11 @@ jobs:
           test -f .well-known/security.txt
           test -f news-digests/index.json
 
+      - name: Require our own copy of every gallery image
+        if: ${{ !inputs.skip_gate }}
+        timeout-minutes: 10
+        run: python -B scripts/check-gallery-copies.py
+
       - name: Break the artifact for a rehearsal
         if: inputs.gate_probe == 'broken'
         run: ': > "$RUNNER_TEMP/_site/index.html"'

@@ -66,6 +66,15 @@ jobs:
       - name: Validate static site structure
         run: python scripts/validate-site.py
 
+      - name: Test the gallery copy check and copy tool
+        run: python -B scripts/test-gallery-copies.py
+
+      # The live check is thousands of requests to storage, so it runs twice a day
+      # here and before every deploy (pages.yml), not beside the browser smoke tests.
+      - name: Require our own copy of every gallery image
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python -B scripts/check-gallery-copies.py
+
   smoke-test:
     runs-on: ubuntu-latest
 
