@@ -1,0 +1,12 @@
+{
+  "site": "axylusion",
+  "name": "Axy Lusion",
+  "url": "https://axylusion.com/",
+  "queue": "content/queue",
+  "format": "static",
+  "landing": "blog.html",
+  "topic_source": "news-digests/news-feed-latest.json",
+  "cadence": "daily",
+  "auto_publish": false,
+  "pangram_max_ai_probability": null
+}
