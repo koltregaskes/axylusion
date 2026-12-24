@@ -6,7 +6,120 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-24</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-24.md</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Pangram 4.2 claims a creative-writing leap. Poetry not included.: https://www.digg.com/ai/9stw9vrb
+Today we introduced Runway CLI: create with every model on Runway's API, from anywhere you can run a command. New models are available the day they launch on Runway, with nothing to update. Here's everything you need to know. https://x.com/: https://x.com/runwaymldevs/status/2135838426729418841
+Runway CLI is out today, bringing the whole Runway API to the command line. https://twitter.com/RunwayMLDevs/status/2135781657693032854: https://x.com/runwayml/status/2135782065857511896
+Introducing Runway CLI. Generate media from your terminal, with every model on Runway’s API one command away. Try an idea in seconds, or let your scripts and agents make everything your project needs. Start building at the link below. https: https://x.com/runwaymldevs/status/2135781657693032854
+今年は、日本のアーティスト、映像制作者、ゲーム開発者の皆さんと深く共創できた一年でした。作り手への敬意と「責任あるAI」を大切にしながら、日本ならではの表現や工夫に触れ、新しい可能性を一緒に探求できました。2027年も皆さんと一緒にものづくりを進めていくのが楽しみです！ https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-: https://x.com/tokumin/status/2135936698991382538
+Get started: https://dev.runway.com/cli: https://x.com/runwaymldevs/status/2135838428793340220
+introducing the Krea Christmas sale. • 75% less for Seedance 2.6 • 62% less for Nano Banana 3 • 45% less for Kling 4.5 plus 7 days of unlimited Nano Banana 3 and Kling Image 4 on new Pro and Max plans 👇 https://x.com/krea_ai/status/2135831: https://x.com/krea_ai/status/2135831565741822300
+Patrick Darling lost his voice to motor neurone disease at 29. With his singing voice restored using AI, he became the first person with MND to record at Abbey Road. https://x.com/ElevenLabs/status/2135782101962408208/video/1 https://twitte: https://x.com/elevenlabs/status/2135782101962408208
+https://dev.runway.com/cli: https://x.com/runwaymldevs/status/2135781659538780505</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-24.md</guid>
+    </item>
+    <item>
+      <title>Pangram 4.2 claims a creative-writing leap. Poetry not included.</title>
+      <link>https://www.digg.com/ai/9stw9vrb</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Digg AI</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://www.digg.com/ai/9stw9vrb</guid>
+    </item>
+    <item>
+      <title>Today we introduced Runway CLI: create with every model on Runway's API, from anywhere you can run a command. New models are available the day they launch on Runway, with nothing to update. Here's everything you need to know. https://x.com/</title>
+      <link>https://x.com/runwaymldevs/status/2135838426729418841</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/runwaymldevs/status/2135838426729418841</guid>
+    </item>
+    <item>
+      <title>Runway CLI is out today, bringing the whole Runway API to the command line. https://twitter.com/RunwayMLDevs/status/2135781657693032854</title>
+      <link>https://x.com/runwayml/status/2135782065857511896</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/runwayml/status/2135782065857511896</guid>
+    </item>
+    <item>
+      <title>Introducing Runway CLI. Generate media from your terminal, with every model on Runway’s API one command away. Try an idea in seconds, or let your scripts and agents make everything your project needs. Start building at the link below. https</title>
+      <link>https://x.com/runwaymldevs/status/2135781657693032854</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/runwaymldevs/status/2135781657693032854</guid>
+    </item>
+    <item>
+      <title>今年は、日本のアーティスト、映像制作者、ゲーム開発者の皆さんと深く共創できた一年でした。作り手への敬意と「責任あるAI」を大切にしながら、日本ならではの表現や工夫に触れ、新しい可能性を一緒に探求できました。2027年も皆さんと一緒にものづくりを進めていくのが楽しみです！ https://blog.google/company-news/inside-google/around-the-globe/google-asia/japan-creative-community-ai-</title>
+      <link>https://x.com/tokumin/status/2135936698991382538</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://x.com/tokumin/status/2135936698991382538</guid>
+    </item>
+    <item>
+      <title>Get started: https://dev.runway.com/cli</title>
+      <link>https://x.com/runwaymldevs/status/2135838428793340220</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/runwaymldevs/status/2135838428793340220</guid>
+    </item>
+    <item>
+      <title>introducing the Krea Christmas sale. • 75% less for Seedance 2.6 • 62% less for Nano Banana 3 • 45% less for Kling 4.5 plus 7 days of unlimited Nano Banana 3 and Kling Image 4 on new Pro and Max plans 👇 https://x.com/krea_ai/status/2135831</title>
+      <link>https://x.com/krea_ai/status/2135831565741822300</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/krea_ai/status/2135831565741822300</guid>
+    </item>
+    <item>
+      <title>Patrick Darling lost his voice to motor neurone disease at 29. With his singing voice restored using AI, he became the first person with MND to record at Abbey Road. https://x.com/ElevenLabs/status/2135782101962408208/video/1 https://twitte</title>
+      <link>https://x.com/elevenlabs/status/2135782101962408208</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X / @elevenlabs</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://x.com/elevenlabs/status/2135782101962408208</guid>
+    </item>
+    <item>
+      <title>https://dev.runway.com/cli</title>
+      <link>https://x.com/runwaymldevs/status/2135781659538780505</link>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/runwaymldevs/status/2135781659538780505</guid>
+    </item>
+    <item>
+      <title>Creative AI digest: 2026-12-23</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-23.md</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>FLUX Video Upscaler V2 is live. - Significantly better quality - Finer detail, clearer text, fewer artifacts - 480p to 4K in one pass, up to 5× in Creative - Clips up to 60s, up from 20s - Original frame rate up to 30 fps - Up to 2× faster: https://x.com/bfl_ai/status/2135413255208136801
+You can now access HappyWan, Seedance 2.5, Seedance 2.6, Kling 4.5 and Muse Video 2 directly through Suno on web. https://x.com/suno/status/2135434314229919990/video/1: https://x.com/suno/status/2135434314229919990</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-23.md</guid>
+    </item>
+    <item>
+      <title>FLUX Video Upscaler V2 is live. - Significantly better quality - Finer detail, clearer text, fewer artifacts - 480p to 4K in one pass, up to 5× in Creative - Clips up to 60s, up from 20s - Original frame rate up to 30 fps - Up to 2× faster</title>
+      <link>https://x.com/bfl_ai/status/2135413255208136801</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://x.com/bfl_ai/status/2135413255208136801</guid>
+    </item>
+    <item>
+      <title>You can now access HappyWan, Seedance 2.5, Seedance 2.6, Kling 4.5 and Muse Video 2 directly through Suno on web. https://x.com/suno/status/2135434314229919990/video/1</title>
+      <link>https://x.com/suno/status/2135434314229919990</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://x.com/suno/status/2135434314229919990</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-22</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-22.md</link>
@@ -1153,76 +1266,6 @@ FLUX 3 Image Klein: https://bfl.ai/blog/flux-3-image-klein</description>
       <description>Hacker News</description>
       <category>Image</category>
       <guid isPermaLink="true">https://bfl.ai/blog/flux-3-image-klein</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-16</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-16.md</link>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
-      <description>NTT Docomo Business trials voice AI for older residents facing winter isolation: https://superpowerdaily.com/posts/ntt-docomo-business-trials-voice-ai-for-older-residents-facing-winter-isolation
-Black Forest Labs opens FLUX 3 Image Klein weights, with free commercial use limited to smaller businesses: https://venturebeat.com/technology/black-forest-labs-opens-flux-3-image-klein-weights-with-free-commercial-use-limited-to-smaller-businesses</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-16.md</guid>
-    </item>
-    <item>
-      <title>Black Forest Labs opens FLUX 3 Image Klein weights, with free commercial use limited to smaller businesses</title>
-      <link>https://venturebeat.com/technology/black-forest-labs-opens-flux-3-image-klein-weights-with-free-commercial-use-limited-to-smaller-businesses</link>
-      <pubDate>Fri, 16 Oct 2026 00:00:00 +0000</pubDate>
-      <description>VentureBeat AI</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://venturebeat.com/technology/black-forest-labs-opens-flux-3-image-klein-weights-with-free-commercial-use-limited-to-smaller-businesses</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-15</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-15.md</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>ArtCraft releases 13 free, AI-assisted alternatives to Adobe and Microsoft apps: https://superpowerdaily.com/posts/artcraft-releases-13-free-ai-assisted-alternatives-to-adobe-and-microsoft-apps
-Welcome FLUX.3 Image Klein in Diffusers: https://huggingface.co/blog/flux-3
-YouTube Music adds AI labels as streaming platforms race to disclose synthetic songs: https://superintelligencenews.com/ai-fields/large-language-models/ai-music-labels-youtube-music/
-The Floating World by Ben Eastham review – a compelling debut of art’s relation to money and power: https://www.theguardian.com/books/2026/oct/15/the-floating-world-by-ben-eastham-review-a-compelling-debut-of-arts-relation-to-money-and-power
-Black Forest Labs opens FLUX 3 Image Klein weights, with free commercial use limited to smaller businesses: https://venturebeat.com/technology/black-forest-labs-opens-flux-3-image-klein-weights-with-free-commercial-use-limited-to-smaller-businesses
-‘Don’t do this!’ Why Paul McCartney cares about looking shorter than John Lennon in Sam Mendes’ Beatles films: https://www.theguardian.com/film/2026/oct/15/dont-do-this-why-paul-mccartney-cares-about-looking-shorter-than-john-lennon-in-sam-mendes-beatles-films</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-15.md</guid>
-    </item>
-    <item>
-      <title>ArtCraft releases 13 free, AI-assisted alternatives to Adobe and Microsoft apps</title>
-      <link>https://superpowerdaily.com/posts/artcraft-releases-13-free-ai-assisted-alternatives-to-adobe-and-microsoft-apps</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/artcraft-releases-13-free-ai-assisted-alternatives-to-adobe-and-microsoft-apps</guid>
-    </item>
-    <item>
-      <title>Welcome FLUX.3 Image Klein in Diffusers</title>
-      <link>https://huggingface.co/blog/flux-3</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Hugging Face Blog</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://huggingface.co/blog/flux-3</guid>
-    </item>
-    <item>
-      <title>YouTube Music adds AI labels as streaming platforms race to disclose synthetic songs</title>
-      <link>https://superintelligencenews.com/ai-fields/large-language-models/ai-music-labels-youtube-music/</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superintelligence Newsletter</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://superintelligencenews.com/ai-fields/large-language-models/ai-music-labels-youtube-music/</guid>
-    </item>
-    <item>
-      <title>The Floating World by Ben Eastham review – a compelling debut of art’s relation to money and power</title>
-      <link>https://www.theguardian.com/books/2026/oct/15/the-floating-world-by-ben-eastham-review-a-compelling-debut-of-arts-relation-to-money-and-power</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Guardian (Culture)</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://www.theguardian.com/books/2026/oct/15/the-floating-world-by-ben-eastham-review-a-compelling-debut-of-arts-relation-to-money-and-power</guid>
-    </item>
-    <item>
-      <title>‘Don’t do this!’ Why Paul McCartney cares about looking shorter than John Lennon in Sam Mendes’ Beatles films</title>
-      <link>https://www.theguardian.com/film/2026/oct/15/dont-do-this-why-paul-mccartney-cares-about-looking-shorter-than-john-lennon-in-sam-mendes-beatles-films</link>
-      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Guardian (Culture)</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://www.theguardian.com/film/2026/oct/15/dont-do-this-why-paul-mccartney-cares-about-looking-shorter-than-john-lennon-in-sam-mendes-beatles-films</guid>
     </item>
   </channel>
 </rss>
