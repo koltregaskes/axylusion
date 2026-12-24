@@ -14,6 +14,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 
 # KOL-6327: gallery publish guard (fail-closed, baseline = freshly fetched origin/main).
 . (Join-Path (Join-Path $PSScriptRoot 'lib') 'gallery-publish-guard.ps1')
+. (Join-Path (Join-Path $PSScriptRoot 'lib') 'digest-publish-guard.ps1')
 
 Push-Location $projectRoot
 try {
@@ -31,6 +32,7 @@ try {
     $step++
 
     Write-Host "[$step/$totalSteps] Updating news digest index..."
+    Restore-EmptiedDigests -ProjectRoot $projectRoot
     python scripts/update-news-digest-index.py
     if ($LASTEXITCODE -ne 0) {
         throw "News digest index update failed with exit code $LASTEXITCODE."
