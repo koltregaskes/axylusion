@@ -42,6 +42,12 @@ jobs:
         with:
           python-version: '3.12'
 
+      # A missing copy hides that image and warns; it never holds news or the rest of the site.
+      - name: Hold back gallery images we have no copy of
+        if: ${{ !inputs.skip_gate }}
+        timeout-minutes: 10
+        run: python -B scripts/check-gallery-copies.py --hold
+
       - name: Build the allowlisted site
         env:
           AXYLUSION_GOATCOUNTER_ENABLED: ${{ vars.AXYLUSION_GOATCOUNTER_ENABLED }}
@@ -63,11 +69,6 @@ jobs:
           test -f CNAME
           test -f .well-known/security.txt
           test -f news-digests/index.json
-
-      - name: Require our own copy of every gallery image
-        if: ${{ !inputs.skip_gate }}
-        timeout-minutes: 10
-        run: python -B scripts/check-gallery-copies.py
 
       - name: Break the artifact for a rehearsal
         if: inputs.gate_probe == 'broken'
