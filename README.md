@@ -224,3 +224,9 @@ the GitHub Actions repository variable `AXYLUSION_GOATCOUNTER_ENABLED` to
 `true`. Run the Pages workflow and verify a page view in the GoatCounter
 dashboard. The build loads analytics when the variable is enabled. No API key
 is needed. [GoatCounter setup](https://www.goatcounter.com/help/start)
+
+## News pages
+
+`scripts/render-cinematic-site.py --page news` writes any new day first (`scripts/build-news.py`, local Ollama),
+then renders `news.html`, `news/` day pages and story pages from `data/news/`. Anything that fails a check is
+listed under `left_out` and not published. `scripts/test-news.py --live URL` checks a published page.

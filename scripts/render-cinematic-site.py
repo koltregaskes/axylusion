@@ -8,6 +8,7 @@ needed by the design, then writes the in-scope public pages.
 
 from __future__ import annotations
 
+import news_pages
 from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
@@ -17,6 +18,8 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
+import sys
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -170,7 +173,7 @@ def page_url(path: str = "") -> str:
 
 
 def local_link(current: str, target: str) -> str:
-    if current.startswith("a-list/") and not target.startswith(("http", "#", "mailto:")):
+    if "/" in current and not target.startswith(("http", "#", "mailto:")):
         return f"../{target}"
     return target
 
@@ -271,7 +274,7 @@ def header(active: str, current_path: str = "") -> str:
 
 
 def footer(current_path: str = "") -> str:
-    prefix = "../" if current_path.startswith("a-list/") else ""
+    prefix = "../" if "/" in current_path else ""
     main_links = [
         ("Gallery", "gallery.html"),
         ("Videos", "videos.html"),
@@ -403,7 +406,7 @@ def base_schema() -> list[dict]:
 
 
 def page_shell(path: str, title: str, description: str, active: str, body: str, schema: list[dict] | None = None, preload: str = "") -> str:
-    prefix = "../" if path.startswith("a-list/") else ""
+    prefix = "../" if "/" in path else ""
     graph = {"@context": "https://schema.org", "@graph": base_schema() + (schema or [])}
     canonical = page_url(path)
     stylesheet = f'<link rel="stylesheet" href="{prefix}cinematic.css">'
@@ -665,37 +668,21 @@ def load_digests(limit: int = 32) -> list[dict]:
     return digests
 
 
-def render_news(gallery_items: list[dict]) -> str:
-    digests = load_digests()
-    latest = digests[0]
-    lead = latest["stories"][0]
-    digest_rows = []
-    for digest in digests:
-        date = parse_date(digest["date"])
-        items = "".join(
-            f'<li data-topic="{escape(story["topic"])}"><a href="{escape(story["href"])}" target="_blank" rel="noopener noreferrer">{escape(story["title"])}</a><span class="cn-digest__topic">{escape(story["topic"])}</span></li>'
-            for story in digest["stories"]
-        )
-        digest_rows.append(
-            f"""
-            <article class="cn-digest" data-digest-date="{escape(digest['date'])}" data-digest-search="{escape(' '.join(story['title'] for story in digest['stories']).lower())}">
-              <div class="cn-digest__date"><span class="cn-digest__day">{date.day}</span><span class="cn-digest__mon">{date.strftime('%b')}</span><span class="cn-digest__yr">{date.year}</span></div>
-              <ul class="cn-digest__heads">{items}</ul>
-              <a class="cn-cta cn-cta--ghost cn-cta--sm" href="news-digests/{escape(digest['slug'])}">Open</a>
-            </article>"""
-        )
-    art = gallery_items[8] if len(gallery_items) > 8 else gallery_items[0]
-    topics = ["All", "Image", "Video", "Audio", "3D", "Tools", "Benchmarks"]
-    chips = "".join(f'<button type="button" class="cn-chip{" is-on" if topic == "All" else ""}" data-news-topic="{topic}" aria-pressed="{"true" if topic == "All" else "false"}">{topic}</button>' for topic in topics)
-    body = f"""
-      <section class="cn-pagehead"><div class="cn-pagehead__inner"><span class="cn-kicker">Dated digest archive / {escape(fmt_date(latest['date']))}</span><h1 class="cn-h1">News</h1><p class="cn-lede">Creative-AI headlines for image, video, audio, tools, 3D, and benchmarks. The lead story is fixed; filters apply to the digest list below.</p></div></section>
-      <section class="cn-news-lead"><div class="cn-news-lead__bg" style="{escape(frame_style(art))}"><div class="cn-frame__grain"></div><div class="cn-frame__vignette"></div></div><div class="cn-news-lead__copy"><span class="cn-kicker">Lead / {escape(fmt_date_long(latest['date']))} / {escape(lead['topic'])}</span><h2 class="cn-h2">{escape(lead['title'])}</h2><p>Most recent indexed creative-AI signal from the Axy Lusion digest archive.</p><div class="cn-cta-row"><a class="cn-cta cn-cta--primary" href="{escape(lead['href'])}" target="_blank" rel="noopener noreferrer">Open source</a><a class="cn-cta cn-cta--ghost" href="news-digests/{escape(latest['slug'])}">Read digest</a></div></div></section>
-      <section class="cn-news-filters" aria-label="News filters">
-        <div class="cn-news-filters__row"><label class="cn-search" for="news-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="news-search" type="search" placeholder="Search headlines" data-news-search></label><div class="cn-news-filters__range"><button type="button" data-news-range="day" aria-pressed="false">Issue day</button><button type="button" data-news-range="week" aria-pressed="false">7-day window</button><button type="button" class="is-on" data-news-range="all" aria-pressed="true">All</button></div></div>
-        <div class="cn-news-filters__chips"><span class="cn-kicker cn-kicker--sm">Topic</span>{chips}<button class="cn-news-filters__clear cn-hidden" type="button" data-news-clear>Clear all</button></div>
-      </section>
-      <section class="cn-digests" data-news-list><div class="cn-digests__head"><span class="cn-kicker">Digest list</span><h2 class="cn-h2">By the day</h2>{untitled_note(True)}</div>{''.join(digest_rows)}<div class="cn-news-empty cn-hidden" data-news-empty><span class="cn-kicker">No matches</span><p>No stories match the current filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-news-empty-reset>Clear filters</button></div></section>"""
-    return page_shell("news.html", "News | Axy Lusion", "Dated creative-AI digest archive for image, video, audio, tools, 3D, and benchmarks.", "News", body)
+def write_news() -> None:
+    def shell(path, title, description, body):
+        page = page_shell(path, title, description, "News", body)
+        if "/" not in path:
+            return page
+        return page.replace("<head>", '<head>\n  <meta name="robots" content="noindex">', 1)
+
+    pages = news_pages.outputs(ROOT, shell)
+    # A rewritten headline moves its page, so drop generated pages nothing builds any more.
+    for stale in (ROOT / "news").glob("*.html"):
+        if f"news/{stale.name}" not in pages:
+            stale.unlink()
+    for path, html in pages.items():
+        (ROOT / path).parent.mkdir(exist_ok=True)
+        write_page(ROOT / path, html)
 
 
 def render_blog(gallery_items: list[dict]) -> str:
@@ -823,15 +810,18 @@ def main() -> None:
         return
 
     if args.page == "news":
-        gallery_items = load_gallery_for_render()
-        write_page(ROOT / "news.html", render_news(gallery_items))
+        # The publish job calls this step, so tomorrow's edition is written here.
+        built = subprocess.run([sys.executable, str(ROOT / "scripts/build-news.py"), "--all-missing", "3"])
+        if built.returncode:
+            print("WARNING: new stories could not be written; showing the days already built.")
+        write_news()
         print("Rendered the scheduled news page.")
         return
 
     gallery_items, home_items = load_and_migrate_gallery()
     write_page(ROOT / "index.html", render_home(gallery_items, home_items))
     write_gallery(gallery_items)
-    write_page(ROOT / "news.html", render_news(gallery_items))
+    write_news()
     write_page(ROOT / "blog.html", render_blog(gallery_items))
     write_page(ROOT / "about.html", render_about(gallery_items))
     write_page(ROOT / "privacy.html", render_privacy())

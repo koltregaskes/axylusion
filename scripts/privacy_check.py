@@ -31,7 +31,7 @@ def inventory(root=ROOT, policy_root=None):
     if missing:
         return {}, ["Missing or unsafe public artifact file: " + name for name in missing]
     evidence, errors = defaultdict(list), []
-    for page in [*root.glob('*.html'), *(root / 'a-list').glob('*.html')]:
+    for page in [*root.glob('*.html'), *(root / 'a-list').glob('*.html'), *(root / 'news').glob('*.html')]:
         name = page.relative_to(root).as_posix()
         if name not in name_set:
             errors.append('Built HTML route missing from public allowlist: ' + name)

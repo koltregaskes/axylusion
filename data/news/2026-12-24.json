@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-24",
+  "digest": "f1bee2b7fff96141d4e9206d3ad7d952cd5554d353377f1859d5816b52f26d62",
+  "stories": [
+    {
+      "slug": "runway-launches-command-line-tool-for-its-full-api",
+      "headline": "Runway launches command-line tool for its full API",
+      "summary": "Runway has released Runway CLI, a command-line interface that gives users access to every model on Runway's API. New models are available through the tool from the day they launch on the platform.",
+      "topic": "Tools",
+      "language": "English",
+      "source": "Runway Developers",
+      "published": "2026-12-23T16:56Z",
+      "links": [
+        {
+          "url": "https://x.com/runwaymldevs/status/2135781657693032854",
+          "label": "Runway Developers on X"
+        },
+        {
+          "url": "https://x.com/runwayml/status/2135782065857511896",
+          "label": "Runway on X"
+        },
+        {
+          "url": "https://x.com/runwaymldevs/status/2135838426729418841",
+          "label": "Runway Developers on X, post 2"
+        }
+      ]
+    },
+    {
+      "slug": "pangram-releases-4-2-ai-text-detector-with-fewer-false-negat",
+      "headline": "Pangram releases 4.2 AI-text detector with fewer false negatives",
+      "summary": "Pangram Labs announced version 4.2 of its AI-text detector, reporting that creative-writing false negatives fell from 48% to 0.3% in company-run tests. The update is primarily a training-data refresh with no architectural changes, and legal opinions remain a tougher benchmark at 23% false negatives.",
+      "topic": "Tools",
+      "language": "English",
+      "source": "Digg",
+      "published": "2026-12-23T17:28Z",
+      "links": [
+        {
+          "url": "https://www.digg.com/ai/9stw9vrb",
+          "label": "Read on Digg"
+        }
+      ]
+    },
+    {
+      "slug": "man-with-motor-neurone-disease-records-music-at-abbey-road-u",
+      "headline": "Man with motor neurone disease records music at Abbey Road using AI voice",
+      "summary": "Patrick Darling, who lost his voice to motor neurone disease at 29, had his singing voice restored using AI. He became the first person with MND to record at Abbey Road.",
+      "topic": "Audio",
+      "language": "English",
+      "source": "ElevenLabs",
+      "published": "2026-12-23T16:58Z",
+      "links": [
+        {
+          "url": "https://x.com/elevenlabs/status/2135782101962408208",
+          "label": "ElevenLabs on X"
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "url": "https://x.com/runwaymldevs/status/2135838428793340220",
+      "reason": "nothing in it but a link or a greeting"
+    },
+    {
+      "url": "https://x.com/krea_ai/status/2135831565741822300",
+      "reason": "a sale or promotion"
+    },
+    {
+      "url": "https://x.com/runwaymldevs/status/2135781659538780505",
+      "reason": "nothing in it but a link or a greeting"
+    },
+    {
+      "url": "https://x.com/tokumin/status/2135936698991382538",
+      "reason": "no news in it"
+    }
+  ]
+}

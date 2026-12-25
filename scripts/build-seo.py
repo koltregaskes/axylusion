@@ -50,7 +50,8 @@ def outputs():
         relative = p.relative_to(ROOT).as_posix()
         entry = ET.SubElement(sitemap, f"{{{SM}}}url")
         ET.SubElement(entry, f"{{{SM}}}loc").text = canonical(relative)
-        content_date = modified[relative]
+        dated = re.match(r"news/(\d{4}-\d\d-\d\d)", relative)
+        content_date = dated[1] if dated else modified[relative]
         if relative == "news.html":
             content_date = max(content_date, latest_digest)
         if relative in ("index.html", "gallery.html"):
@@ -72,17 +73,14 @@ def outputs():
     if latest_digest:
         last_build = format_datetime(datetime.fromisoformat(latest_digest).replace(tzinfo=timezone.utc))
         ET.SubElement(channel, "lastBuildDate").text = last_build
-    seen = set()
-    for digest in digests:
-        pub_date = format_datetime(datetime.fromisoformat(digest["date"]).replace(tzinfo=timezone.utc))
-        digest_url = urljoin(DOMAIN + "/news-digests/", digest["slug"])
-        entries = [("Creative AI digest: " + digest["date"], digest_url,
-                    "\n".join(story["title"] + ": " + story["href"] for story in digest["stories"]), "Digest")]
-        entries += [(s["title"], s["href"], s["source"], s["topic"]) for s in digest["stories"] if s["href"].startswith("https://")]
+    built = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/news").glob("*.json"), reverse=True)]
+    for day in built[:50]:
+        pub_date = format_datetime(datetime.fromisoformat(day["date"]).replace(tzinfo=timezone.utc))
+        entries = [("Creative AI news: " + day["date"], f"{DOMAIN}/news/{day['date']}.html",
+                    " / ".join(s["headline"] for s in day["stories"]) or "A quiet day.", "Digest")]
+        entries += [(s["headline"], f"{DOMAIN}/news/{day['date']}-{s['slug']}.html", s["summary"], s["topic"])
+                    for s in day["stories"]]
         for title, link, description, category in entries:
-            if link in seen:
-                continue
-            seen.add(link)
             item = ET.SubElement(channel, "item")
             for name, value in (("title", title), ("link", link), ("pubDate", pub_date), ("description", description), ("category", category)):
                 ET.SubElement(item, name).text = value

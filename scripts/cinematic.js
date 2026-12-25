@@ -98,15 +98,15 @@
     function render() {
       let visibleRows = 0;
       rows.forEach((row) => {
-        const rowMatchesSearch = !state.search || (row.dataset.digestSearch || "").includes(state.search);
-        let visibleItems = 0;
+                let visibleItems = 0;
         $$("li[data-topic]", row).forEach((item) => {
           const topicMatches = state.topic === "All" || item.dataset.topic === state.topic;
-          const show = topicMatches && rowMatchesSearch;
+          const words = item.dataset.search ?? row.dataset.digestSearch ?? "";
+          const show = topicMatches && (!state.search || words.includes(state.search));
           item.classList.toggle("is-hidden", !show);
           if (show) visibleItems += 1;
         });
-        const showRow = inRange(row) && rowMatchesSearch && visibleItems > 0;
+        const showRow = inRange(row) && visibleItems > 0;
         row.classList.toggle("is-hidden", !showRow);
         if (showRow) visibleRows += 1;
       });

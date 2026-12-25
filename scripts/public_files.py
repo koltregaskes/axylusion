@@ -22,7 +22,7 @@ def public_files(root=ROOT):
     for name in manifest['files']:
         if not re.fullmatch(r'(?:\d{4}-\d{2}-\d{2}-digest|digest-\d{4}-\d{2}-\d{2})\.md', name):
             raise ValueError('Invalid public digest filename')
-        names.append('news-digests/' + name)
+    names.extend(path.relative_to(root).as_posix() for path in (root / 'news').glob('*.html'))
     if not names or len(names) != len(set(names)):
         raise ValueError('Empty or duplicate public allowlist')
     for name in names:
