@@ -5,7 +5,7 @@
   "left_out": [
     {
       "url": "https://mesmer.tools/free-tools/tts-generator",
-      "reason": "not supported by the source: A developer has released Distilled KokoroTTS"
+      "reason": "not supported by the source: Mesmer.tools has released Distilled KokoroTTS; Distilled KokoroTTS uses a pdn v3 WebAssembly engine"
     }
   ]
 }

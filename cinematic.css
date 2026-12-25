@@ -2014,3 +2014,4 @@ img {
 .cn-article h2 { margin-top: 28px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #d4a03a; }
 .cn-article__note { color: #b9ad94; font-size: 13px; }
 .cn-newshead { margin-bottom: 14px; }
+.cn-day.is-hidden { display: none; }

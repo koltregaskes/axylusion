@@ -146,7 +146,9 @@ def write_story(sources):
             "headline: plain British English, 4 to 12 words, says what happened, no full stop, no hype.\n"
             "summary: one or two short complete sentences in British English on what happened. Name who did it. "
             "Do not address the reader, do not say 'link' or give any web address.\n"
-            f"topic: one of {', '.join(TOPICS)}.\n"
+            "topic: the one that fits best. Visuals = images, 3D, design and art. Video = video and animation. "
+            "Audio = music, voice and sound. Workflows = tools, automation, coding, APIs and anything about how work "
+            "gets done that is not mainly one medium.\n"
             "language: the English name of the language the source is written in.\n"
             "newsworthy: false if it is only marketing, a greeting, an opinion with no event, or says nothing.\n"
             + (f"Your last attempt was rejected: {reason}. Fix that.\n" if reason else "") + "\n" + material,

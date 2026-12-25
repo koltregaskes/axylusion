@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from news_rules import TOPICS
+
 RECENT_DAYS = 7
 
 
@@ -58,7 +60,7 @@ def day_section(day, up, heading=True):
     title = f'<h2 class="cn-day__title"><a href="{up}news/{day["date"]}.html">{day_name(day["date"])}</a></h2>' if heading else ""
     words = " ".join(s["headline"] + " " + s["summary"] for s in day["stories"]).lower()
     if not cards:
-        return f'<div class="cn-day">{title}<p class="cn-day__quiet">A quiet day. Nothing worth your time turned up.</p></div>'
+        return f'<div class="cn-day" data-digest-date="{day["date"]}">{title}<p class="cn-day__quiet">A quiet day. Nothing worth your time turned up.</p></div>'
     note = '<p class="cn-day__quiet">A quiet day: just the one story.</p>' if len(day["stories"]) == 1 else ""
     return (f'<div class="cn-day" data-digest-date="{day["date"]}" data-digest-search="{escape(words)}">'
             f'{title}<ul class="cn-stories">{cards}\n      </ul>{note}</div>')
@@ -84,7 +86,6 @@ def outputs(root, shell):
     """Every news page as {relative path: html}. `shell` wraps a body in the site frame."""
     days = load(root)
     recent = days[:RECENT_DAYS]
-    topics = sorted({s["topic"] for d in recent for s in d["stories"]})
     older = "".join(f'<li><a href="news/{d["date"]}.html">{day_name(d["date"], True)}</a></li>' for d in days)
     head = lambda title, sub: (f'<header class="cn-newshead"><h1>{title}</h1><p>{sub}</p></header>')
     pages = {"news.html": shell(
@@ -93,7 +94,7 @@ def outputs(root, shell):
       {head("News", "What changed for people who make things with AI.")}
       <section data-news-list>{"".join(day_section(d, "") for d in recent)}</section>
       <div class="cn-news-empty cn-hidden" data-news-empty><p>No stories match.</p><button type="button" class="cn-cta cn-cta--ghost cn-cta--sm" data-news-empty-reset>Clear filters</button></div>
-      {filters(topics)}
+      {filters(TOPICS)}
       <nav class="cn-archive" aria-label="News by day"><h2>By day</h2><ul>{older}</ul></nav>
       </div>""")}
     for day in days:

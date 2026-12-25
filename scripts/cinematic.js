@@ -106,7 +106,9 @@
           item.classList.toggle("is-hidden", !show);
           if (show) visibleItems += 1;
         });
-        const showRow = inRange(row) && visibleItems > 0;
+        // A quiet day has no stories to match, so it shows only while nothing is filtered out.
+        const quiet = !$$("li", row).length && !state.search && state.topic === "All";
+        const showRow = inRange(row) && (visibleItems > 0 || quiet);
         row.classList.toggle("is-hidden", !showRow);
         if (showRow) visibleRows += 1;
       });
@@ -148,6 +150,18 @@
     });
 
     clearButtons.forEach((button) => button.addEventListener("click", reset));
+
+    // ?topic= links, including the topic names used before the four categories.
+    const renamed = { image: "visuals", "3d": "visuals", tools: "workflows", benchmarks: "workflows" };
+    const href = window.location?.href;
+    const asked = href ? (new URL(href).searchParams.get("topic") || "").toLowerCase() : "";
+    const linked = topicButtons.find((button) => button.dataset.newsTopic.toLowerCase() === (renamed[asked] || asked));
+    if (linked) {
+      state.topic = linked.dataset.newsTopic;
+      setPressed(topicButtons, linked);
+      const finder = document.querySelector(".cn-newsfind");
+      if (finder) finder.open = true;
+    }
     render();
   }
 
