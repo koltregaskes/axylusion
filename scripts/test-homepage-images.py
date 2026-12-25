@@ -46,7 +46,7 @@ class HomepageMediaTests(unittest.TestCase):
         parser.feed(rendered)
         self.assertEqual(len(home), 18)
         self.assertEqual(parser.sources, [homepage_thumbnail(item)["src"] for item in home])
-        self.assertNotIn('.r2.dev/gallery/', rendered)
+        self.assertNotRegex(rendered, r'<img[^>]*\.r2\.dev/gallery/')  # originals load only when asked for
         for index, item in enumerate(home):
             for part in homepage_thumbnail(item, hero=index < 8)["srcset"].split(","):
                 name = part.split()[0]

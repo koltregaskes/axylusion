@@ -90,26 +90,24 @@ class ProvenanceTests(unittest.TestCase):
                 page = next(node for node in graph if node.get("@type") == "ImageGallery")
                 self.assertEqual(len(page["hasPart"]), len(objects))
 
-    def test_credits_stay_visible_without_prompt_captions(self):
+    def test_pictures_carry_no_words_and_details_keep_the_credit(self):
         item = json.loads((ROOT / "data/homepage-gallery.json").read_text(encoding="utf-8"))["items"][0]
-        text = renderer.frame(item, 0, caption=False)
-        credits = CreditParser(text).credits
-        self.assertEqual(len(credits), 1)
-        self.assertNotIn("hidden", credits[0])
-        self.assertNotIn("aria-hidden", credits[0])
-        self.assertNotIn("cn-frame__cap--optional", credits[0]["class"])
-        self.assertIn("about.html#image-rights", text)
-        self.assertIn('alt="' + renderer.escape(renderer.image_alt(item)) + '"', text)
+        picture = renderer.frame(item, 0, art=True)
+        self.assertEqual(re.sub(r"<[^>]+>", "", picture).strip(), "")
+        self.assertIn('alt="' + renderer.escape(renderer.image_alt(item)) + '"', picture)
+        details = renderer.facts_block(item, renderer.image_source(item), 1)
+        self.assertRegex(details, r'^<div class="cn-facts" id="facts-[^"]+" hidden>')
+        self.assertEqual(len(CreditParser(details).credits), 1)
+        self.assertIn("about.html#image-rights", details)
 
-    def test_hero_credit_is_in_payload_for_every_selection(self):
+    def test_every_homepage_picture_opens_its_own_credit(self):
         text = (ROOT / "index.html").read_text(encoding="utf-8")
-        from html import unescape
-        items = json.loads(unescape(re.search(r"data-hero-items='([^']+)'", text)[1]))
-        self.assertEqual(len(items), 8)
-        for item in items:
-            self.assertIn(CREATOR, item["credit"])
-            self.assertIn("AI-generated", item["credit"])
-        self.assertIn('data-hero-credit aria-live="polite"', text)
+        wanted = re.findall(r'data-facts="([^"]+)"', text)
+        self.assertEqual(len(wanted), 27)  # hero, rail of 8, wall of 18
+        for name in wanted:
+            block = re.search(rf'<div class="cn-facts" id="{name}" hidden>.*?</p></div>', text, re.S)[0]
+            self.assertIn(CREATOR, block)
+            self.assertIn("AI-generated", block)
 
     def test_rejected_archive_prompt_is_narrowly_suppressed(self):
         # F1410's archived "prompt" was a news headline. While the archive still
@@ -153,7 +151,7 @@ class ProvenanceTests(unittest.TestCase):
         text = read_gallery_markup(ROOT / "gallery.html")
         card = re.search(r'<article[^>]*id="frame-f1410".*?</article>', text, re.S)[0]
         self.assertIn('data-search="prompt not logged ', card)
-        self.assertIn(f'<span class="cn-frame__cap-text">{PROMPT_NOT_LOGGED}</span>', card)
+        self.assertIn(f'<dt>Prompt</dt><dd>{PROMPT_NOT_LOGGED}</dd>', card)
         self.assertNotIn("Saved My Life", text)
 
     def test_rights_statement_has_one_target(self):
