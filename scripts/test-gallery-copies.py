@@ -6,6 +6,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -64,6 +65,34 @@ class PublishCheck(unittest.TestCase):
             self.assertEqual(items[item_id].get("media_status"), "unavailable", item_id)
 
 
+class DeployHold(unittest.TestCase):
+    def hold(self, ids, failures):
+        with TemporaryDirectory() as directory:
+            path = Path(directory, "gallery.json")
+            path.write_text(json.dumps({"items": [{"id": i} for i in ids]}), encoding="utf-8")
+            held = check.hold(path, failures)
+            return held, json.loads(path.read_text(encoding="utf-8"))["items"]
+
+    def test_new_image_without_original_is_held_and_the_rest_stay(self):
+        failures = check.check([{"id": HELD}, {"id": NEW}], set(), storage)
+        held, items = self.hold([HELD, "other", NEW], failures)
+        self.assertEqual(held, [NEW])
+        self.assertEqual([i.get("media_status") for i in items], [None, None, "unavailable"])
+
+    def test_outage_hides_nothing(self):
+        held, _ = self.hold([HELD, NEW], {NEW: ["original: HTTP 503"], HELD: ["original: HTTP 0"]})
+        self.assertEqual(held, [])
+
+    def test_mostly_missing_gallery_stops_the_deploy(self):
+        with self.assertRaises(ValueError):
+            self.hold([HELD, NEW], {HELD: ["original: HTTP 404"], NEW: ["original: HTTP 404"]})
+
+    def test_instructions_name_the_image(self):
+        text = check.fix_instructions({NEW: ["original: HTTP 404"]})
+        self.assertIn(f"--id {NEW} --upload", text)
+        self.assertIn("R2_BUCKET_NAME=axylusion-media", text)
+
+
 class CopyTool(unittest.TestCase):
     def test_finds_first_image_only(self):
         with TemporaryDirectory() as directory:
@@ -74,6 +103,18 @@ class CopyTool(unittest.TestCase):
             found = upload.find_sources([Path(directory)], {HELD, NEW})
             self.assertEqual(list(found), [HELD])
             self.assertEqual(found[HELD](), b"first")
+
+    def test_named_image_missing_from_the_sources_fails(self):
+        real = json.loads(upload.GALLERY.read_text(encoding="utf-8"))["items"][0]["id"]
+        with TemporaryDirectory() as directory, mock.patch("sys.argv", ["upload", directory, "--id", real]):
+            self.assertEqual(upload.main(), 1)
+
+    def test_named_new_image_is_copied_as_well_as_the_gaps(self):
+        by_id = {HELD: {}, NEW: {}}
+        self.assertEqual(upload.wanted_ids(by_id, [HELD], []), {HELD})
+        self.assertEqual(upload.wanted_ids(by_id, [HELD], [NEW]), {HELD, NEW})
+        with self.assertRaises(ValueError):
+            upload.wanted_ids(by_id, [], ["not-in-the-gallery"])
 
     def test_stored_original_still_counts_new_thumbnails(self):
         thumbnails = ["t400", "t800"]

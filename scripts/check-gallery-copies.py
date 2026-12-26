@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Stop a publish when a gallery image has no complete copy in our own storage.
+"""Report, and on deploy hold back, any gallery image with no complete copy in our own storage.
+
+Run plain, it names each one and exits 1. With --hold (the deploy), it hides
+those images in this checkout, re-renders the gallery, warns, and exits 0, so
+the rest of the site still publishes. A storage outage (no answer, 429, 5xx)
+hides nothing. If most of the gallery would be hidden, it stops instead.
 
 Every image in data/gallery.json needs a whole original and both thumbnails in
 R2. The only exceptions are the IDs in data/gallery-media-gaps.json (images we
@@ -9,6 +14,8 @@ visitor uses.
 """
 import argparse
 import json
+import os
+import subprocess
 import sys
 import threading
 import time
@@ -20,6 +27,7 @@ from urllib.parse import urlsplit
 from gallery_media import GALLERY_WIDTHS, R2_GALLERY, R2_ORIGIN, gallery_thumbnail_key
 
 ROOT = Path(__file__).resolve().parent.parent
+PYTHON = "python" if os.name == "nt" else "python3"
 PNG_END = b"\x00\x00\x00\x00IEND\xaeB`\x82"
 _local = threading.local()
 
@@ -104,19 +112,93 @@ def check(items, gaps, get=fetch, workers=6):
     return failures
 
 
+def definitely_missing(problems):
+    """True when storage answered that the copy is absent or bad, not merely unreachable."""
+    return any(marker in problem for problem in problems
+               for marker in ("HTTP 404", "incomplete", "not in our storage", "not hidden"))
+
+
+def fix_instructions(failures):
+    originals = [item_id for item_id, problems in failures.items()
+                 if any("original" in problem for problem in problems)]
+    steps = []
+    if originals:
+        ids = " ".join(f"--id {item_id}" for item_id in originals)
+        steps.append("Missing original: set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and "
+                     "R2_BUCKET_NAME=axylusion-media (needs boto3 and ffmpeg), then run "
+                     f"{PYTHON} scripts/upload-gallery-copies.py ZIPS_OR_FOLDERS {ids} --upload ; "
+                     f"then {PYTHON} scripts/render-cinematic-site.py --page gallery ; "
+                     f"then {PYTHON} scripts/render-cinematic-site.py --page home ; "
+                     f"then {PYTHON} scripts/build-seo.py ; then commit and push.")
+    if len(originals) < len(failures):
+        steps.append(f"Missing thumbnail only: run {PYTHON} scripts/generate-gallery-thumbnails.py --upload, "
+                     "then run the deploy workflow again.")
+    return "\n".join(steps)
+
+
+def hold(gallery_path, failures):
+    """Hide the images that are definitely missing. Return their IDs."""
+    payload = json.loads(gallery_path.read_text(encoding="utf-8"))
+    images = [item for item in payload["items"]
+              if item.get("type", "image") == "image" and item.get("media_status") != "unavailable"]
+    held = [item for item in images
+            if item["id"] in failures and definitely_missing(failures[item["id"]])]
+    if len(held) * 2 > len(images):
+        raise ValueError(f"{len(held)} of {len(images)} images look missing: storage is probably broken")
+    for item in held:
+        item["media_status"] = "unavailable"
+        item["media_unavailable_reason"] = "no complete copy in our storage"
+    if held:
+        gallery_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return [item["id"] for item in held]
+
+
+def render():
+    for command in (["render-cinematic-site.py", "--page", "gallery"], ["build-seo.py"]):
+        subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / command[0]), *command[1:]],
+                       cwd=ROOT, check=True)
+
+
+def report_held(failures, held):
+    for item_id, problems in failures.items():
+        state = "held back from this deploy" if item_id in held else "check it"
+        print(f"::warning title=Gallery copy::{item_id} {state}: {'; '.join(problems)}")
+    instructions = fix_instructions(failures)
+    print(instructions)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            lines = [f"- `{item_id}`{' (held back)' if item_id in held else ''}: {'; '.join(problems)}"
+                     for item_id, problems in failures.items()]
+            handle.write("### Gallery images without a complete copy\n\n" + "\n".join(lines)
+                         + "\n\n" + instructions + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gallery", type=Path, default=ROOT / "data" / "gallery.json")
     parser.add_argument("--gaps", type=Path, default=ROOT / "data" / "gallery-media-gaps.json")
+    parser.add_argument("--hold", action="store_true",
+                        help="Deploy mode: hide what is missing in this checkout and carry on")
     args = parser.parse_args()
     items = json.loads(args.gallery.read_text(encoding="utf-8"))["items"]
     gaps = set(json.loads(args.gaps.read_text(encoding="utf-8"))["ids"])
     failures = check(items, gaps)
     for item_id, problems in failures.items():
         print(f"{item_id}: {'; '.join(problems)}", file=sys.stderr)
+    if failures and args.hold:
+        try:
+            held = hold(args.gallery, failures)
+        except ValueError as error:
+            print(f"STOP: {error}.", file=sys.stderr)
+            return 1
+        if held:
+            render()
+        report_held(failures, set(held))
+        return 0
     if failures:
-        print(f"STOP: {len(failures)} gallery image(s) lack a complete copy in our storage. "
-              "Run scripts/upload-gallery-copies.py with the source ZIPs, then publish again.", file=sys.stderr)
+        print(f"{len(failures)} gallery image(s) lack a complete copy in our storage.\n"
+              + fix_instructions(failures), file=sys.stderr)
         return 1
     print(f"Gallery copies complete: {len(items) - len(gaps & {i['id'] for i in items})} images checked, "
           f"{len(gaps)} known gaps still hidden.")
