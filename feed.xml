@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-26</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-26.md</link>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>I'm blown away about the the voice quality of Alex's AI voice. I cannot tell the difference at all Didn't know you could voice clone with this high fidelity https://twitter.com/altryne/status/2136271560063480178: https://x.com/hamelhusain/status/2136281499225952467</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-26.md</guid>
+    </item>
+    <item>
+      <title>I'm blown away about the the voice quality of Alex's AI voice. I cannot tell the difference at all Didn't know you could voice clone with this high fidelity https://twitter.com/altryne/status/2136271560063480178</title>
+      <link>https://x.com/hamelhusain/status/2136281499225952467</link>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>X Lab Watch</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://x.com/hamelhusain/status/2136281499225952467</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-25</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-25.md</link>
@@ -23,14 +39,6 @@ I'm blown away about the the voice quality of Alex's AI voice. I cannot tell the
       <description>X / @elevenlabs</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://x.com/elevenlabs/status/2136132542600527986</guid>
-    </item>
-    <item>
-      <title>I'm blown away about the the voice quality of Alex's AI voice. I cannot tell the difference at all Didn't know you could voice clone with this high fidelity https://twitter.com/altryne/status/2136271560063480178</title>
-      <link>https://x.com/hamelhusain/status/2136281499225952467</link>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
-      <description>X Lab Watch</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://x.com/hamelhusain/status/2136281499225952467</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-24</title>
@@ -1240,14 +1248,6 @@ Satirical AI video of Paris protests mirrors real-life tourist experiences: http
       <description>Superpower Daily</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/sheriff-says-scammers-cloned-florida-captain-s-voice-in-police-impersonation-scheme</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-19</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-19.md</link>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Sheriff says scammers cloned Florida captain’s voice in police impersonation scheme: https://superpowerdaily.com/posts/sheriff-says-scammers-cloned-florida-captain-s-voice-in-police-impersonation-scheme</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-19.md</guid>
     </item>
   </channel>
 </rss>
