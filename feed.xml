@@ -6,7 +6,32 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-27</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-27.md</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>WorldFlow – Large-scale Text-to-Video Generation in Representation Space: https://tianxingwu.github.io/pages/WorldFlow/
+Dither is a programming language for creative coding: https://dither-lang.netlify.app/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-27.md</guid>
+    </item>
+    <item>
+      <title>WorldFlow – Large-scale Text-to-Video Generation in Representation Space</title>
+      <link>https://tianxingwu.github.io/pages/WorldFlow/</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://tianxingwu.github.io/pages/WorldFlow/</guid>
+    </item>
+    <item>
+      <title>Dither is a programming language for creative coding</title>
+      <link>https://dither-lang.netlify.app/</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://dither-lang.netlify.app/</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-26</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-26.md</link>
@@ -1211,43 +1236,6 @@ Satirical AI video of Paris protests mirrors real-life tourist experiences: http
       <description>Al Jazeera</description>
       <category>Video</category>
       <guid isPermaLink="true">https://www.aljazeera.com/video/newsfeed/2026/10/20/satirical-ai-video-of-paris-protests-mirrors-real-life-tourist-experiences?traffic_source=rss</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-20</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-20.md</link>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>fal launches FLUX 3 Max, claiming 22× faster AI video generation than Seedance 2.5: https://venturebeat.com/technology/fal-launches-flux-3-max-claiming-22-faster-ai-video-generation-than-seedance-2-5
-The dangers of letting tech billionaires shape our world: https://www.theguardian.com/global/2026/oct/19/musk-ukraine-ai-music
-Ant Group's Ming-3.0-tts reportedly leads open-weight Controlled Voice test, ties for first in pronunciation: https://www.digg.com/ai/tqblzi7v
-Sheriff says scammers cloned Florida captain’s voice in police impersonation scheme: https://superpowerdaily.com/posts/sheriff-says-scammers-cloned-florida-captain-s-voice-in-police-impersonation-scheme
-Spotify Says It Has Removed 50 Million AI Spam Tracks From Recommendations: https://superintelligencenews.com/applications/spotify-ai-music-spam-removal/
-Satirical AI video of Paris protests mirrors real-life tourist experiences: https://www.aljazeera.com/video/newsfeed/2026/10/20/satirical-ai-video-of-paris-protests-mirrors-real-life-tourist-experiences?traffic_source=rss</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-20.md</guid>
-    </item>
-    <item>
-      <title>fal launches FLUX 3 Max, claiming 22× faster AI video generation than Seedance 2.5</title>
-      <link>https://venturebeat.com/technology/fal-launches-flux-3-max-claiming-22-faster-ai-video-generation-than-seedance-2-5</link>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>VentureBeat AI</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://venturebeat.com/technology/fal-launches-flux-3-max-claiming-22-faster-ai-video-generation-than-seedance-2-5</guid>
-    </item>
-    <item>
-      <title>Ant Group's Ming-3.0-tts reportedly leads open-weight Controlled Voice test, ties for first in pronunciation</title>
-      <link>https://www.digg.com/ai/tqblzi7v</link>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Digg AI</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://www.digg.com/ai/tqblzi7v</guid>
-    </item>
-    <item>
-      <title>Sheriff says scammers cloned Florida captain’s voice in police impersonation scheme</title>
-      <link>https://superpowerdaily.com/posts/sheriff-says-scammers-cloned-florida-captain-s-voice-in-police-impersonation-scheme</link>
-      <pubDate>Tue, 20 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superpower Daily</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://superpowerdaily.com/posts/sheriff-says-scammers-cloned-florida-captain-s-voice-in-police-impersonation-scheme</guid>
     </item>
   </channel>
 </rss>
