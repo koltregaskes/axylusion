@@ -1093,6 +1093,8 @@ img {
   font-size: clamp(17px, 2vw, 23px);
   line-height: 1.25;
   text-decoration: none;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cn-digest__heads a:hover {
@@ -1743,7 +1745,7 @@ img {
   }
 
   .cn-digest {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cn-digest > .cn-cta {
