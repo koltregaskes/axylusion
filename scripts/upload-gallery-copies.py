@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Copy hidden gallery images into R2 from Midjourney export ZIPs or folders.
+"""Copy gallery images into R2 from Midjourney export ZIPs or folders.
+
+Copies the known gaps (hidden images), plus any gallery image named with --id,
+such as a new one the publish check reports as having no original.
 
 Reads one image at a time (nothing is extracted to disk except the file being
 converted, in TMPDIR), stores it as lossless WebP, adds both thumbnails, and
@@ -57,6 +60,13 @@ def find_sources(paths, wanted):
     return found
 
 
+def wanted_ids(by_id, gaps, named):
+    unknown = sorted(set(named) - by_id.keys())
+    if unknown:
+        raise ValueError(f"not in the gallery: {', '.join(unknown)}")
+    return {item_id for item_id in gaps if item_id in by_id} | set(named)
+
+
 def pixels(path):
     return subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-pix_fmt", "rgba", "-f", "md5", "-"],
                           check=True, capture_output=True).stdout
@@ -93,6 +103,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", nargs="+", type=Path, help="Export ZIPs or folders containing them")
     parser.add_argument("--upload", action="store_true")
+    parser.add_argument("--id", action="append", default=[], metavar="ID",
+                        help="A gallery image with no original in storage; repeat for more")
     parser.add_argument("--max-bytes", type=int, default=9_990_000_000,
                         help="Ceiling for the whole bucket; other buckets on the account also use the allowance")
     args = parser.parse_args()
@@ -100,13 +112,19 @@ def main():
     payload = json.loads(GALLERY.read_text(encoding="utf-8"))
     gaps = json.loads(GAPS.read_text(encoding="utf-8"))
     by_id = {item["id"]: item for item in payload["items"]}
-    wanted = {item_id for item_id in gaps["ids"] if item_id in by_id}
+    try:
+        wanted = wanted_ids(by_id, gaps["ids"], args.id)
+    except ValueError as error:
+        parser.error(str(error))
     found = find_sources(args.sources, wanted)
     print(f"{len(wanted)} images still needed; {len(found)} found in these sources.")
+    absent = sorted(set(args.id) - found.keys())
+    for item_id in absent:
+        print(f"{item_id}: named with --id but not found in these sources", file=sys.stderr)
     if not args.upload:
         for item_id in sorted(found):
             print(item_id)
-        return 0
+        return int(bool(absent))
 
     import boto3
     from botocore.exceptions import ClientError
@@ -157,7 +175,7 @@ def main():
     for item_id, size in over:
         print(f"Not uploaded, would pass the ceiling: {item_id} ({size} bytes)")
     print(f"Copied {len(done)}, over ceiling {len(over)}, failed {len(failed)}.")
-    return int(bool(over or failed))
+    return int(bool(over or failed or absent))
 
 
 if __name__ == "__main__":
