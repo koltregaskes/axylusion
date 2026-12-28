@@ -6,7 +6,32 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-28</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-28.md</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>WorldFlow – Large-scale Text-to-Video Generation in Representation Space: https://tianxingwu.github.io/pages/WorldFlow/
+Dither is a programming language for creative coding: https://dither-lang.netlify.app/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-28.md</guid>
+    </item>
+    <item>
+      <title>WorldFlow – Large-scale Text-to-Video Generation in Representation Space</title>
+      <link>https://tianxingwu.github.io/pages/WorldFlow/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://tianxingwu.github.io/pages/WorldFlow/</guid>
+    </item>
+    <item>
+      <title>Dither is a programming language for creative coding</title>
+      <link>https://dither-lang.netlify.app/</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://dither-lang.netlify.app/</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-27</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-27.md</link>
@@ -15,22 +40,6 @@
 Dither is a programming language for creative coding: https://dither-lang.netlify.app/</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-27.md</guid>
-    </item>
-    <item>
-      <title>WorldFlow – Large-scale Text-to-Video Generation in Representation Space</title>
-      <link>https://tianxingwu.github.io/pages/WorldFlow/</link>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Hacker News</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://tianxingwu.github.io/pages/WorldFlow/</guid>
-    </item>
-    <item>
-      <title>Dither is a programming language for creative coding</title>
-      <link>https://dither-lang.netlify.app/</link>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Hacker News</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://dither-lang.netlify.app/</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-26</title>
@@ -1202,40 +1211,6 @@ Vercel adds 14 ElevenLabs audio models to AI Gateway with single-key access: htt
       <description>Digg AI</description>
       <category>3D</category>
       <guid isPermaLink="true">https://www.digg.com/ai/yqsr0ekf</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-21</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-21.md</link>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The dangers of letting tech billionaires shape our world: https://www.theguardian.com/global/2026/oct/19/musk-ukraine-ai-music
-Spotify Says It Has Removed 50 Million AI Spam Tracks From Recommendations: https://superintelligencenews.com/applications/spotify-ai-music-spam-removal/
-Satirical AI video of Paris protests mirrors real-life tourist experiences: https://www.aljazeera.com/video/newsfeed/2026/10/20/satirical-ai-video-of-paris-protests-mirrors-real-life-tourist-experiences?traffic_source=rss</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-21.md</guid>
-    </item>
-    <item>
-      <title>The dangers of letting tech billionaires shape our world</title>
-      <link>https://www.theguardian.com/global/2026/oct/19/musk-ukraine-ai-music</link>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>The Guardian Tech</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://www.theguardian.com/global/2026/oct/19/musk-ukraine-ai-music</guid>
-    </item>
-    <item>
-      <title>Spotify Says It Has Removed 50 Million AI Spam Tracks From Recommendations</title>
-      <link>https://superintelligencenews.com/applications/spotify-ai-music-spam-removal/</link>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superintelligence Newsletter</description>
-      <category>Audio</category>
-      <guid isPermaLink="true">https://superintelligencenews.com/applications/spotify-ai-music-spam-removal/</guid>
-    </item>
-    <item>
-      <title>Satirical AI video of Paris protests mirrors real-life tourist experiences</title>
-      <link>https://www.aljazeera.com/video/newsfeed/2026/10/20/satirical-ai-video-of-paris-protests-mirrors-real-life-tourist-experiences?traffic_source=rss</link>
-      <pubDate>Wed, 21 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Al Jazeera</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://www.aljazeera.com/video/newsfeed/2026/10/20/satirical-ai-video-of-paris-protests-mirrors-real-life-tourist-experiences?traffic_source=rss</guid>
     </item>
   </channel>
 </rss>
