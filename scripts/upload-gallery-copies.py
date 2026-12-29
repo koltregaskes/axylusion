@@ -20,7 +20,7 @@ import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from gallery_media import GALLERY_WIDTHS, R2_GALLERY, gallery_thumbnail_key
+from gallery_media import R2_GALLERY, gallery_thumbnail_key, gallery_widths
 
 ROOT = Path(__file__).resolve().parent.parent
 GALLERY = ROOT / "data" / "gallery.json"
@@ -147,7 +147,7 @@ def main():
                 target = to_lossless_webp(found[item_id](), directory)
                 size = target.stat().st_size
                 key = f"gallery/{item_id}.webp"
-                thumbnail_keys = [gallery_thumbnail_key(item_id, width) for width in GALLERY_WIDTHS]
+                thumbnail_keys = [gallery_thumbnail_key(item_id, width) for width in gallery_widths(item_id)]
                 needed = space_needed(objects, key, size, thumbnail_keys)
                 if used + needed > args.max_bytes:
                     over.append((item_id, size))
@@ -158,7 +158,7 @@ def main():
                                           ContentType="image/webp", CacheControl="public, max-age=31536000")
                 used += needed  # counted before the thumbnails, so a failure can only over-count
                 planned = [(item_id, (f"{R2_GALLERY}/{item_id}.webp",),
-                            [(width, gallery_thumbnail_key(item_id, width)) for width in GALLERY_WIDTHS])]
+                            [(width, gallery_thumbnail_key(item_id, width)) for width in gallery_widths(item_id)])]
                 if thumbs.upload_missing(client, bucket, planned, ClientError):
                     raise RuntimeError("thumbnail upload failed")
                 restore(by_id[item_id])

@@ -24,7 +24,7 @@ from pathlib import Path
 from http.client import HTTPException, HTTPSConnection
 from urllib.parse import urlsplit
 
-from gallery_media import GALLERY_WIDTHS, R2_GALLERY, R2_ORIGIN, gallery_thumbnail_key
+from gallery_media import R2_GALLERY, R2_ORIGIN, gallery_thumbnail_key, gallery_widths
 
 ROOT = Path(__file__).resolve().parent.parent
 PYTHON = "python" if os.name == "nt" else "python3"
@@ -85,7 +85,7 @@ def original_problem(item, get=fetch):
 
 def item_problems(item, get=fetch):
     problems = [original_problem(item, get)]
-    for width in GALLERY_WIDTHS:
+    for width in gallery_widths(item["id"]):
         status, headers, _ = get(f"{R2_ORIGIN}/{gallery_thumbnail_key(item['id'], width)}")
         if status != 200 or not int(headers.get("Content-Length") or 0):
             problems.append(f"{width}px thumbnail: HTTP {status}")

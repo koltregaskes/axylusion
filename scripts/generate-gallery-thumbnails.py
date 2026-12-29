@@ -9,7 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
-from gallery_media import GALLERY_WIDTHS, R2_ORIGIN, gallery_sources, gallery_thumbnail_key
+from gallery_media import CROPS, R2_ORIGIN, gallery_sources, gallery_thumbnail_key, gallery_widths
 
 ROOT = Path(__file__).resolve().parent.parent
 CREDENTIAL_NAMES = ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
@@ -45,11 +45,14 @@ def read_original(client, bucket, sources, destination, client_error):
     raise RuntimeError("No original source could be read")
 
 
-def encode_thumbnail(original, width, target):
+def encode_thumbnail(original, width, target, crop=None):
+    filters, quality = f"scale={width}:-2", "75"
+    if crop:
+        filters, quality = "crop={}:{}:{}:{},".format(*crop["crop"]) + filters + ":flags=lanczos", "82"
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
-        "-vf", f"scale={width}:-2", "-frames:v", "1", "-c:v", "libwebp",
-        "-quality", "75", "-compression_level", "6", str(target),
+        "-vf", filters, "-frames:v", "1", "-c:v", "libwebp",
+        "-quality", quality, "-compression_level", "6", str(target),
     ], check=True)
 
 
@@ -74,7 +77,7 @@ def upload_missing(client, bucket, planned, client_error):
                 continue
             for width, key in missing:
                 try:
-                    encode_thumbnail(original, width, derivative)
+                    encode_thumbnail(original, width, derivative, CROPS.get(item_id.lower()))
                     with derivative.open("rb") as body:
                         client.put_object(
                             Bucket=bucket, Key=key, Body=body, IfNoneMatch="*",
@@ -101,13 +104,13 @@ def main():
     action.add_argument("--upload", action="store_true", help="Generate and upload only missing keys to the configured R2 bucket")
     args = parser.parse_args()
 
-    planned = [(item_id, sources, [(width, gallery_thumbnail_key(item_id, width)) for width in GALLERY_WIDTHS])
+    planned = [(item_id, sources, [(width, gallery_thumbnail_key(item_id, width)) for width in gallery_widths(item_id)])
                for item_id, sources in published_images()]
     if args.dry_run:
         for _, _, targets in planned:
             for _, key in targets:
                 print(key)
-        print(f"{len(planned)} published images, {len(planned) * len(GALLERY_WIDTHS)} thumbnail keys.")
+        print(f"{len(planned)} published images, {sum(len(targets) for _, _, targets in planned)} thumbnail keys.")
         return 0
 
     missing = [name for name in CREDENTIAL_NAMES if not os.environ.get(name)]

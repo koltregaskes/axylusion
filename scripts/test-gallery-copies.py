@@ -93,6 +93,26 @@ class DeployHold(unittest.TestCase):
         self.assertIn("R2_BUCKET_NAME=axylusion-media", text)
 
 
+class Crops(unittest.TestCase):
+    def test_cropped_cards_use_new_names_and_their_real_widths(self):
+        import gallery_media as media
+
+        item_id, crop = next(iter(media.CROPS.items()))
+        widths = tuple(crop["widths"])
+        self.assertEqual(media.gallery_widths(item_id), widths)
+        self.assertIn(f"/thumbs/{item_id}-c1-{widths[-1]}.webp {widths[-1]}w", media.gallery_thumbnail(item_id)["srcset"])
+        plain = "0" * 8 + "-0000-0000-0000-" + "0" * 12
+        self.assertEqual(media.gallery_thumbnail_key(plain, 800), f"thumbs/{plain}-800.webp")
+
+    def test_crops_are_three_by_four_and_never_upscale(self):
+        import gallery_media as media
+
+        for item_id, crop in media.CROPS.items():
+            width, height = crop["crop"][:2]
+            self.assertEqual(width * 4, height * 3, item_id)
+            self.assertLessEqual(max(crop["widths"]), width, item_id)
+
+
 class CopyTool(unittest.TestCase):
     def test_finds_first_image_only(self):
         with TemporaryDirectory() as directory:
