@@ -12,7 +12,7 @@ from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
 from gallery_media import (GALLERY_SIZES, gallery_sources, gallery_thumbnail, gallery_thumbnail_key,
-                           gallery_widths, homepage_thumbnail, webp_dimensions)
+                           gallery_widths, homepage_thumbnail, webp_dimensions, R2_GALLERY, UUID)
 
 import argparse
 import hashlib
@@ -128,10 +128,18 @@ def image_source(item: dict) -> str:
     return gallery_images().get(str(item.get("id")), "")
 
 
+def published_thumbnail(item: dict, source: str) -> bool:
+    """True when the source is our stored original, so 400/800 px WebP copies exist."""
+    return bool(UUID.fullmatch(str(item.get("id") or ""))) and source.startswith(R2_GALLERY + "/")
+
+
 def frame_style(item: dict, with_image: bool = True) -> str:
     tones = item.get("tones") or TONES[0]
     a, b, accent = [str(value) for value in tones[:3]]
     source = image_source(item) if with_image else ""
+    if published_thumbnail(item, source):
+        # A background never needs the multi-megabyte original.
+        source = gallery_thumbnail(item["id"])["srcset"].split(",")[-1].split()[0]
     image_layer = f"url({json.dumps(source)}) center / cover no-repeat," if source else ""
     return (
         "background:"
@@ -156,8 +164,20 @@ def image_alt(item: dict) -> str:
         return "AI-generated artwork"
     # Some imported names are truncated prefixes of the original prompt.
     description = prompt if prompt.startswith(name) and len(prompt) > len(name) else name
-    if not description or re.fullmatch(r"(?:Frame\s+)?F\d+|[\d\s/.,:-]+", description, re.I):
-        description = prompt
+    # "Title | by Kol Tregaskes Tags | #kt..., ...::0 Scene | what it shows::3 ..." is
+    # prompt syntax, not a description: read out the title and what the picture shows.
+    # "::3" is a Midjourney weight; what follows it is the next part of a multi-prompt.
+    parts = re.split(r"\s*::\s*[-+]?\d*\.?\d*\s*", description)
+    if re.search(r"\|\s*by\s+Kol Tregaskes\b|\bTags\s*\||#kt\w+", parts[0], re.I):
+        title = re.sub(r"^(?:/imagine prompt:|Title\s*\|)\s*", "", parts[0], flags=re.I)
+        title = re.split(r"\s*\|\s*by\s+Kol Tregaskes\b|\s*:?\s*\bTags\s*[|:].*", title, maxsplit=1, flags=re.I)[0]
+        title = re.sub(r"\s*#\w+,?", "", title).strip(" |,:")
+        shown = next((part.strip() for part in parts[1:]
+                      if part.strip() and not re.match(r"(?:Tags\b|#)", part.strip(), re.I)), "")
+        shown = re.sub(r"^[A-Z][\w &]{0,30}\|\s*", "", shown)  # drop a label such as "Scene | "
+        description = ": ".join(part for part in (title, shown) if part)
+    else:
+        description = parts[0].strip() or description
     description = re.split(r"\s+--|(?<=[.!?])\s", description, maxsplit=1)[0]
     if len(description) > 140:
         description = description[:137].rsplit(" ", 1)[0] + "..."
@@ -189,6 +209,17 @@ def normalize_item(item: dict, index: int, prompt_lookup: dict[str, str] | None 
     item.setdefault("type", "image")
     item.update(provenance_fields(item))
     return item
+
+
+def short_model_name(model: str) -> str:
+    return model.replace("Midjourney ", "MJ ", 1)
+
+
+def model_option_label(model: str) -> str:
+    short = short_model_name(model)
+    if short == model:
+        return ""
+    return f' aria-label="{escape(short)} ({escape(model)})"'
 
 
 def load_and_migrate_gallery() -> tuple[list[dict], list[dict]]:
@@ -240,7 +271,8 @@ def social_links(large: bool = False) -> str:
     return (
         f'<div class="{cls}">'
         + "".join(
-            f'<a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label)}">{escape(code)}</a>'
+            # The spoken name starts with the letters on screen, so "click IG" works by voice (WCAG 2.5.3).
+            f'<a href="{url}" target="_blank" rel="noopener noreferrer" aria-label="{escape(label if label.startswith(code) else code + ": " + label)}">{escape(code)}</a>'
             for code, url, label in socials
         )
         + "</div>"
@@ -351,6 +383,9 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
     elif media:
         img = image_tag("cn-frame__img", gallery_thumbnail(item["id"]),
                         escape(image_alt(item)), sizes=sizes, eager=eager)
+    elif sources and sources[0] and published_thumbnail(item, sources[0]):
+        # Standalone frames (About, Blog) show the published WebP copies, never the original.
+        img = image_tag("cn-frame__img", gallery_thumbnail(item["id"]), escape(image_alt(item)), sizes=sizes)
     elif sources and sources[0]:
         img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async">'
     unavailable = '<span class="cn-frame__unavailable" hidden>Image unavailable</span>' if media else ""
@@ -469,16 +504,11 @@ def page_shell(path: str, title: str, description: str, active: str, body: str, 
     graph = {"@context": "https://schema.org", "@graph": base_schema() + (schema or [])}
     canonical = page_url(path)
     stylesheet = f'<link rel="stylesheet" href="{prefix}cinematic.css">'
-    if path in ("index.html", "gallery.html"):
-        font_styles = "\n  ".join(
-            f'<link rel="preload" href="fonts/{face}.woff2" as="font" type="font/woff2" crossorigin>'
-            for face in ("outfit", "plus-jakarta-sans", "jetbrains-mono")
-        ) + '\n  <link rel="stylesheet" href="fonts/fonts.css">'
-        font_styles = stylesheet + "\n  " + font_styles
-    else:
-        font_styles = '''<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">''' + "\n  " + stylesheet
+    # Every page uses the self-hosted fonts: no third-party request and no late font swap.
+    font_styles = stylesheet + "\n  " + "\n  ".join(
+        f'<link rel="preload" href="{prefix}fonts/{face}.woff2" as="font" type="font/woff2" crossorigin>'
+        for face in ("outfit", "plus-jakarta-sans", "jetbrains-mono")
+    ) + f'\n  <link rel="stylesheet" href="{prefix}fonts/fonts.css">'
     return enhance_html(ensure_navigation(f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -521,6 +551,8 @@ def image_tag(cls: str, thumb: dict, alt: str, sizes: str, eager: bool = False) 
 
 
 HERO_SIZES = "100vw"
+# One large picture beside copy on About and Blog; full width once the columns stack.
+FEATURE_SIZES = "(max-width: 900px) calc(100vw - 48px), 50vw"
 # Every so often one work hangs large; it needs the wider derivative.
 LARGE_SIZES = "(max-width: 640px) 100vw, 50vw"
 
@@ -629,7 +661,9 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
         )
     models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item, _ in media_items})
     model_options = "".join(
-        f'<option value="{escape(model)}" aria-label="{escape(model)}">{escape(model.replace("Midjourney ", "MJ ", 1))}</option>'
+        # The phone layout pins this menu to 102px, so the visible text stays short. The spoken name
+        # must still contain the letters on screen (WCAG 2.5.3 Label in Name).
+        f'<option value="{escape(model)}"{model_option_label(model)}>{escape(short_model_name(model))}</option>'
         for model in models
     )
     artwork = [
@@ -761,7 +795,7 @@ def render_news(gallery_items: list[dict]) -> str:
         <div class="cn-news-filters__row"><label class="cn-search" for="news-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="news-search" type="search" placeholder="Search headlines" data-news-search></label><div class="cn-news-filters__range"><button type="button" data-news-range="day" aria-pressed="false">Issue day</button><button type="button" data-news-range="week" aria-pressed="false">7-day window</button><button type="button" class="is-on" data-news-range="all" aria-pressed="true">All</button></div></div>
         <div class="cn-news-filters__chips"><span class="cn-kicker cn-kicker--sm">Topic</span>{chips}<button class="cn-news-filters__clear cn-hidden" type="button" data-news-clear>Clear all</button></div>
       </section>
-      <section class="cn-digests" data-news-list><div class="cn-digests__head"><span class="cn-kicker">Digest list</span><h2 class="cn-h2">By the day</h2>{untitled_note(True)}</div>{''.join(digest_rows)}<div class="cn-news-empty cn-hidden" data-news-empty><span class="cn-kicker">No matches</span><p>No stories match the current filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-news-empty-reset>Clear filters</button></div></section>"""
+      <section class="cn-digests" data-news-list><div class="cn-digests__head"><span class="cn-kicker">Digest list</span><h2 class="cn-h2">By the day</h2>{untitled_note(True)}</div><p class="sr-only" role="status" data-news-status></p>{''.join(digest_rows)}<div class="cn-news-empty cn-hidden" data-news-empty><span class="cn-kicker">No matches</span><p>No stories match the current filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-news-empty-reset>Clear filters</button></div></section>"""
     return page_shell("news.html", "News | Axy Lusion", "Dated creative-AI digest archive for image, video, audio, tools, 3D, and benchmarks.", "News", body)
 
 
@@ -769,7 +803,7 @@ def render_blog(gallery_items: list[dict]) -> str:
     cover = gallery_items[3]
     body = f"""
       <section class="cn-pagehead"><div class="cn-pagehead__inner"><span class="cn-kicker">Journal</span><h1 class="cn-h1">Blog</h1><p class="cn-lede">Notes behind the images, tools, videos, and decisions. Slower posts for process and project context.</p>{untitled_note(True)}</div></section>
-      <section class="cn-blog-hero"><div class="cn-blog-hero__cover">{frame(cover, 3, ratio='3/2', mode='full')}</div><div class="cn-blog-hero__copy"><span class="cn-kicker">Featured / 2 April 2026</span><h2 class="cn-h2">Welcome to Axy Lusion</h2><p>A short introduction to the site, what lives on it, and why the project exists.</p><div class="cn-blog-hero__meta"><span>5 min read</span><span class="cn-rule"></span><span>Welcome / Intro</span></div><a class="cn-cta cn-cta--primary" href="blog-welcome.html">Read the post</a></div></section>
+      <section class="cn-blog-hero"><div class="cn-blog-hero__cover">{frame(cover, 3, ratio='3/2', mode='full', sizes=FEATURE_SIZES)}</div><div class="cn-blog-hero__copy"><span class="cn-kicker">Featured / 2 April 2026</span><h2 class="cn-h2">Welcome to Axy Lusion</h2><p>A short introduction to the site, what lives on it, and why the project exists.</p><div class="cn-blog-hero__meta"><span>5 min read</span><span class="cn-rule"></span><span>Welcome / Intro</span></div><a class="cn-cta cn-cta--primary" href="blog-welcome.html">Read the post</a></div></section>
       <section class="cn-blog-list"><div class="cn-blog-list__head"><span class="cn-kicker">All posts / 1</span><h2 class="cn-h2">Archive</h2></div><a class="cn-blog-row" href="blog-welcome.html"><span class="cn-blog-row__date">02 / 04 / 26</span><span class="cn-blog-row__body"><strong>Welcome to Axy Lusion</strong><span>Hello, this is me, this is what lives on the site, and this is what you can expect from the project going forward.</span><span class="cn-tags"><span>Welcome</span><span>Intro</span></span></span><span class="cn-blog-row__arrow">-&gt;</span></a></section>"""
     return page_shell("blog.html", "Blog | Axy Lusion", "Process notes and updates from the Axy Lusion archive.", "Blog", body, [{"@type": "Blog", "@id": f"{DOMAIN}/blog.html#blog", "name": "Axy Lusion Blog", "publisher": {"@id": f"{DOMAIN}/#organization"}}])
 
@@ -778,7 +812,7 @@ def render_about(gallery_items: list[dict]) -> str:
     portrait = gallery_items[5]
     body = f"""
       <section class="cn-pagehead cn-pagehead--lg"><div class="cn-pagehead__inner"><span class="cn-kicker">About</span><h1 class="cn-h1">Kol Tregaskes / the work behind the archive</h1><p class="cn-lede">A creative explorer at the intersection of art and artificial intelligence. Axy Lusion is the public creative identity for image, music, and moving-image work.</p></div></section>
-      <section class="cn-about-grid"><div class="cn-about-grid__portrait">{frame(portrait, 5, ratio='3/4', mode='full')}<div class="cn-about-grid__name"><span class="cn-kicker cn-kicker--sm">The artist</span><h2>Kol Tregaskes</h2><p>Cornwall, UK</p></div></div><div class="cn-about-grid__body"><p class="cn-lead-para">Every frame is a collaboration between human direction and AI capability: prompts refined through iteration, archived here by date, with the original prompt preserved as caption where available.</p><h2 class="cn-h3">Practice</h2><p>Cinematic portraits, dark fantasy scenes, cyberpunk visions, music sketches, and moving-image studies are the running threads. Tools rotate, but the archive is the constant.</p><h2 class="cn-h3">Why no titles?</h2><p>Titling a 5,000-frame Midjourney archive retroactively is the kind of task that sounds easy and quietly never gets done. Instead the archive uses what is actually reliable: a date, a queue reference, and the prompt where it was logged. Less invented, more honest, faster to build, easier to search.</p><h2 class="cn-h3">Elsewhere</h2><div class="cn-about-grid__links"><a href="https://koltregaskes.com">koltregaskes.com</a><a href="https://x.com/Axylusion">X / @Axylusion</a><a href="https://www.midjourney.com/@axylusion">Midjourney / @axylusion</a><a href="https://suno.com/@axylusion">Suno / @axylusion</a></div></div></section>"""
+      <section class="cn-about-grid"><div class="cn-about-grid__portrait">{frame(portrait, 5, ratio='3/4', mode='full', sizes=FEATURE_SIZES)}<div class="cn-about-grid__name"><span class="cn-kicker cn-kicker--sm">The artist</span><h2>Kol Tregaskes</h2><p>Cornwall, UK</p></div></div><div class="cn-about-grid__body"><p class="cn-lead-para">Every frame is a collaboration between human direction and AI capability: prompts refined through iteration, archived here by date, with the original prompt preserved as caption where available.</p><h2 class="cn-h3">Practice</h2><p>Cinematic portraits, dark fantasy scenes, cyberpunk visions, music sketches, and moving-image studies are the running threads. Tools rotate, but the archive is the constant.</p><h2 class="cn-h3">Why no titles?</h2><p>Titling a 5,000-frame Midjourney archive retroactively is the kind of task that sounds easy and quietly never gets done. Instead the archive uses what is actually reliable: a date, a queue reference, and the prompt where it was logged. Less invented, more honest, faster to build, easier to search.</p><h2 class="cn-h3">Elsewhere</h2><div class="cn-about-grid__links"><a href="https://koltregaskes.com">koltregaskes.com</a><a href="https://x.com/Axylusion">X / @Axylusion</a><a href="https://www.midjourney.com/@axylusion">Midjourney / @axylusion</a><a href="https://suno.com/@axylusion">Suno / @axylusion</a></div></div></section>"""
     body += f"""
       <section class="cn-pagehead" aria-labelledby="image-rights"><div class="cn-pagehead__inner cn-about-grid__body">
         <h2 class="cn-h2" id="image-rights">Image provenance and rights</h2>

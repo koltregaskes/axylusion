@@ -129,10 +129,7 @@
     async function render() {
       const revision = ++renderRevision;
       if (!(await loadArchive()) || revision !== renderRevision) return;
-      if (state.sort === "random" && !state.randomOrder) {
-        state.randomOrder = new Map(cards.map((card) => [card, Math.random()]));
-      }
-      const matching = sortedCards(cards.filter((card) => !card.hidden && matches(card)));
+      const matching = currentMatches();
       const visibleCards = matching.slice(0, state.visibleLimit);
       grid.replaceChildren(...visibleCards);
       fitSizes(visibleCards);
@@ -202,12 +199,58 @@
 
     resetButtons.forEach((button) => button.addEventListener("click", reset));
 
+    function currentMatches() {
+      if (state.sort === "random" && !state.randomOrder) {
+        state.randomOrder = new Map(cards.map((card) => [card, Math.random()]));
+      }
+      return sortedCards(cards.filter((card) => !card.hidden && matches(card)));
+    }
+
+    // The viewer steps through every picture that matches, not only the ones drawn so far.
+    window.AxyViewerSequence = async () => {
+      if (!(await loadArchive())) return null;
+      return currentMatches().map((card) => card.querySelector("a.cn-open")).filter(Boolean);
+    };
+
+    // After browsing in the viewer, put the last picture seen in the grid and return focus to it.
+    document.addEventListener("axy:viewer-close", (event) => {
+      const { link, opener } = event.detail;
+      const card = link?.closest(".cn-gallery-card");
+      if (!card || link === opener) return;
+      event.preventDefault();
+      (async () => {
+        if (!card.isConnected) {
+          const index = currentMatches().indexOf(card);
+          if (index >= 0) {
+            state.visibleLimit = Math.max(state.visibleLimit, Math.ceil((index + 1) / 24) * 24);
+            await render();
+          }
+        }
+        if (card.isConnected) {
+          card.scrollIntoView({ block: "center" });
+          link.focus({ preventScroll: true });
+        } else {
+          opener?.focus({ preventScroll: true });
+        }
+      })();
+    });
+
+    // A link to one picture opens that picture, not just the place it hangs in the grid.
+    function openLinkedFrame(card) {
+      const link = card.querySelector("a.cn-open");
+      if (!link) return;
+      const run = () => window.AxyViewer?.open(link, { direct: true });
+      if (window.AxyViewer) run();
+      else document.addEventListener("DOMContentLoaded", run, { once: true });
+    }
+
     async function showLinkedFrame() {
       const hash = location.hash;
       if (!/^#frame-f\d+$/i.test(hash)) return;
       const existing = document.getElementById(hash.slice(1));
       if (existing) {
         existing.scrollIntoView();
+        openLinkedFrame(existing);
         return;
       }
       if (!(await loadArchive()) || hash !== location.hash) return;
@@ -217,6 +260,7 @@
         fitSizes(grid.children);
         updateGalleryStatus(cards.length, grid.children.length);
         target.scrollIntoView();
+        openLinkedFrame(target);
       }
     }
 

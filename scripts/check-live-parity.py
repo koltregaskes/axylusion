@@ -9,7 +9,9 @@ from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://axylusion.com"
-EXTRA = {"sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "styles.css", "cinematic.css", "cross-site-nav.js", "scripts/cinematic.js", "scripts/gallery.js", "favicon.svg", "site.webmanifest", "images/social-default.png", "data/gallery.json", "data/homepage-gallery.json"}
+# Only files the Pages artifact publishes (data/public-files.json); build sources such as
+# data/gallery.json are not deployed and would always fail this check.
+EXTRA = {"sitemap.xml", "feed.xml", "robots.txt", "llms.txt", "styles.css", "cinematic.css", "cross-site-nav.js", "scripts/cinematic.js", "scripts/gallery.js", "favicon.svg", "site.webmanifest", "images/social-default.png", "data/gallery-archive.json", "scripts/viewer.js", "scripts/tools-directory.js", "fonts/fonts.css"}
 HEADERS = ("Server", "Content-Security-Policy", "Strict-Transport-Security", "X-Frame-Options", "X-Content-Type-Options", "Referrer-Policy")
 
 def git(*args):

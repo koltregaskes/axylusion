@@ -41,14 +41,15 @@
   <!-- SEO:end -->
 </head>
 <body>
-    <a class="skip-link" href="#tools-directory">Skip to content</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header id="header" class="sticky">
         <div class="header-content">
             <a href="index.html" class="logo"><span class="logo-text">Axy Lusion</span></a>
-            <button type="button" class="site-menu-button" data-site-menu-button aria-expanded="false" aria-controls="site-menu">Menu</button><nav class="main-nav" id="site-menu">
+            <button type="button" class="site-menu-button" data-site-menu-button aria-expanded="false" aria-controls="site-menu">Menu</button><nav class="main-nav" id="site-menu" aria-label="Primary navigation">
                 <a href="gallery.html" class="nav-link">Gallery</a>
                 <a href="videos.html" class="nav-link">Videos</a>
                 <a href="music.html" class="nav-link">Music</a>
+                <a href="store.html" class="nav-link">Store</a>
                 <a href="blog.html" class="nav-link">Blog</a>
                 <a href="news.html" class="nav-link">News</a>
                 <a href="tools.html" class="nav-link active">Tools</a>
@@ -66,6 +67,7 @@
         </div>
     </header>
 
+    <main id="main-content">
     <section class="page-header">
         <div class="page-header-content">
             <h1 class="page-title stagger-load delay-1">AI Creative Tools</h1>
@@ -75,7 +77,7 @@
 
     <!-- Category nav -->
     <nav class="alist-category-nav tools-filter-nav" aria-label="Tool filters">
-        <a href="#tools-directory" class="alist-nav-link tool-filter-link active" data-filter="all">Show all</a>
+        <a href="#tools-directory" class="alist-nav-link tool-filter-link active" data-filter="all" aria-current="true">Show all</a>
         <a href="#image-gen" class="alist-nav-link tool-filter-link" data-filter="image-gen">Image Gen</a>
         <a href="#video" class="alist-nav-link tool-filter-link" data-filter="video">Video</a>
         <a href="#music-audio" class="alist-nav-link tool-filter-link" data-filter="music-audio">Music</a>
@@ -83,8 +85,9 @@
         <a href="#3d" class="alist-nav-link tool-filter-link" data-filter="3d">3D</a>
         <a href="#shared" class="alist-nav-link tool-filter-link" data-filter="shared">Shared</a>
     </nav>
+    <p class="sr-only" role="status" data-tools-status></p>
 
-    <main id="tools-directory" class="tools-directory">
+    <div id="tools-directory" class="tools-directory">
         <p class="tools-category-desc">A directory of creative and supporting tools, not a ranking. Plans, prices, availability and output permissions change. Follow each provider link for current details and terms before subscribing or reusing output. No provider price or reuse licence is promised here.</p>
 
         <!-- ===== IMAGE GENERATION ===== -->
@@ -99,20 +102,20 @@
                     <p>Image generation used in the Axy Lusion gallery.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://openai.com/chatgpt" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
                     <strong>ChatGPT / GPT Image</strong>
                     <span class="tool-maker">OpenAI</span>
                     <p>Image creation and editing through OpenAI products.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://www.freepik.com/ai/image-generator" target="_blank" rel="noopener noreferrer" class="tool-card">
-                    <strong>Freepik AI</strong>
-                    <span class="tool-maker">Freepik</span>
-                    <p>Image creation and editing in the Freepik creative suite.</p>
+                <a href="https://www.magnific.com/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                    <strong>Magnific (formerly Freepik)</strong>
+                    <span class="tool-maker">Magnific</span>
+                    <p>Image creation and editing in the creative suite that was Freepik until April 2026.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://blackforestlabs.ai" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://bfl.ai/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Flux (Black Forest Labs)</strong>
                     <span class="tool-maker">Black Forest Labs</span>
                     <p>Image models from Black Forest Labs. Availability and licences vary by model and access route.</p>
@@ -136,12 +139,6 @@
                     <p>Adobe image and creative generation tools. Check the applicable terms for your intended use.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://www.reveimage.com" target="_blank" rel="noopener noreferrer" class="tool-card">
-                    <strong>Reve Image</strong>
-                    <span class="tool-maker">Reve</span>
-                    <p>Image generation and editing tools.</p>
-                    <span class="tool-pricing">Check provider for current access and pricing</span>
-                </a>
             </div>
         </section>
 
@@ -150,14 +147,14 @@
             <h2>Video Generation</h2>
             <p class="tools-category-desc">AI tools for generating video from text prompts, still images, or existing footage.</p>
             <div class="tools-grid">
-                <a href="https://runwayml.com" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://runway.com/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
                     <strong>Runway</strong>
-                    <span class="tool-maker">Runway ML</span>
+                    <span class="tool-maker">Runway</span>
                     <p>Video generation and editing tools.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://klingai.com" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://kling.ai/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
                     <strong>Kling AI</strong>
                     <span class="tool-maker">Kuaishou</span>
@@ -171,13 +168,7 @@
                     <p>Video generation and editing tools.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://openai.com/sora" target="_blank" rel="noopener noreferrer" class="tool-card">
-                    <strong>Sora</strong>
-                    <span class="tool-maker">OpenAI</span>
-                    <p>Video generation from OpenAI. Check current access and availability with the provider.</p>
-                    <span class="tool-pricing">Check provider for current access and pricing</span>
-                </a>
-                <a href="https://deepmind.google/technologies/veo/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://deepmind.google/models/veo/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Veo (Google)</strong>
                     <span class="tool-maker">Google DeepMind</span>
                     <p>Video generation from Google. Access and capabilities depend on the product used.</p>
@@ -242,7 +233,7 @@
             <h2>AI Chatbots &amp; Assistants</h2>
             <p class="tools-category-desc">General-purpose AI assistants for conversation, writing, coding, and reasoning.</p>
             <div class="tools-grid">
-                <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
                     <strong>ChatGPT</strong>
                     <span class="tool-maker">OpenAI</span>
@@ -269,10 +260,10 @@
                     <p>Search and research assistant with source links.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://grok.x.ai" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://grok.com/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Grok</strong>
-                    <span class="tool-maker">xAI</span>
-                    <p>Assistant from xAI.</p>
+                    <span class="tool-maker">SpaceXSI (formerly xAI)</span>
+                    <p>The Grok assistant.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
             </div>
@@ -283,9 +274,9 @@
             <h2>Research &amp; Learning</h2>
             <p class="tools-category-desc">Tools for deep research, document analysis, and learning new topics.</p>
             <div class="tools-grid">
-                <a href="https://notebooklm.google" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://notebook.google/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
-                    <strong>NotebookLM</strong>
+                    <strong>Gemini Notebook (formerly NotebookLM)</strong>
                     <span class="tool-maker">Google</span>
                     <p>Source-based research and note-taking tools from Google.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
@@ -304,7 +295,7 @@
                 </a>
                 <a href="https://arxiv.org" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>arXiv</strong>
-                    <span class="tool-maker">Cornell University</span>
+                    <span class="tool-maker">arXiv</span>
                     <p>Research preprint archive. Preprints may not have been peer reviewed.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
@@ -316,15 +307,15 @@
             <h2>Editing &amp; Enhancement</h2>
             <p class="tools-category-desc">Upscaling, inpainting, style transfer, and image enhancement tools.</p>
             <div class="tools-grid">
-                <a href="https://magnific.ai" target="_blank" rel="noopener noreferrer" class="tool-card featured">
+                <a href="https://www.magnific.com/" target="_blank" rel="noopener noreferrer" class="tool-card featured">
                     <span class="tool-badge">We use this</span>
-                    <strong>Magnific AI</strong>
+                    <strong>Magnific Upscaler</strong>
                     <span class="tool-maker">Magnific</span>
                     <p>Image upscaling and enhancement tools.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://www.topazlabs.com" target="_blank" rel="noopener noreferrer" class="tool-card">
-                    <strong>Topaz Photo AI</strong>
+                <a href="https://www.topazlabs.com/topaz-photo" target="_blank" rel="noopener noreferrer" class="tool-card">
+                    <strong>Topaz Photo</strong>
                     <span class="tool-maker">Topaz Labs</span>
                     <p>Photo enhancement and upscaling software from Topaz Labs.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
@@ -335,10 +326,10 @@
                     <p>Browser-based object removal and image cleanup.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://www.remove.bg" target="_blank" rel="noopener noreferrer" class="tool-card">
-                    <strong>Remove.bg</strong>
-                    <span class="tool-maker">Kaleido AI</span>
-                    <p>Background removal tools.</p>
+                <a href="https://www.canva.com/features/background-remover/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                    <strong>Canva Background Remover</strong>
+                    <span class="tool-maker">Canva</span>
+                    <p>Background removal. Replaces Remove.bg, which now redirects here.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
             </div>
@@ -355,7 +346,7 @@
                     <p>Presentation and document creation tools.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://www.notion.so" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Notion AI</strong>
                     <span class="tool-maker">Notion Labs</span>
                     <p>AI features within the Notion workspace.</p>
@@ -413,19 +404,19 @@
             <h2>Helpful Extras</h2>
             <p class="tools-category-desc">Useful tools from the wider Axy Lusion website system via the AI Resource Hub.</p>
             <div class="tools-grid">
-                <a href="https://koltregaskes.github.io/ai-resource-hub/calculator/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://theairesourcehub.com/calculator/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>API Pricing Calculator</strong>
                     <span class="tool-maker">AI Resource Hub</span>
                     <p>Estimate API costs using the AI Resource Hub calculator. Confirm rates with the provider before budgeting.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://koltregaskes.github.io/ai-resource-hub/token-counter/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://theairesourcehub.com/token-counter/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Token Counter</strong>
                     <span class="tool-maker">AI Resource Hub</span>
                     <p>Estimate token counts using the AI Resource Hub tool. Tokenisation depends on the model.</p>
                     <span class="tool-pricing">Check provider for current access and pricing</span>
                 </a>
-                <a href="https://koltregaskes.github.io/ai-resource-hub/compare/llm/" target="_blank" rel="noopener noreferrer" class="tool-card">
+                <a href="https://theairesourcehub.com/compare/llm/" target="_blank" rel="noopener noreferrer" class="tool-card">
                     <strong>Model Comparison</strong>
                     <span class="tool-maker">AI Resource Hub</span>
                     <p>Compare model information at AI Resource Hub; check its source dates before relying on values.</p>
@@ -434,6 +425,7 @@
 
             </div>
         </section>
+    </div>
     </main>
 
     <footer>
@@ -467,7 +459,7 @@
                 <a href="https://x.com/Axylusion" target="_blank" rel="noopener noreferrer">X / Twitter</a>
                 <a href="https://www.instagram.com/axylusion" target="_blank" rel="noopener noreferrer">Instagram</a>
             </nav>
-            <nav class="social-links">
+            <nav class="social-links" aria-label="Social profiles">
                 <a href="https://x.com/Axylusion" target="_blank" rel="noopener noreferrer" title="X / Twitter" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
                 <a href="https://www.instagram.com/axylusion" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
                 <a href="https://www.youtube.com/@AxyLusion" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>

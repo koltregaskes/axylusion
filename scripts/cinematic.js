@@ -42,6 +42,7 @@
     const topicButtons = $$("[data-news-topic]");
     const clearButtons = $$("[data-news-clear], [data-news-empty-reset]");
     const empty = $("[data-news-empty]");
+    const status = $("[data-news-status]");
     const newestStamp = rows.reduce((newest, row) => {
       const stamp = row.dataset.digestDate || "";
       return stamp > newest ? stamp : newest;
@@ -53,6 +54,7 @@
       range: "all",
       topic: "All",
     };
+    let announceReset = false;
 
     function inRange(row) {
       if (state.range === "all" || !latestDate) return true;
@@ -81,12 +83,21 @@
       if (empty) empty.classList.toggle("cn-hidden", visibleRows > 0);
       const hasFilters = state.search || state.range !== "all" || state.topic !== "All";
       clearButtons.forEach((button) => button.classList.toggle("cn-hidden", !hasFilters));
+      // Tell screen-reader users what a filter did; stay quiet on first load.
+      if (status) {
+        const days = visibleRows === 1 ? "1 day" : `${visibleRows} days`;
+        status.textContent = hasFilters
+          ? (visibleRows ? `Showing ${days} of news that match.` : "No stories match the current filters.")
+          : (announceReset ? `Filters cleared. Showing all ${days} of news.` : "");
+      }
+      announceReset = false;
     }
 
     function reset() {
       state.search = "";
       state.range = "all";
       state.topic = "All";
+      announceReset = true;
       if (search) search.value = "";
       setPressed(rangeButtons, rangeButtons.find((button) => button.dataset.newsRange === "all"));
       setPressed(topicButtons, topicButtons.find((button) => button.dataset.newsTopic === "All"));
