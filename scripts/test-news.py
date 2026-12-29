@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -63,6 +64,7 @@ class NewsTests(unittest.TestCase):
                 self.assertEqual(fault(story), "", story["headline"])
                 self.assertTrue(story["links"])
                 self.assertIn(story.get("verification"), news_pages.CHECK_NOTES)
+                self.assertTrue(build_news.valid_context(" ".join(story["context"])))
 
     def test_empty_items_sales_and_dead_links_are_left_out(self):
         for text in ("https://dev.runway.com/cli", "Get started: https://dev.runway.com/cli",
@@ -79,13 +81,50 @@ class NewsTests(unittest.TestCase):
         source = {"name": "Studio", "text": "The studio released a new video model for creators."}
         draft = {"headline": "Studio releases a new video model",
                  "summary": "The studio released a new video model for creators.",
-                 "topic": "Video", "language": "English", "newsworthy": True}
+                 "topic": "Video", "language": "English", "newsworthy": True,
+                 "context": "The model is available from the studio today."}
         claim = {"claim": "A video model is available", "quote": "A quote absent from the source.", "supported": True}
-        verdict = {"headline_claims": [claim], "summary_claims": [claim]}
+        verdict = {"headline_claims": [claim], "summary_claims": [claim], "context_claims": [claim]}
         with mock.patch.object(build_news, "ask", side_effect=[item for _ in range(3) for item in (draft.copy(), verdict)]):
             story, reason = build_news.write_story([source])
         self.assertIsNone(story)
         self.assertIn("source evidence missing", reason)
+
+    def test_unavailable_source_does_not_advance_the_checked_date(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            digests = root / "digests"
+            digests.mkdir()
+            (digests / "digest-2026-12-29.md").write_text(
+                "## [Source](https://example.com/story)\n", encoding="utf-8")
+            out = root / "out"
+            with mock.patch.multiple(build_news, DIGESTS=digests, OUT=out), \
+                 mock.patch.object(build_news, "read_source", side_effect=ValueError("source link returned 503")):
+                with self.assertRaisesRegex(ValueError, "checked date did not advance"):
+                    build_news.build("2026-12-29")
+            edition = json.loads((out / "2026-12-29.json").read_text(encoding="utf-8"))
+            self.assertFalse(edition["checked"])
+            self.assertEqual(edition["stories"], [])
+
+    def test_landing_page_uses_completed_check_and_latest_story(self):
+        days = [
+            {"date": "2026-12-29", "checked": False, "stories": []},
+            {"date": "2026-12-28", "checked": True, "stories": []},
+            {"date": "2026-12-27", "checked": True, "stories": [{
+                "slug": "new-video-tool", "headline": "Studio releases a new video tool",
+                "summary": "The studio released a new video tool for creators.",
+                "topic": "Video", "source": "Studio", "published": "", "language": "English",
+                "verification": "source-review", "context": ["The tool is available on the studio website."],
+                "links": [{"url": "https://example.com/studio", "label": "Studio"}],
+            }]},
+        ]
+        with mock.patch.object(news_pages, "load", return_value=days):
+            pages = news_pages.outputs(ROOT, lambda path, title, desc, body: body)
+        page = pages["news.html"]
+        self.assertIn("Checked to Monday 28 December", page)
+        self.assertIn("Studio releases a new video tool", page)
+        self.assertNotIn("No checked stories for this day.", page)
+        self.assertNotIn('data-digest-date="2026-12-29"', page)
 
     def test_rules_reject_bad_cards(self):
         good = {"headline": "Studio releases a new video model", "summary": "The studio released a video model for creators today."}

@@ -7,8 +7,8 @@ from news_rules import TOPICS
 
 RECENT_DAYS = 7
 CHECK_NOTES = {
-    "source-review": "Written and checked against the sources below.",
-    "automatic-source-check": "Written automatically from the sources below. A separate model checked the claims against quotes from those sources.",
+    "source-review": "Written and checked against the linked sources.",
+    "automatic-source-check": "Written automatically from the linked sources. A separate model checked the claims against quotes from those sources.",
 }
 
 
@@ -26,7 +26,7 @@ def load(root):
             known.add(day)
     days.sort(key=lambda day: day["date"], reverse=True)
     for day in days:
-        day["stories"] = [story for story in day["stories"] if story.get("verification") in CHECK_NOTES]
+        day["stories"] = [story for story in day["stories"] if story.get("verification") in CHECK_NOTES and story.get("context")]
     return days
 
 
@@ -55,17 +55,13 @@ def external(link):
 
 def card(day, story, up, lead=False):
     page = f'{up}news/{day}-{story["slug"]}.html'
-    headline = (f'<a href="{page}">{escape(story["headline"])}</a>' if story.get("context")
-                else f'<a href="{escape(story["links"][0]["url"])}">{escape(story["headline"])}</a>')
-    more = (f'<a class="cn-story__more" href="{page}">Story details</a>' if story.get("context")
-            else " ".join(external(link) for link in story["links"][1:]))
     words = " ".join([story["headline"], story["summary"], story["source"], story["topic"]]).lower()
     return f"""
         <li class="cn-story{" cn-story--lead" if lead else ""}" data-topic="{escape(story["topic"])}" data-search="{escape(words)}">
           <p class="cn-story__meta"><span class="cn-story__topic">{escape(story["topic"])}</span><span>{escape(story["source"])}</span>{when(story)}{language_note(story)}</p>
-          <h3>{headline}</h3>
+          <h3><a href="{page}">{escape(story["headline"])}</a></h3>
           <p>{escape(story["summary"])}</p>
-          <p class="cn-story__links">{external(story["links"][0])}{more}</p>
+          <p class="cn-story__links">{external(story["links"][0])}<a class="cn-story__more" href="{page}">Story details</a></p>
         </li>"""
 
 
@@ -99,13 +95,16 @@ def filters(topics):
 def outputs(root, shell):
     """Every news page as {relative path: html}. `shell` wraps a body in the site frame."""
     days = load(root)
-    recent = days[:RECENT_DAYS]
-    older = "".join(f'<li><a href="news/{d["date"]}.html">{day_name(d["date"], True)}</a></li>' for d in days)
+    recent = [day for day in days if day["stories"]][:RECENT_DAYS]
+    older = "".join(f'<li><a href="news/{d["date"]}.html">{day_name(d["date"], True)}</a></li>'
+                    for d in days if d["stories"])
+    checked = next((day["date"] for day in days if day.get("checked")), None)
+    checked_line = f"Checked to {day_name(checked)}" if checked else "No completed source checks yet."
     head = lambda title, sub: (f'<header class="cn-newshead"><h1>{title}</h1><p>{sub}</p></header>')
     pages = {"news.html": shell(
         "news.html", "News | Axy Lusion", "Creative AI news in plain English: images, video, music and tools.",
         f"""<div class="cn-newsroom">
-      {head("News", "What changed for people who make things with AI.")}
+      {head("News", checked_line)}
       {filters(TOPICS)}
       <section data-news-list>{"".join(day_section(d, "") for d in recent)}</section>
       <div class="cn-news-empty cn-hidden" data-news-empty><p>No stories match.</p><button type="button" class="cn-cta cn-cta--ghost cn-cta--sm" data-news-empty-reset>Clear filters</button></div>
@@ -120,8 +119,6 @@ def outputs(root, shell):
       {day_section(day, "../", heading=False)}
       </div>""")
         for story in day["stories"]:
-            if not story.get("context"):
-                continue
             context = "".join(f"<p>{escape(fact)}</p>" for fact in story["context"])
             path = f'news/{day["date"]}-{story["slug"]}.html'
             links = "".join(f"<li>{external(link)}</li>" for link in story["links"])
@@ -131,7 +128,7 @@ def outputs(root, shell):
       <p class="cn-story__meta"><span class="cn-story__topic">{escape(story["topic"])}</span><span>{escape(story["source"])}</span>{when(story)}{language_note(story)}</p>
       <h1>{escape(story["headline"])}</h1>
       <p class="cn-article__summary">{escape(story["summary"])}</p>
-      <h2>What to know</h2>
+      <h2>Can I use it?</h2>
       {context}
       <h2>{"Sources" if len(story["links"]) > 1 else "Source"}</h2>
       <ul>{links}</ul>

@@ -22,8 +22,7 @@
         }
       ],
       "context": [
-        "The released text-to-video setup makes five-second clips at 768 × 448 and 24 frames per second.",
-        "The research code needs Linux and a CUDA GPU with support for BF16. Its two-stage design can reuse the same scene states when rendering outputs such as depth."
+        "WorldFlow is research code you run on Linux. You need an NVIDIA graphics card that supports BF16 and the project’s model weights."
       ]
     },
     {
@@ -42,10 +41,10 @@
         }
       ],
       "context": [
-        "You can try the examples by editing their code and running them on the page. If you prefer blocks, the project links to a separate Scratch-like editor.",
-        "The project publishes a quick-start guide and tutorials for anyone who wants to move beyond the browser examples."
+        "You can run and edit examples right in your browser. The project also links to a separate, Scratch-like block editor."
       ]
     }
   ],
-  "left_out": []
+  "left_out": [],
+  "checked": true
 }

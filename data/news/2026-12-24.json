@@ -30,8 +30,7 @@
       ],
       "verification": "source-review",
       "context": [
-        "The CLI exposes the same credit prices as the Runway API. Its model list shows the price before a generation runs.",
-        "Scripts can use structured JSON output and named profiles, then track a task or download its output from the terminal."
+        "Install the CLI and sign in with a Runway developer API key to generate from your terminal. Runs use developer credits at the same rate as the API, and the CLI shows each model’s price before you run it."
       ]
     },
     {
@@ -54,8 +53,7 @@
       ],
       "verification": "source-review",
       "context": [
-        "The company’s overall detection figure and the creative-writing figure come from different test sets. A detector result is evidence to examine alongside other information about how a text was written.",
-        "The model card describes the detector as designed for prose of 50 words or more. On the company’s held-out legal opinions, nearly a quarter of AI-written samples still went undetected."
+        "Pangram’s detector is designed for prose of 50 words or more. In its company test of AI-written legal opinions, it still missed 23% of the samples."
       ]
     },
     {
@@ -78,8 +76,7 @@
       ],
       "verification": "source-review",
       "context": [
-        "Darling wrote his song with ElevenMusic and recorded using a singing voice recreated from earlier recordings.",
-        "His song appears on the first Impact Album alongside work by six other musicians. ElevenLabs describes the release in its original December announcement."
+        "ElevenLabs says people with permanent voice loss can access ElevenMusic for free through its Impact Programme. Darling used ElevenMusic to write his track and his recreated singing voice to record it."
       ]
     }
   ],
@@ -100,5 +97,6 @@
       "url": "https://x.com/tokumin/status/2135936698991382538",
       "reason": "no news in it"
     }
-  ]
+  ],
+  "checked": true
 }

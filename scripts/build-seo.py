@@ -73,7 +73,7 @@ def outputs():
     ET.SubElement(channel, f"{{{ATOM}}}link", {"href": DOMAIN + "/feed.xml", "rel": "self", "type": "application/rss+xml"})
     checked = news_pages.load(ROOT)
     digest_dates = {digest["date"] for digest in digests}
-    built = [day for day in checked if day.get("digest") and day["date"] in digest_dates]
+    built = [day for day in checked if day.get("checked") and day["date"] in digest_dates]
     if built:
         last_build = format_datetime(datetime.fromisoformat(built[0]["date"]).replace(tzinfo=timezone.utc))
         ET.SubElement(channel, "lastBuildDate").text = last_build
@@ -82,9 +82,8 @@ def outputs():
         pub_date = format_datetime(datetime.fromisoformat(day["date"]).replace(tzinfo=timezone.utc))
         entries = [("Creative AI news: " + day["date"], f"{DOMAIN}/news/{day['date']}.html",
                     " / ".join(s["headline"] for s in day["stories"]) or "No checked stories for this day.", "Digest")]
-        entries += [(s["headline"],
-                     f"{DOMAIN}/news/{day['date']}-{s['slug']}.html" if s.get("context") else s["links"][0]["url"],
-                     s["summary"], s["topic"]) for s in day["stories"]]
+        entries += [(s["headline"], f"{DOMAIN}/news/{day['date']}-{s['slug']}.html", s["summary"], s["topic"])
+                    for s in day["stories"]]
         for title, link, description, category in entries:
             if link in seen:
                 continue
