@@ -48,7 +48,7 @@ def read_original(client, bucket, sources, destination, client_error):
 def encode_thumbnail(original, width, target, crop=None):
     filters, quality = f"scale={width}:-2", "75"
     if crop:
-        filters, quality = "crop={}:{}:{}:{},".format(*crop["crop"]) + filters + ":flags=lanczos", "82"
+        filters, quality = "crop={}:{}:{}:{}:exact=1,".format(*crop["crop"]) + filters + ":flags=lanczos", "82"
     subprocess.run([
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
         "-vf", filters, "-frames:v", "1", "-c:v", "libwebp",

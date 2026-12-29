@@ -46,7 +46,9 @@ def gallery_thumbnail_key(item_id, width):
     if not UUID.fullmatch(item_id) or width not in gallery_widths(item_id):
         raise ValueError(f"Invalid gallery thumbnail ID or width: {item_id}, {width}")
     # New name for a cropped thumbnail: the old object stays, so undo is a code change.
-    version = "-c1" if item_id.lower() in CROPS else ""
+    # Uploads never replace an object, so a changed crop needs a higher "version" in the list.
+    crop = CROPS.get(item_id.lower())
+    version = f"-c{crop.get('version', 1)}" if crop else ""
     return f"thumbs/{item_id.lower()}{version}-{width}.webp"
 
 
