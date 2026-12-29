@@ -12,7 +12,8 @@ import news_pages
 from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
-from gallery_media import GALLERY_SIZES, gallery_sources, gallery_thumbnail, homepage_thumbnail
+from gallery_media import (GALLERY_SIZES, gallery_sources, gallery_thumbnail, gallery_thumbnail_key,
+                           gallery_widths, homepage_thumbnail, webp_dimensions)
 
 import argparse
 import hashlib
@@ -291,6 +292,8 @@ def footer(current_path: str = "") -> str:
         for label, href in main_links
     )
     gallery_script = '    <script src="scripts/gallery.js" defer></script>\n' if current_path == "gallery.html" else ""
+    if current_path in ("index.html", "gallery.html"):
+        gallery_script += '    <script src="scripts/viewer.js" defer></script>\n'
     return f"""
     <footer class="cn-footer">
       <div class="cn-footer__brand">
@@ -339,7 +342,7 @@ def untitled_note(compact: bool = False) -> str:
       </div>"""
 
 
-def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "", media: tuple[str, ...] | None = None, thumbnail: bool = False, eager: bool = False) -> str:
+def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", caption: bool = False, extra: str = "", media: tuple[str, ...] | None = None, thumbnail: bool = False, eager: bool = False, art: bool = False, sizes: str = GALLERY_SIZES) -> str:
     ref = escape(str(item.get("ref") or frame_ref(index)))
     date = escape(fmt_date(str(item.get("created") or "")))
     prompt = escape(prompt_for(item))
@@ -350,7 +353,7 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
         img = image_tag("cn-frame__img", thumb, escape(image_alt(item)), sizes="(max-width: 640px) calc(100vw - 32px), 42vw")
     elif media:
         img = image_tag("cn-frame__img", gallery_thumbnail(item["id"]),
-                        escape(image_alt(item)), sizes=GALLERY_SIZES, eager=eager)
+                        escape(image_alt(item)), sizes=sizes, eager=eager)
     elif sources and sources[0]:
         img = f'<img class="cn-frame__img" src="{escape(sources[0])}" alt="{escape(image_alt(item))}" loading="lazy" decoding="async">'
     unavailable = '<span class="cn-frame__unavailable" hidden>Image unavailable</span>' if media else ""
@@ -359,6 +362,16 @@ def frame(item: dict, index: int, ratio: str = "3/4", mode: str = "plate", capti
         if caption
         else f'<figcaption class="cn-frame__cap cn-frame__cap--optional" hidden><span class="cn-frame__cap-label">Prompt</span><span class="cn-frame__cap-text">{prompt}</span></figcaption>'
     )
+    if art:
+        original = sources[0] if sources else ""
+        opener = opener_link("cn-open", item, original) if img else ""
+        return f"""
+      <figure class="cn-frame cn-frame--{mode} {extra}" style="aspect-ratio:{escape(ratio)}">
+        <div class="cn-frame__bg" style="{escape(frame_style(item, with_image=False))}"></div>
+        {img}
+        {unavailable}
+        {opener}
+      </figure>"""
     return f"""
       <figure class="cn-frame cn-frame--{mode} {extra}" style="aspect-ratio:{escape(ratio)}">
         <div class="cn-frame__bg" style="{escape(frame_style(item, with_image=False))}"></div>
@@ -380,6 +393,55 @@ def provenance_line(item: dict, hero: bool = False, original: str = "") -> str:
                      f'aria-label="View full size for {ref}">View full size</a>')
     return (f'<p class="cn-provenance"><span{live}>{escape(credit_text(item))}</span> '
             f'<a href="{RIGHTS_PATH}">Image rights</a>{full_size}</p>')
+
+
+def opener_link(cls: str, item: dict, original: str) -> str:
+    """One tap, click or Enter opens the details; without script it opens the picture."""
+    ref = str(item.get("ref") or "").lower()
+    return (f'<a class="{cls}" href="{escape(original)}" data-facts="facts-{escape(ref)}" '
+            f'aria-label="Open details: {escape(image_alt(item))}"></a>')
+
+
+def title_for(item: dict) -> str:
+    """The recorded title, unless it is only the start of the prompt or was never real."""
+    name = " ".join(str(item.get("name") or "").split())
+    prompt = " ".join(prompt_for(item).split())
+    if prompt == PROMPT_NOT_LOGGED or not name or prompt.startswith(name.rstrip(". ")):
+        return ""
+    return name
+
+
+def facts_block(item: dict, original: str, total: int = 0) -> str:
+    """Everything known about a work, kept out of sight until its details are opened."""
+    ref = str(item.get("ref") or "")
+    raw_prompt = str(item.get("prompt") or "")
+    title_match = re.match(r"^(.{1,80}?)\s*\|\s*by\s+Kol Tregaskes\b", raw_prompt, re.I)
+    title = title_for(item) or (title_match[1].strip() if title_match else f"Frame {ref}")
+    rows = [
+        ("Date", fmt_date_long(str(item.get("created") or ""))),
+        ("Model", str(item.get("tool") or item.get("model") or item.get("source") or "Not recorded")),
+        ("Reference", f"{ref} of {total:04d}" if total else ref),
+    ]
+    cells = "".join(
+        f'<div class="cn-facts__row"><dt>{label}</dt><dd>{escape(value)}</dd></div>'
+        for label, value in rows if value
+    )
+    prompt = f'<p class="cn-facts__no-prompt">{PROMPT_NOT_LOGGED}</p>'
+    if raw_prompt and raw_prompt.strip() != PROMPT_NOT_LOGGED:
+        readable = re.sub(r"(::[-+]?\d+(?:\.\d+)?)(?=[^\s\d.])", r"\1\n", raw_prompt)
+        readable = re.sub(r"\s*\|\s*", " | ", readable)
+        prompt = (f'<details class="cn-facts__prompt"><summary>Show prompt</summary>'
+                  f'<p>{escape(readable)}</p><button type="button" data-copy-prompt="{escape(json.dumps(raw_prompt, ensure_ascii=False))}">Copy original prompt</button>'
+                  '<span class="cn-copy-status" role="status"></span></details>')
+    return (f'<div class="cn-facts" id="facts-{escape(ref.lower())}" hidden>'
+            f'<h2>{escape(title)}</h2><dl>{cells}</dl>{provenance_line(item, original=original)}{prompt}</div>')
+
+
+def webp_ratio(path: Path) -> float:
+    """Width over height of a WebP derivative, so the wall never crops it."""
+    with path.open("rb") as image:
+        width, height = webp_dimensions(image.read(30))
+    return round(width / height, 4)
 
 
 def base_schema() -> list[dict]:
@@ -462,64 +524,56 @@ def image_tag(cls: str, thumb: dict, alt: str, sizes: str, eager: bool = False) 
 
 
 HERO_SIZES = "100vw"
+# Every so often one work hangs large; it needs the wider derivative.
+LARGE_SIZES = "(max-width: 640px) 100vw, 50vw"
 
 
 def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     items = home_items or gallery_items[:18]
     hero = items[0]
     hero_thumb = homepage_thumbnail(hero, hero=True)
-    reel = items
+    hero_scene = " cn-hero__bg--orange" if hero.get("ref") == "F0006" else ""
+    hero_background = frame_style(hero, with_image=False).removeprefix("background:")
+    total = len(gallery_items)
+
+    def original(item: dict) -> str:
+        return image_source(item)
+
+    strip_refs = ("F0012", "F0005", "F0013", "F0011", "F1194", "F0014", "F1514", "F0007")
+    home_by_ref = {item.get("ref"): item for item in items[1:]}
+    strip_items = [home_by_ref[ref] for ref in strip_refs if ref in home_by_ref]
+    strip_items = (strip_items + [item for item in items[1:] if item not in strip_items])[:8]
     strip = "".join(
-        f'<div class="cn-strip__item"><button class="cn-strip__cell{" is-on" if i == 0 else ""}" data-hero-index="{i}" aria-label="Show {escape(str(item.get("ref")))}">{image_tag("cn-strip__img", homepage_thumbnail(item), "", "(max-width: 640px) 50vw, 12vw")}<span class="cn-strip__ref">{escape(str(item.get("ref")))}</span></button>{provenance_line(item)}</div>'
-        for i, item in enumerate(items[:8])
+        f'<div class="cn-strip__item">{image_tag("cn-strip__img", homepage_thumbnail(item), escape(image_alt(item)), "(max-width: 640px) 25vw, 13vw")}'
+        f'{opener_link("cn-open", item, original(item))}</div>'
+        for item in strip_items
     )
     rows = []
-    for index, item in enumerate(reel):
+    for index, item in enumerate(items):
+        thumb = ROOT / homepage_thumbnail(item)["src"]
+        ratio = webp_ratio(thumb)
         rows.append(
             f"""
-            <article class="cn-reel__row">
-              <div class="cn-reel__num">{index + 1:02d}</div>
-              <div class="cn-reel__frame">{frame(item, index, ratio='16/9', mode='full', thumbnail=True)}</div>
-              <div class="cn-reel__meta">
-                <span class="cn-kicker cn-kicker--sm">{escape(str(item.get('ref')))} / {escape(fmt_date(str(item.get('created'))))}</span>
-                <p class="cn-reel__prompt">&quot;{escape(prompt_for(item))}&quot;</p>
-                <p class="cn-reel__status">{('Image from the archive' if image_source(item) else 'Image unavailable / archive fallback')}</p>
-              </div>
-            </article>"""
+            <div class="cn-wall__work" style="--ratio:{ratio}">{frame(item, index, ratio=str(ratio), mode='full', thumbnail=True, art=True)}
+              {facts_block(item, original(item), total)}</div>"""
         )
-    hero_payload = json.dumps(
-        [
-            {
-                "ref": item.get("ref"),
-                "date": fmt_date_long(str(item.get("created") or "")),
-                "caption": image_alt(item),
-                "image": homepage_thumbnail(item, hero=True),
-                "credit": credit_text(item),
-            }
-            for item in items[:8]
-        ],
-        ensure_ascii=True,
-    )
     body = f"""
       <section class="cn-hero">
-        <div class="cn-hero__bg" style="{escape(frame_style(hero, with_image=False))}">
-          {image_tag("cn-hero__img", hero_thumb, "", HERO_SIZES, eager=True)}
-          <div class="cn-frame__grain" aria-hidden="true"></div>
-          <div class="cn-frame__vignette" aria-hidden="true"></div>
+        <div class="cn-hero__bg{hero_scene}" style="--hero-fallback:{escape(hero_background)}">
+          {image_tag("cn-hero__img", hero_thumb, escape(image_alt(hero)), HERO_SIZES, eager=True)}
         </div>
+        {opener_link("cn-open cn-hero__open", hero, original(hero))}
         <div class="cn-hero__inner">
-          <div class="cn-hero__meta"><span class="cn-tick" aria-hidden="true"></span><span>Archive / <span data-hero-ref>{escape(str(hero.get('ref')))}</span> of {len(gallery_items):04d}</span><span class="cn-rule"></span><span data-hero-date>{escape(fmt_date_long(str(hero.get('created'))))}</span></div>
           <h1 class="cn-display">Axy Lusion</h1>
           <p class="cn-display-sub">AI Art / Video / Music</p>
-          <p class="cn-pull" data-hero-caption>{escape(image_alt(hero))}</p>
-          {provenance_line(hero, hero=True)}
           <div class="cn-cta-row"><a class="cn-cta cn-cta--primary" href="gallery.html">Enter the gallery</a><a class="cn-cta cn-cta--ghost" href="about.html">About the artist</a></div>
         </div>
-        <div class="cn-strip" data-hero-strip data-hero-items='{escape(hero_payload)}'>{strip}</div>
+        <div class="cn-strip">{strip}</div>
       </section>
       <section class="cn-reel">
-        <div class="cn-reel__intro"><span class="cn-kicker">Reel / {len(reel)} frames</span><h2 class="cn-h2">Recent image journey</h2>{untitled_note()}</div>
-        {''.join(rows)}
+        <div class="cn-reel__intro"><h2 class="cn-h2">Recent image journey</h2></div>
+        <div class="cn-wall">{''.join(rows)}
+        </div>
         <div class="cn-reel__foot"><a class="cn-cta cn-cta--primary" href="gallery.html">View full gallery</a></div>
       </section>
       <section class="cn-about">
@@ -555,20 +609,32 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
         + "".join(f'<button type="button" data-gallery-type="{escape(kind)}" aria-pressed="false">{escape(kind)}</button>' for kind in types)
         if len(types) > 1 else ""
     )
+    size_path = ROOT / "data/gallery-thumbnail-dimensions.json"
+    sizes = json.loads(size_path.read_text(encoding="utf-8")) if size_path.exists() else {}
     cards = []
     for index, (item, sources) in enumerate(media_items):
         prompt = prompt_for(item)
         model = str(item.get("model") or item.get("source") or "Unknown")
         type_label = str(item.get("type") or "image").title()
         haystack = " ".join([prompt, str(item.get("id")), str(item.get("ref")), fmt_date(str(item.get("created")))]).lower()
+        key = gallery_thumbnail_key(item["id"], gallery_widths(item["id"])[0])
+        dimensions = sizes.get(key)
+        ratio_style = ""
+        if dimensions:
+            width, height = dimensions
+            ratio_style = f' style="--gallery-item-ratio:{width / height:.6f}"'
         cards.append(
             f"""
-            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
-              {frame(item, index, caption=False, media=sources, eager=index == 0)}
+            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}"{ratio_style}>
+              {frame(item, index, ratio='var(--gallery-frame-ratio, 1/1)', media=sources, eager=index == 0, art=True, sizes=LARGE_SIZES if index % 24 in (0, 11, 18, 19) else GALLERY_SIZES)}
+              {facts_block(item, sources[0])}
             </article>"""
         )
     models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item, _ in media_items})
-    model_options = "".join(f'<option value="{escape(model)}">{escape(model)}</option>' for model in models)
+    model_options = "".join(
+        f'<option value="{escape(model)}" aria-label="{escape(model)}">{escape(model.replace("Midjourney ", "MJ ", 1))}</option>'
+        for model in models
+    )
     artwork = [
         {
             "@type": "VisualArtwork",
@@ -596,19 +662,20 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
         }
     ]
     body = f"""
+      <div class="cn-gallery-toolbar">
       <section class="cn-pagehead cn-gallery-heading">
         <div class="cn-pagehead__inner"><span class="cn-kicker">Archive / {len(media_items):,} frames</span><h1 class="cn-h1">Gallery</h1><p class="cn-lede">AI-generated artwork by Kol Tregaskes, indexed by date and frame reference.</p></div>
       </section>
       <section class="cn-controls" aria-label="Gallery controls">
-        <label class="cn-search" for="gallery-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="gallery-search" type="search" placeholder="Prompt, ref or date" data-gallery-search><span class="cn-search__hint">/</span></label>
+        <label class="cn-search" for="gallery-search"><span class="cn-search__icon" aria-hidden="true">Search</span><input id="gallery-search" type="search" aria-label="Search gallery" placeholder="Prompt, ref or date" data-gallery-search><span class="cn-search__hint">/</span></label>
         <div class="cn-filters" data-gallery-controls>
           {type_options}
           <button type="button" class="is-on" data-gallery-sort="newest" aria-pressed="true">Newest</button><button type="button" data-gallery-sort="oldest" aria-pressed="false">Oldest</button><button type="button" data-gallery-sort="random" aria-pressed="false">Random</button>
           <label class="sr-only" for="gallery-model">Model</label><select id="gallery-model" data-gallery-model><option value="All">All models</option>{model_options}</select>
-          <button type="button" data-caption-toggle aria-pressed="false">Show prompts</button>
           <button type="button" data-gallery-reset>Reset</button>
         </div>
       </section>
+      </div>
       <section class="cn-grid" data-gallery-grid>{''.join(cards[:page_size])}</section>
       <p class="cn-gallery-status" data-gallery-status role="status" hidden></p>
       <div class="cn-news-empty cn-hidden" data-gallery-empty><p>No frames match your search and filters.</p><button class="cn-cta cn-cta--ghost cn-cta--sm" type="button" data-gallery-reset>Reset filters</button></div>
@@ -616,7 +683,7 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
     preload = ""
     if media_items:
         first = gallery_thumbnail(media_items[0][0]["id"])
-        preload = f'<link rel="preload" as="image" imagesrcset="{first["srcset"]}" imagesizes="{GALLERY_SIZES}" fetchpriority="high">'
+        preload = f'<link rel="preload" as="image" imagesrcset="{first["srcset"]}" imagesizes="{LARGE_SIZES}" fetchpriority="high">'
     html = page_shell("gallery.html", "Gallery | Axy Lusion", "Untitled AI-generated frames by Kol Tregaskes, indexed by frame reference and date.", "Gallery", body, schema, preload)
     return html, cards[page_size:]
 

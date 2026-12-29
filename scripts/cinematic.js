@@ -19,39 +19,6 @@
     }
   }, true);
 
-  function setupHero() {
-    const image = $(".cn-hero__img");
-    const strip = $("[data-hero-strip]");
-    if (!image || !strip) return;
-
-    let items = [];
-    try {
-      items = JSON.parse(strip.getAttribute("data-hero-items") || "[]");
-    } catch (_error) {
-      items = [];
-    }
-
-    const ref = $("[data-hero-ref]");
-    const date = $("[data-hero-date]");
-    const caption = $("[data-hero-caption]");
-    const credit = $("[data-hero-credit]");
-    const buttons = $$("[data-hero-index]", strip);
-
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const item = items[Number(button.dataset.heroIndex)];
-        if (!item) return;
-        image.srcset = item.image.srcset;
-        image.src = item.image.src;
-        if (ref) ref.textContent = item.ref || "";
-        if (date) date.textContent = item.date || "";
-        if (caption) caption.textContent = item.caption || "";
-        if (credit) credit.textContent = item.credit || "";
-        buttons.forEach((cell) => cell.classList.toggle("is-on", cell === button));
-      });
-    });
-  }
-
   function setupGalleryKeyboardFocus() {
     document.addEventListener("keydown", (event) => {
       if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -172,7 +139,6 @@
     $$(".cn-frame__img").forEach((img) => {
       if (img.complete && !img.naturalWidth && !img.closest(".cn-gallery-card")) img.hidden = true;
     });
-    setupHero();
     setupGalleryKeyboardFocus();
     setupNews();
   });

@@ -192,6 +192,12 @@ Use `--dry-run` in place of `--upload` to list planned keys offline. Upload
 mode lists existing keys and creates missing derivatives only. Rerunning after a
 partial failure skips completed objects. Resolve failed items before merging.
 
+After adding or changing thumbnails, run
+`python3 scripts/generate-gallery-thumbnails.py --record-dimensions` and then
+`python3 scripts/render-cinematic-site.py --page gallery`. Commit the dimensions
+and gallery output. The recorder reads published WebP headers so desktop rows
+can use each thumbnail's shape before the image loads.
+
 A new image also needs its full-size original in the bucket, or the deploy holds it
 back and names it (`scripts/check-gallery-copies.py --hold`). If the original
 is missing, copy it from the Midjourney export ZIPs (set `R2_BUCKET_NAME=axylusion-media`):

@@ -57,6 +57,12 @@ def ensure_navigation(text):
 
     text = re.sub(r'<nav\b[^>]*aria-label=["\'](?:Footer main pages|Main pages)["\'][^>]*>.*?</nav>',
                   footer_links, text, flags=re.I | re.S)
+    if 'data-site-rights' not in text:
+        up = '../' if 'href="../gallery.html"' in text else ''
+        notice = ('<p class="site-rights" data-site-rights>Artwork on Axy Lusion is AI-generated with Midjourney, '
+                  'directed and selected by Kol Tregaskes. All rights reserved unless stated. '
+                  f'<a href="{up}about.html#image-rights">Image rights and AI notice</a></p>')
+        text = re.sub(r'([ \t]*)</footer>', lambda end: f'{end[1]}  {notice}\n{end[0]}', text, count=1)
     if 'data-site-menu-button' not in text:
         nav = re.search(r'<nav class="(?:cn-nav|main-nav)"[^>]*>', text)
         if nav:

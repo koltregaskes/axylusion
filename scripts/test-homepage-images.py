@@ -5,7 +5,8 @@ import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
-from gallery_media import check_gallery_markup, gallery_sources, homepage_thumbnail, read_gallery_markup
+from gallery_media import (check_gallery_markup, gallery_sources, gallery_thumbnail_key,
+                           gallery_widths, homepage_thumbnail, read_gallery_markup)
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("renderer", ROOT / "scripts/render-cinematic-site.py")
@@ -46,7 +47,8 @@ class HomepageMediaTests(unittest.TestCase):
         parser.feed(rendered)
         self.assertEqual(len(home), 18)
         self.assertEqual(parser.sources, [homepage_thumbnail(item)["src"] for item in home])
-        self.assertNotIn('.r2.dev/gallery/', rendered)
+        self.assertIn('style="--hero-fallback:radial-gradient(', rendered)
+        self.assertNotRegex(rendered, r'<img[^>]*\.r2\.dev/gallery/')  # originals load only when asked for
         for index, item in enumerate(home):
             for part in homepage_thumbnail(item, hero=index < 8)["srcset"].split(","):
                 name = part.split()[0]
@@ -66,6 +68,22 @@ class HomepageMediaTests(unittest.TestCase):
         self.assertEqual(gallery, renderer.clean_page(html) + "".join(archive))
         with self.assertRaisesRegex(ValueError, "both thumbnail widths"):
             check_gallery_markup(gallery.replace('class="cn-frame__img" src="https://pub-', 'class="cn-frame__img" src="https://other-', 1))
+
+    def test_stored_thumbnail_geometry_is_emitted_for_desktop_rows(self):
+        sizes = json.loads((ROOT / "data/gallery-thumbnail-dimensions.json").read_text(encoding="utf-8"))
+        items = {item["id"]: item for item in renderer.load_gallery_for_render()}
+        gallery = (ROOT / "gallery.html").read_text(encoding="utf-8")
+        for ref, bound, portrait in (("F0021", 0.6, True), ("F0016", 1.7, False)):
+            item = next(item for item in items.values() if item["ref"] == ref)
+            key = gallery_thumbnail_key(item["id"], gallery_widths(item["id"])[0])
+            width, height = sizes[key]
+            ratio = width / height
+            if portrait:
+                self.assertLess(ratio, bound)
+            else:
+                self.assertGreater(ratio, bound)
+            card = gallery.split(f'id="frame-{ref.lower()}"', 1)[1].split(">", 1)[0]
+            self.assertIn(f'--gallery-item-ratio:{ratio:.6f}', card)
 
     def test_gallery_cards_require_media(self):
         with self.assertRaisesRegex(ValueError, "no usable image"):

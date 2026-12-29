@@ -40,6 +40,7 @@
     "scripts/gallery.js",
     "scripts/old-digest.js",
     "scripts/tools-directory.js",
+    "scripts/viewer.js",
     "favicon.svg",
     "images/social-default.png",
     "site.webmanifest",
