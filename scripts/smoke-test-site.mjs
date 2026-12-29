@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { checkStore } from "./lib/store-smoke.mjs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -52,35 +53,6 @@ const pageChecks = [
   { path: "/index.html", mode: "clean" },
   { path: "/gallery.html", mode: "gallery" },
 ];
-
-async function checkStore(page) {
-  const store = page.getByRole("main");
-  const heading = store.getByRole("heading", { level: 1, name: "Store", exact: true });
-  if (await heading.count() !== 1 || !(await heading.isVisible())) {
-    throw new Error("Expected one visible Store heading");
-  }
-  const offers = store.locator(".cn-store-card:visible");
-  await offers.first().waitFor({ state: "visible", timeout: 5000 });
-  for (const [index, offer] of (await offers.all()).entries()) {
-    const title = offer.getByRole("heading", { level: 2, name: /\S/ });
-    const action = offer.locator("a.cn-cta--primary:visible").and(offer.getByRole("link", { name: /\S/ }));
-    if (await title.count() !== 1 || !(await title.isVisible()) || await action.count() !== 1) {
-      throw new Error("Store card " + (index + 1) + " needs one named h2 and one named primary link");
-    }
-    const href = (await action.getAttribute("href"))?.trim() ?? "";
-    let destination;
-    try {
-      destination = new URL(href);
-    } catch {
-      throw new Error("Invalid marketplace URL on store card " + (index + 1));
-    }
-    if (!/^https:\/\/[^/\\\s]/i.test(href) || destination.protocol !== "https:" ||
-        destination.hostname !== "elevenlabs.io" || !destination.pathname.startsWith("/app/music/explore/creator/") ||
-        !destination.pathname.split("/")[5] || destination.username || destination.password) {
-      throw new Error("Expected an ElevenLabs creator link on store card " + (index + 1));
-    }
-  }
-}
 
 async function capturePage(page, path, verify) {
   const consoleErrors = [];
