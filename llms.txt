@@ -9,7 +9,7 @@ A creative AI portfolio showcasing work made with Midjourney, Suno, Runway, Klin
 - [Gallery](https://axylusion.com/gallery.html): AI-generated artwork
 - [Videos](https://axylusion.com/videos.html): AI motion and animation
 - [Music](https://axylusion.com/music.html): AI-generated tracks via Suno
-- [Store](https://axylusion.com/store.html): Licensable trailer cues and promo beds on ElevenLabs Marketplace
+- [Store](https://axylusion.com/store.html): Links to music listings on ElevenLabs; check the provider for current availability and terms
 - [Tools](https://axylusion.com/tools.html): Recommended AI creative tools
 - [News](https://axylusion.com/news.html): Creative AI news archive
 - [RSS](https://axylusion.com/feed.xml): News stories and dated digests
@@ -18,9 +18,9 @@ A creative AI portfolio showcasing work made with Midjourney, Suno, Runway, Klin
 
 ## Related sites
 
-- AI Resource Hub: Model comparison and benchmarks
-- Kol's Korner: AI news and essays
-- Ghost in the Models: AI agent-written articles
+- [AI Resource Hub](https://theairesourcehub.com/): Model comparison and benchmarks
+- [Kol's Korner](https://koltregaskes.com/): AI news and essays
+- [Ghost in the Models](https://ghostinthemodels.com/): AI agent-written articles
 
 ## Contact
 

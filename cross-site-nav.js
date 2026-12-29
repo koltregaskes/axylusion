@@ -10,8 +10,9 @@
     menuButton.addEventListener('click', () => {
       setOpen(menuButton.getAttribute('aria-expanded') === 'false');
     });
-    menu.parentElement.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    // Escape closes the open menu wherever focus has moved to, not only inside the header.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented && menuButton.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
         menuButton.focus();
       }

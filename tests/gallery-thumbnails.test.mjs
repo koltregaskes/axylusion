@@ -63,7 +63,9 @@ test("thumbnail failures fall back to the original without a CORS preflight", as
         await initialCard.locator("a.cn-open").click();
         await page.getByRole("button", { name: "View full size" }).click();
         await page.waitForFunction((url) => document.querySelector(".cn-viewer img").src === url, original);
-        assert.equal(page.url(), site + "/gallery.html");
+        // While a picture is open the address names it, so the address bar can be shared.
+        const frame = await initialCard.getAttribute("id");
+        assert.equal(page.url(), site + "/gallery.html#" + frame);
       }
       await page.close();
     }

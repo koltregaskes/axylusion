@@ -1,3 +1,4 @@
 Contact: mailto:contact@elusionworks.com
+Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://axylusion.com/.well-known/security.txt

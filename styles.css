@@ -2487,6 +2487,28 @@ footer {
     height: 20px;
 }
 
+/* The rights notice sits in the footer column, not against the window edge. */
+.site-rights {
+    max-width: 1200px;
+    margin: var(--space-lg) auto 0;
+}
+
+.site-rights a {
+    text-decoration: underline;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 footer p {
     color: var(--axyl-text-faint);
     font-size: max(0.8rem, var(--mobile-label-size, 0px));

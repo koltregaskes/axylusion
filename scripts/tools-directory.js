@@ -3,12 +3,16 @@
     const filterLinks = Array.from(document.querySelectorAll('.tool-filter-link'));
     const filterableSections = Array.from(document.querySelectorAll('.tools-category[data-filter]'));
     const supportIntro = document.querySelector('.tools-support-intro');
+    const status = document.querySelector('[data-tools-status]');
 
     function applyFilter(filter, options = {}) {
         const { scroll = true } = options;
 
         filterLinks.forEach((link) => {
-            link.classList.toggle('active', link.dataset.filter === filter);
+            const active = link.dataset.filter === filter;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
         });
 
         filterableSections.forEach((section) => {
@@ -18,6 +22,12 @@
 
         if (supportIntro) {
             supportIntro.hidden = filter !== 'all';
+        }
+
+        // Say what the filter did; stay quiet on first load.
+        if (status && options.announce) {
+            const label = filterLinks.find((link) => link.dataset.filter === filter)?.textContent.trim();
+            status.textContent = filter === 'all' ? 'Showing all tool categories.' : `Showing ${label} tools only.`;
         }
 
         if (!scroll) return;
@@ -37,7 +47,7 @@
         link.addEventListener('click', (event) => {
             event.preventDefault();
             const filter = link.dataset.filter || 'all';
-            applyFilter(filter);
+            applyFilter(filter, { announce: true });
             const nextHash = filter === 'all' ? '' : `#${filter}`;
             window.history.replaceState({}, '', `${window.location.pathname}${nextHash}`);
         });
