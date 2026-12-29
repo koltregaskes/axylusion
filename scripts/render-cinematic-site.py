@@ -849,6 +849,7 @@ def main() -> None:
         default="all",
         help="Render every cinematic page or a selected page without migrating data.",
     )
+    parser.add_argument("--routed-digests", type=Path, help="Routed collector input for the news page")
     args = parser.parse_args()
 
     if args.page in ("privacy", "contact"):
@@ -878,7 +879,10 @@ def main() -> None:
 
     if args.page == "news":
         # The publish job calls this step, so tomorrow's edition is written here.
-        built = subprocess.run([sys.executable, str(ROOT / "scripts/build-news.py"), "--all-missing", str(news_pages.RECENT_DAYS)])
+        command = [sys.executable, str(ROOT / "scripts/build-news.py"), "--all-missing", str(news_pages.RECENT_DAYS)]
+        if args.routed_digests:
+            command.extend(["--routed-digests", str(args.routed_digests)])
+        built = subprocess.run(command)
         if built.returncode:
             print("WARNING: new stories could not be written; showing checked stories and dates without checked coverage.")
         write_news()

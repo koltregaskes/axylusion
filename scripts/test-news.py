@@ -5,6 +5,7 @@ import json
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
@@ -104,6 +105,26 @@ class NewsTests(unittest.TestCase):
                     build_news.build("2026-12-29")
             edition = json.loads((out / "2026-12-29.json").read_text(encoding="utf-8"))
             self.assertFalse(edition["checked"])
+            self.assertEqual(edition["stories"], [])
+
+    def test_declared_quiet_day_updates_check_without_replacing_a_published_day(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            collector = root / "collector"
+            collector.mkdir()
+            published = root / "published"
+            published.mkdir()
+            for day in (28, 29):
+                name = f"digest-2026-12-{day}.md"
+                (collector / name).write_text(f"**2026-12-{day}** | 0 stories\n", encoding="utf-8")
+            (published / "digest-2026-12-28.md").write_text(
+                "## [Published](https://example.com/story)\n", encoding="utf-8")
+            out = root / "out"
+            with mock.patch.multiple(build_news, DIGESTS=published, OUT=out):
+                build_news.record_quiet_days(collector, 2, date(2026, 12, 29))
+            self.assertFalse((out / "2026-12-28.json").exists())
+            edition = json.loads((out / "2026-12-29.json").read_text(encoding="utf-8"))
+            self.assertTrue(edition["checked"])
             self.assertEqual(edition["stories"], [])
 
     def test_landing_page_uses_completed_check_and_latest_story(self):

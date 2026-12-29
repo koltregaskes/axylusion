@@ -14,7 +14,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
@@ -256,10 +256,35 @@ def build(date):
         raise ValueError("at least one source is unavailable, so the checked date did not advance")
 
 
+def record_quiet_days(directory, horizon, today):
+    """Record declared zero-story editions without publishing their routed files."""
+    for offset in range(horizon):
+        date = (today - timedelta(days=offset)).isoformat()
+        source = directory / f"digest-{date}.md"
+        if not source.is_file():
+            continue
+        text = source.read_text(encoding="utf-8-sig")
+        if not re.search(rf"^\*\*{date}\*\*\s*\|\s*0\s+stories\b", text, re.M) or parse_digest(text):
+            continue
+        # A later empty export must never replace a previously published edition.
+        published = DIGESTS / source.name
+        if published.is_file() and parse_digest(published.read_text(encoding="utf-8-sig")):
+            continue
+        target = OUT / f"{date}.json"
+        if target.is_file() and json.loads(target.read_text(encoding="utf-8")).get("checked"):
+            continue
+        OUT.mkdir(parents=True, exist_ok=True)
+        edition = {"date": date, "digest": hashlib.sha256(text.encode()).hexdigest(),
+                   "stories": [], "left_out": [], "checked": True}
+        target.write_text(json.dumps(edition, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(f"{date}: checked routed edition reported zero stories")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("dates", nargs="*")
     parser.add_argument("--all-missing", type=int, metavar="N", help="build any of the newest N digests not yet built")
+    parser.add_argument("--routed-digests", type=Path, help="Collector input to check for zero-story days")
     args = parser.parse_args()
     dates = list(args.dates)
     if args.all_missing:
@@ -272,6 +297,8 @@ def main():
         except (OSError, ValueError, KeyError, TypeError) as error:
             print(f"{date}: checked news could not be built ({type(error).__name__}): {error}", file=sys.stderr)
             failed = True
+    if args.all_missing:
+        record_quiet_days(args.routed_digests or DIGESTS, args.all_missing, datetime.now(timezone.utc).date())
     return int(failed)
 
 

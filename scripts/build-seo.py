@@ -72,8 +72,7 @@ def outputs():
         ET.SubElement(channel, name).text = value
     ET.SubElement(channel, f"{{{ATOM}}}link", {"href": DOMAIN + "/feed.xml", "rel": "self", "type": "application/rss+xml"})
     checked = news_pages.load(ROOT)
-    digest_dates = {digest["date"] for digest in digests}
-    built = [day for day in checked if day.get("checked") and day["date"] in digest_dates]
+    built = [day for day in checked if day.get("checked") and day.get("digest")]
     if built:
         last_build = format_datetime(datetime.fromisoformat(built[0]["date"]).replace(tzinfo=timezone.utc))
         ET.SubElement(channel, "lastBuildDate").text = last_build
