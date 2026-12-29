@@ -49,6 +49,14 @@
     const cards = $$("[data-search]", grid);
     cards.forEach(bindImage);
     fitSizes(cards);
+    let fittedWidth = grid.clientWidth;
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        if (grid.clientWidth === fittedWidth) return;
+        fittedWidth = grid.clientWidth;
+        fitSizes(grid.children);
+      }).observe(grid);
+    }
     const archiveStatus = $("[data-gallery-status]");
     let archiveRequest;
 
@@ -206,7 +214,8 @@
       const target = cards.find((card) => "#" + card.id === hash);
       if (target) {
         grid.prepend(target);
-          updateGalleryStatus(cards.length, grid.children.length);
+        fitSizes(grid.children);
+        updateGalleryStatus(cards.length, grid.children.length);
         target.scrollIntoView();
       }
     }

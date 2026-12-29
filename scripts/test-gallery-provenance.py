@@ -101,11 +101,11 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("about.html#image-rights", details)
 
     def test_viewer_formats_prompt_and_preserves_the_exact_copy(self):
-        raw = "  Hero | by Kol Tregaskes | starship::3Minimalist\r\n next \"quote\"  "
+        raw = "  Hero | by Kol Tregaskes | starship::10Minimalist::-0.5 accent\r\n next \"quote\"  "
         item = {"ref": "F0015", "name": raw.strip()[:8], "prompt": raw}
         details = renderer.facts_block(item, "images/work.webp")
         self.assertIn("<h2>Hero</h2>", details)
-        self.assertIn("starship::3\nMinimalist", details)
+        self.assertIn("starship::10\nMinimalist::-0.5 accent", details)
         self.assertLess(details.index("Image rights"), details.index("Show prompt"))
         copy = re.search(r'data-copy-prompt="([^"]*)"', details)[1]
         from html import unescape

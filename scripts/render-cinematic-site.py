@@ -11,7 +11,8 @@ from __future__ import annotations
 from alist_status import holding_outputs, holding_page
 from navigation import ensure_navigation
 from site_config import contact_link
-from gallery_media import GALLERY_SIZES, gallery_sources, gallery_thumbnail, homepage_thumbnail
+from gallery_media import (GALLERY_SIZES, gallery_sources, gallery_thumbnail, gallery_thumbnail_key,
+                           gallery_widths, homepage_thumbnail, webp_dimensions)
 
 import argparse
 import hashlib
@@ -424,7 +425,7 @@ def facts_block(item: dict, original: str, total: int = 0) -> str:
     )
     prompt = f'<p class="cn-facts__no-prompt">{PROMPT_NOT_LOGGED}</p>'
     if raw_prompt and raw_prompt.strip() != PROMPT_NOT_LOGGED:
-        readable = re.sub(r"(::[-+]?\d+(?:\.\d+)?)(?=\S)", r"\1\n", raw_prompt)
+        readable = re.sub(r"(::[-+]?\d+(?:\.\d+)?)(?=[^\s\d.])", r"\1\n", raw_prompt)
         readable = re.sub(r"\s*\|\s*", " | ", readable)
         prompt = (f'<details class="cn-facts__prompt"><summary>Show prompt</summary>'
                   f'<p>{escape(readable)}</p><button type="button" data-copy-prompt="{escape(json.dumps(raw_prompt, ensure_ascii=False))}">Copy original prompt</button>'
@@ -435,14 +436,8 @@ def facts_block(item: dict, original: str, total: int = 0) -> str:
 
 def webp_ratio(path: Path) -> float:
     """Width over height of a WebP derivative, so the wall never crops it."""
-    data = path.read_bytes()[:30]
-    if data[12:16] == b"VP8 ":
-        width, height = (int.from_bytes(data[at:at + 2], "little") & 0x3FFF for at in (26, 28))
-    elif data[12:16] == b"VP8L":
-        bits = int.from_bytes(data[21:25], "little")
-        width, height = (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
-    else:
-        width, height = (int.from_bytes(data[at:at + 3], "little") + 1 for at in (24, 27))
+    with path.open("rb") as image:
+        width, height = webp_dimensions(image.read(30))
     return round(width / height, 4)
 
 
@@ -534,6 +529,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     items = home_items or gallery_items[:18]
     hero = items[0]
     hero_thumb = homepage_thumbnail(hero, hero=True)
+    hero_scene = " cn-hero__bg--orange" if hero.get("ref") == "F0006" else ""
     total = len(gallery_items)
 
     def original(item: dict) -> str:
@@ -559,7 +555,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
         )
     body = f"""
       <section class="cn-hero">
-        <div class="cn-hero__bg" style="{escape(frame_style(hero, with_image=False))}">
+        <div class="cn-hero__bg{hero_scene}" style="--hero-fallback:{escape(frame_style(hero, with_image=False))}">
           {image_tag("cn-hero__img", hero_thumb, escape(image_alt(hero)), HERO_SIZES, eager=True)}
         </div>
         {opener_link("cn-open cn-hero__open", hero, original(hero))}
@@ -609,15 +605,23 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
         + "".join(f'<button type="button" data-gallery-type="{escape(kind)}" aria-pressed="false">{escape(kind)}</button>' for kind in types)
         if len(types) > 1 else ""
     )
+    size_path = ROOT / "data/gallery-thumbnail-dimensions.json"
+    sizes = json.loads(size_path.read_text(encoding="utf-8")) if size_path.exists() else {}
     cards = []
     for index, (item, sources) in enumerate(media_items):
         prompt = prompt_for(item)
         model = str(item.get("model") or item.get("source") or "Unknown")
         type_label = str(item.get("type") or "image").title()
         haystack = " ".join([prompt, str(item.get("id")), str(item.get("ref")), fmt_date(str(item.get("created")))]).lower()
+        key = gallery_thumbnail_key(item["id"], gallery_widths(item["id"])[0])
+        dimensions = sizes.get(key)
+        ratio_style = ""
+        if dimensions:
+            width, height = dimensions
+            ratio_style = f' style="--gallery-item-ratio:{width / height:.6f}"'
         cards.append(
             f"""
-            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}">
+            <article class="cn-gallery-card" id="frame-{escape(str(item.get('ref')).lower())}" data-index="{index}" data-search="{escape(haystack)}" data-type="{escape(type_label)}" data-model="{escape(model)}" data-date="{escape(str(item.get('created') or ''))}" data-item-id="{escape(str(item.get('id') or ''))}"{ratio_style}>
               {frame(item, index, ratio='var(--gallery-frame-ratio, 1/1)', media=sources, eager=index == 0, art=True, sizes=LARGE_SIZES if index % 24 in (0, 11, 18, 19) else GALLERY_SIZES)}
               {facts_block(item, sources[0])}
             </article>"""

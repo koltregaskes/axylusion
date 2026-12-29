@@ -9,6 +9,7 @@
   dialog.innerHTML =
     '<div class="cn-viewer__bar"><button type="button" data-viewer-close>Close</button>' +
     '<button type="button" data-viewer-full aria-pressed="false">View full size</button></div>' +
+    '<p class="cn-viewer__notice" role="status" hidden></p>' +
     '<div class="cn-viewer__body"><figure class="cn-viewer__stage" tabindex="-1"><img alt=""></figure>' +
     '<div class="cn-viewer__facts"></div></div>';
   document.body.appendChild(dialog);
@@ -16,6 +17,7 @@
   const image = dialog.querySelector("img");
   const stage = dialog.querySelector(".cn-viewer__stage");
   const slot = dialog.querySelector(".cn-viewer__facts");
+  const notice = dialog.querySelector(".cn-viewer__notice");
   const fullButton = dialog.querySelector("[data-viewer-full]");
   let opener = null;
   let request = 0;
@@ -41,7 +43,17 @@
     const current = ++request;
     image.alt = thumb?.alt || "";
     image.src = thumb?.currentSrc || thumb?.src || link.href;
+    notice.hidden = true;
+    notice.replaceChildren();
     const original = new Image();
+    original.onerror = () => {
+      if (current !== request) return;
+      const retry = document.createElement("a");
+      retry.href = link.href;
+      retry.textContent = "Try opening the original";
+      notice.replaceChildren("The full-size original couldn’t load. ", retry);
+      notice.hidden = false;
+    };
     original.onload = () => { if (current === request) image.src = link.href; };
     original.src = link.href;
 

@@ -5,13 +5,15 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
-from gallery_media import CROPS, R2_ORIGIN, gallery_sources, gallery_thumbnail_key, gallery_widths
+from gallery_media import CROPS, R2_ORIGIN, gallery_sources, gallery_thumbnail_key, gallery_widths, webp_dimensions
 
 ROOT = Path(__file__).resolve().parent.parent
+DIMENSIONS = ROOT / "data/gallery-thumbnail-dimensions.json"
 CREDENTIAL_NAMES = ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
 
 
@@ -97,10 +99,39 @@ def upload_missing(client, bucket, planned, client_error):
     return int(failed > 0)
 
 
+def record_dimensions(planned):
+    """Read only the WebP header for each missing, versioned thumbnail."""
+    old = json.loads(DIMENSIONS.read_text(encoding="utf-8")) if DIMENSIONS.exists() else {}
+    keys = [targets[0][1] for _, _, targets in planned]
+
+    def measure(key):
+        response = subprocess.run([
+            "curl", "--fail", "--silent", "--show-error", "--range", "0-29",
+            "--max-time", "15", "--retry", "2", f"{R2_ORIGIN}/{key}",
+        ], capture_output=True)
+        try:
+            if response.returncode:
+                raise ValueError(response.stderr.decode().strip())
+            return webp_dimensions(response.stdout[:30])
+        except ValueError as error:
+            print(f"{key}: {error}", file=sys.stderr)
+            return None
+
+    missing = [key for key in keys if key not in old]
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        measured = dict(zip(missing, pool.map(measure, missing)))
+    available = old | {key: size for key, size in measured.items() if size is not None}
+    sizes = {key: available[key] for key in keys if key in available}
+    DIMENSIONS.write_text(json.dumps(sizes, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(sizes):,}/{len(keys):,} thumbnail dimensions recorded.")
+    return int(len(sizes) != len(keys))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--dry-run", action="store_true", help="List planned keys locally, without credentials or network access")
+    action.add_argument("--record-dimensions", action="store_true", help="Read published thumbnail headers and save their dimensions")
     action.add_argument("--upload", action="store_true", help="Generate and upload only missing keys to the configured R2 bucket")
     args = parser.parse_args()
 
@@ -112,6 +143,9 @@ def main():
                 print(key)
         print(f"{len(planned)} published images, {sum(len(targets) for _, _, targets in planned)} thumbnail keys.")
         return 0
+
+    if args.record_dimensions:
+        return record_dimensions(planned)
 
     missing = [name for name in CREDENTIAL_NAMES if not os.environ.get(name)]
     if missing:
