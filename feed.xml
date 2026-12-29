@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2026-12-29</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-29.md</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig: https://www.digg.com/ai/bv4stvl3</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-29.md</guid>
+    </item>
+    <item>
+      <title>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig</title>
+      <link>https://www.digg.com/ai/bv4stvl3</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Digg AI</description>
+      <category>Image</category>
+      <guid isPermaLink="true">https://www.digg.com/ai/bv4stvl3</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-28</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-28.md</link>
@@ -1195,22 +1211,6 @@ Vercel adds 14 ElevenLabs audio models to AI Gateway with single-key access: htt
       <description>Superintelligence Newsletter</description>
       <category>Image</category>
       <guid isPermaLink="true">https://superintelligencenews.com/ai-fields/large-language-models/canva-image-generation-model-launch/</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-22</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-22.md</link>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Hermes Agent adds an official Meshy plugin for 3D model creation: https://www.digg.com/ai/yqsr0ekf</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-22.md</guid>
-    </item>
-    <item>
-      <title>Hermes Agent adds an official Meshy plugin for 3D model creation</title>
-      <link>https://www.digg.com/ai/yqsr0ekf</link>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Digg AI</description>
-      <category>3D</category>
-      <guid isPermaLink="true">https://www.digg.com/ai/yqsr0ekf</guid>
     </item>
   </channel>
 </rss>
