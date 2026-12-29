@@ -76,5 +76,5 @@ design/archive/
 .news-pipeline/
 
 # Keep design handoffs and downloaded gallery masters local.
-design/handoff-*/
-scripts/downloaded-images/*.png
+/design/handoff-*
+/scripts/downloaded-images/**/*.[pP][nN][gG]

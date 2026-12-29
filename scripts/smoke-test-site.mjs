@@ -43,7 +43,7 @@ const pageChecks = [
   { path: "/blog.html", mode: "clean" },
   { path: "/blog-welcome.html", mode: "clean" },
   { path: "/music.html", mode: "clean" },
-  { path: "/store.html", mode: "clean" },
+  { path: "/store.html", mode: "clean", verify: checkStore },
   { path: "/news.html", mode: "clean" },
   { path: "/tools.html", mode: "clean" },
   { path: "/videos.html", mode: "clean" },
@@ -53,7 +53,36 @@ const pageChecks = [
   { path: "/gallery.html", mode: "gallery" },
 ];
 
-async function capturePage(page, path) {
+async function checkStore(page) {
+  const store = page.getByRole("main");
+  const heading = store.getByRole("heading", { level: 1, name: "Store", exact: true });
+  if (await heading.count() !== 1 || !(await heading.isVisible())) {
+    throw new Error("Expected one visible Store heading");
+  }
+  const offers = store.locator(".cn-store-card:visible");
+  await offers.first().waitFor({ state: "visible", timeout: 5000 });
+  for (const [index, offer] of (await offers.all()).entries()) {
+    const title = offer.getByRole("heading", { level: 2, name: /\S/ });
+    const action = offer.locator("a.cn-cta--primary:visible").and(offer.getByRole("link", { name: /\S/ }));
+    if (await title.count() !== 1 || !(await title.isVisible()) || await action.count() !== 1) {
+      throw new Error("Store card " + (index + 1) + " needs one named h2 and one named primary link");
+    }
+    const href = (await action.getAttribute("href"))?.trim() ?? "";
+    let destination;
+    try {
+      destination = new URL(href);
+    } catch {
+      throw new Error("Invalid marketplace URL on store card " + (index + 1));
+    }
+    if (!/^https:\/\/[^/\\\s]/i.test(href) || destination.protocol !== "https:" ||
+        destination.hostname !== "elevenlabs.io" || !destination.pathname.startsWith("/app/music/explore/creator/") ||
+        !destination.pathname.split("/")[5] || destination.username || destination.password) {
+      throw new Error("Expected an ElevenLabs creator link on store card " + (index + 1));
+    }
+  }
+}
+
+async function capturePage(page, path, verify) {
   const consoleErrors = [];
   const failedRequests = [];
   const badResponses = [];
@@ -87,23 +116,7 @@ async function capturePage(page, path) {
   await page.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
   await page.waitForTimeout(waitMs);
 
-  // A successful navigation alone cannot distinguish the store from a fallback page.
-  if (path === "/store.html") {
-    const store = page.getByRole("main");
-    const heading = store.getByRole("heading", { level: 1, name: "Store", exact: true });
-    const offers = store.locator(".cn-store-card");
-    if (!(await heading.isVisible()) || !(await offers.count())) {
-      throw new Error("Store heading or product cards missing");
-    }
-    for (const offer of await offers.all()) {
-      const title = offer.getByRole("heading");
-      const action = offer.getByRole("link", { name: /.+/ }).first();
-      if (!(await title.isVisible()) || !(await title.innerText()).trim() ||
-          !(await action.isVisible()) || !/^https:\/\//.test(await action.getAttribute("href"))) {
-        throw new Error("Store card needs a visible title and a named HTTPS marketplace link");
-      }
-    }
-  }
+  if (verify) await verify(page);
 
   // On gallery.html, extract visible item IDs from cinematic cards
   if (path.endsWith("/gallery.html")) {
@@ -173,7 +186,7 @@ try {
       const thumbnails = /^https:\/\/pub-7bea5d72ad544bb685e1335d2e6bdd10\.r2\.dev\/thumbs\/[0-9a-f-]+-(400|800)\.webp$/;
       await page.route(thumbnails, (route) => route.fulfill({ path: fixture, contentType: "image/webp" }));
     }
-    const result = await capturePage(page, check.path);
+    const result = await capturePage(page, check.path, check.verify);
     await page.close();
 
     const evaluation = evaluateResult(result, check, { localGalleryRead });
