@@ -628,7 +628,10 @@ def render_gallery(gallery_items: list[dict]) -> tuple[str, list[str]]:
             </article>"""
         )
     models = sorted({str(item.get("model") or item.get("source") or "Unknown") for item, _ in media_items})
-    model_options = "".join(f'<option value="{escape(model)}">{escape(model)}</option>' for model in models)
+    model_options = "".join(
+        f'<option value="{escape(model)}" aria-label="{escape(model)}">{escape(model.replace("Midjourney ", "MJ ", 1))}</option>'
+        for model in models
+    )
     artwork = [
         {
             "@type": "VisualArtwork",
