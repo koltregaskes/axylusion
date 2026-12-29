@@ -70,10 +70,10 @@ def outputs():
                         ("description", "Creative AI news: image, video, music, audio and tools."), ("language", "en-gb")):
         ET.SubElement(channel, name).text = value
     ET.SubElement(channel, f"{{{ATOM}}}link", {"href": DOMAIN + "/feed.xml", "rel": "self", "type": "application/rss+xml"})
-    if latest_digest:
-        last_build = format_datetime(datetime.fromisoformat(latest_digest).replace(tzinfo=timezone.utc))
-        ET.SubElement(channel, "lastBuildDate").text = last_build
     built = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/news").glob("*.json"), reverse=True)]
+    if built:
+        last_build = format_datetime(datetime.fromisoformat(built[0]["date"]).replace(tzinfo=timezone.utc))
+        ET.SubElement(channel, "lastBuildDate").text = last_build
     for day in built[:50]:
         pub_date = format_datetime(datetime.fromisoformat(day["date"]).replace(tzinfo=timezone.utc))
         entries = [("Creative AI news: " + day["date"], f"{DOMAIN}/news/{day['date']}.html",
