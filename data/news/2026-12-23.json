@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-23",
+  "digest": "6252336775cac044c64558a077e816db3d1bc893ce58ebe1b195aa5c45cd1d41",
+  "stories": [
+    {
+      "slug": "black-forest-labs-releases-second-version-of-flux-video-upsc",
+      "headline": "Black Forest Labs releases second version of FLUX Video Upscaler",
+      "summary": "Black Forest Labs’ second video upscaler can lift 480p footage to 4K in one pass. It supports clips up to 60 seconds and keeps the original frame rate up to 30 fps.",
+      "topic": "Video",
+      "language": "English",
+      "source": "Black Forest Labs",
+      "published": "2026-12-22T16:32Z",
+      "links": [
+        {
+          "url": "https://docs.eu.bfl.ai/flux_tools/flux_video_upscale",
+          "label": "Black Forest Labs documentation"
+        },
+        {
+          "url": "https://x.com/bfl_ai/status/2135413255208136801",
+          "label": "Black Forest Labs on X"
+        }
+      ],
+      "verification": "source-review",
+      "context": [
+        "You can send a clip to Black Forest Labs’ video upscaling API. It charges for the output at the same rate as V1, and existing V1 integrations already use the new models."
+      ]
+    },
+    {
+      "slug": "suno-adds-several-new-video-models-to-its-web-platform",
+      "headline": "Suno adds several new video models to its web platform",
+      "summary": "Suno has added five video models to its web app, including Kling 4.5 and two versions of Seedance.",
+      "topic": "Video",
+      "language": "English",
+      "source": "Suno",
+      "published": "2026-12-22T17:56Z",
+      "links": [
+        {
+          "url": "https://x.com/suno/status/2135434314229919990",
+          "label": "Suno on X"
+        }
+      ],
+      "verification": "source-review",
+      "context": [
+        "You can choose the five models in Suno’s web app, including HappyWan, Muse Video 2 and two versions of Seedance."
+      ]
+    }
+  ],
+  "left_out": [],
+  "checked": true
+}

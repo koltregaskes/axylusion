@@ -65,15 +65,18 @@
     function render() {
       let visibleRows = 0;
       rows.forEach((row) => {
-        const rowMatchesSearch = !state.search || (row.dataset.digestSearch || "").includes(state.search);
         let visibleItems = 0;
         $$("li[data-topic]", row).forEach((item) => {
           const topicMatches = state.topic === "All" || item.dataset.topic === state.topic;
-          const show = topicMatches && rowMatchesSearch;
+          const words = item.dataset.search ?? row.dataset.digestSearch ?? "";
+          const show = topicMatches && (!state.search || words.includes(state.search));
           item.classList.toggle("is-hidden", !show);
+          item.classList.toggle("cn-story--lead", show && visibleItems === 0);
           if (show) visibleItems += 1;
         });
-        const showRow = inRange(row) && rowMatchesSearch && visibleItems > 0;
+        // A quiet day has no stories to match, so it shows only while nothing is filtered out.
+        const quiet = !$$("li", row).length && !state.search && state.topic === "All";
+        const showRow = inRange(row) && (visibleItems > 0 || quiet);
         row.classList.toggle("is-hidden", !showRow);
         if (showRow) visibleRows += 1;
       });
@@ -108,13 +111,27 @@
 
     topicButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        state.topic = button.dataset.newsTopic || "All";
+        if (button.dataset.newsTopic === "All") {
+          reset();
+          return;
+        }
+        state.topic = button.dataset.newsTopic;
         setPressed(topicButtons, button);
         render();
       });
     });
 
     clearButtons.forEach((button) => button.addEventListener("click", reset));
+
+    // ?topic= links, including the topic names used before the four categories.
+    const renamed = { image: "visuals", "3d": "visuals", tools: "workflows", benchmarks: "workflows" };
+    const href = window.location?.href;
+    const asked = href ? (new URL(href).searchParams.get("topic") || "").toLowerCase() : "";
+    const linked = topicButtons.find((button) => button.dataset.newsTopic.toLowerCase() === (renamed[asked] || asked));
+    if (linked) {
+      state.topic = linked.dataset.newsTopic;
+      setPressed(topicButtons, linked);
+    }
     render();
   }
 

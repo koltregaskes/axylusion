@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-25",
+  "digest": "ca7e191df9174cfcb347c59f51ff3bd49c98fab9a980650bb142ae18163f03f6",
+  "stories": [],
+  "left_out": [
+    {
+      "url": "https://x.com/elevenlabs/status/2136132542600527986",
+      "reason": "Year-in-review promotion."
+    },
+    {
+      "url": "https://x.com/hamelhusain/status/2136281499225952467",
+      "reason": "An opinion on an existing demo, with no new release or verified change."
+    }
+  ],
+  "checked": true
+}

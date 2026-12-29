@@ -38,6 +38,7 @@
     "cross-site-nav.js",
     "scripts/cinematic.js",
     "scripts/gallery.js",
+    "scripts/old-digest.js",
     "scripts/tools-directory.js",
     "scripts/viewer.js",
     "favicon.svg",

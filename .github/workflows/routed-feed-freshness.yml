@@ -11,9 +11,37 @@ permissions:
 jobs:
   freshness:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python scripts/check-news-rss-freshness.py
+      - name: Verify two-day freshness against the public feed
+        id: live
+        run: python scripts/check-news-rss-freshness.py --live
+      - name: Notify the site owner once per outage
+        if: ${{ always() && github.ref == 'refs/heads/main' && (steps.live.outcome == 'success' || steps.live.outcome == 'failure') }}
+        uses: actions/github-script@v8
+        env:
+          FEED_OUTCOME: ${{ steps.live.outcome }}
+        with:
+          script: |
+            const title = "Axy Lusion news has stopped updating";
+            const target = { ...context.repo };
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...target, state: "open", creator: "github-actions[bot]"
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+            if (process.env.FEED_OUTCOME === "success") {
+              if (existing) await github.rest.issues.update({
+                ...target, issue_number: existing.number, state: "closed", state_reason: "completed"
+              });
+            } else if (!existing) {
+              await github.rest.issues.create({
+                ...target, title, assignees: [context.repo.owner],
+                body: `The public RSS did not return a digest newer than two days, or its status could not be read. Check the routing and checked-news publisher. [Workflow log](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}).`
+              });
+            }

@@ -25,9 +25,13 @@ class NewsFreshnessTests(unittest.TestCase):
         feed = self.feed(self.now - timedelta(days=3), newest)
         self.assertEqual(freshness.check_freshness(feed, self.now), newest)
 
+    def test_accepts_an_issue_just_inside_two_days(self):
+        latest = self.now - timedelta(hours=47, minutes=59)
+        self.assertEqual(freshness.check_freshness(self.feed(latest), self.now), latest)
+
     def test_rejects_stale_archive_even_with_recent_story(self):
-        feed = self.feed(self.now - timedelta(hours=36), story=self.now)
-        with self.assertRaisesRegex(ValueError, "36.0 hours old"):
+        feed = self.feed(self.now - timedelta(hours=48), story=self.now)
+        with self.assertRaisesRegex(ValueError, "48.0 hours old"):
             freshness.check_freshness(feed, self.now)
 
     def test_rejects_empty_and_future_issues(self):

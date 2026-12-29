@@ -2,6 +2,7 @@ param(
     [switch]$RunSmokeTest,
     [switch]$SkipAList,
     [switch]$Publish,
+    [switch]$PublishDryRun,
     [int]$Port = 4173,
     # KOL-6327: refuse to publish if gallery.json loses items or unavailable flags.
     [ValidateRange(0, 50)]
@@ -20,7 +21,7 @@ Push-Location $projectRoot
 try {
     $step = 1
     $totalSteps = if ($RunSmokeTest) { 5 } else { 4 }
-    if ($Publish) {
+    if ($Publish -or $PublishDryRun) {
         $totalSteps++
     }
 
@@ -72,9 +73,11 @@ try {
         $step++
     }
 
-    if ($Publish) {
+    if ($Publish -or $PublishDryRun) {
         Write-Host "[$step/$totalSteps] Publishing generated output..."
-        Assert-GalleryNotShrunk -ProjectRoot $projectRoot -MaxDropPercent $MaxGalleryDropPercent
+        if (-not $PublishDryRun) {
+            Assert-GalleryNotShrunk -ProjectRoot $projectRoot -MaxDropPercent $MaxGalleryDropPercent
+        }
         $candidatePaths = @(
             "data",
             "news-digests",
@@ -87,6 +90,9 @@ try {
             "feed.xml"
         )
         $publishPaths = @($candidatePaths | Where-Object { Test-Path (Join-Path $projectRoot $_) })
+        if (Test-Path (Join-Path $projectRoot 'news')) {
+            $publishPaths += ':(glob)news/????-??-??*.html'
+        }
         if ($publishPaths.Count -eq 0) {
             Write-Host "No publishable output paths found."
             return
@@ -99,6 +105,16 @@ try {
 
         if ($changes.Count -eq 0) {
             Write-Host "No generated output changes detected."
+            return
+        }
+
+        if ($PublishDryRun) {
+            $files = @(git status --porcelain --untracked-files=all -- $publishPaths)
+            if ($LASTEXITCODE -ne 0) {
+                throw "Could not list candidate files for the publisher dry run."
+            }
+            Write-Host "DRY RUN: generated publisher candidates (no staging, commit or push)"
+            $files | ForEach-Object { Write-Host $_ }
             return
         }
 

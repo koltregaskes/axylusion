@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-28",
+  "digest": "0981c6073fe6573437c2acb24c289656e20b3bf9a8503c22616a60a9a200a134",
+  "stories": [],
+  "left_out": [
+    {
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "reason": "Already covered on 27 December."
+    },
+    {
+      "url": "https://dither-lang.netlify.app/",
+      "reason": "Already covered on 27 December."
+    }
+  ],
+  "checked": true
+}

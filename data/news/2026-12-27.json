@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-27",
+  "digest": "fc6426897d55bad52db506507198a699be4f68e7def81a7aecafa0a9f9df0ed3",
+  "stories": [
+    {
+      "slug": "worldflow-video-structure-and-motion",
+      "headline": "WorldFlow plans scene motion before rendering video",
+      "summary": "The WorldFlow research project generates scene structure and motion from a prompt before a separate model renders colour, texture and lighting.",
+      "topic": "Video",
+      "language": "English",
+      "source": "WorldFlow research team",
+      "published": "",
+      "verification": "source-review",
+      "links": [
+        {
+          "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+          "label": "WorldFlow project"
+        },
+        {
+          "url": "https://github.com/KlingAIResearch/WorldFlow",
+          "label": "WorldFlow code and requirements"
+        }
+      ],
+      "context": [
+        "WorldFlow is research code you run on Linux. You need an NVIDIA graphics card that supports BF16 and the project’s model weights."
+      ]
+    },
+    {
+      "slug": "dither-creative-coding",
+      "headline": "Dither lets you try creative coding in a browser",
+      "summary": "Dither is a programming language for creative coding with editable examples and a block-based editor that runs in a browser.",
+      "topic": "Workflows",
+      "language": "English",
+      "source": "Dither",
+      "published": "",
+      "verification": "source-review",
+      "links": [
+        {
+          "url": "https://dither-lang.netlify.app/",
+          "label": "Dither project and editors"
+        }
+      ],
+      "context": [
+        "You can run and edit examples right in your browser. The project also links to a separate, Scratch-like block editor."
+      ]
+    }
+  ],
+  "left_out": [],
+  "checked": true
+}

@@ -230,3 +230,21 @@ the GitHub Actions repository variable `AXYLUSION_GOATCOUNTER_ENABLED` to
 `true`. Run the Pages workflow and verify a page view in the GoatCounter
 dashboard. The build loads analytics when the variable is enabled. No API key
 is needed. [GoatCounter setup](https://www.goatcounter.com/help/start)
+
+## News pages
+
+`scripts/render-cinematic-site.py --page news` writes any new day first (`scripts/build-news.py`, local Ollama),
+then renders `news.html`, `news/` day and story pages, and the checked edition records
+in `data/news/`. The writer reads the publisher’s page or post. A separate model checks
+headline, summary and practical context against exact source quotes. The builder rejects missing or
+inexact quotes and records excluded items under `left_out`. Reviewed editions use their
+own source-check note. The front page lists only days with checked stories. Its checked-to
+date comes from the most recent completed edition, including days with no new stories.
+
+The existing freshness workflow checks the public RSS and assigns an alert to the
+repository owner after two days without a fresh checked edition. The date of a digest
+that is still awaiting checks does not count as fresh.
+
+On Windows, run `scripts/refresh-site-data.ps1 -SkipAList -PublishDryRun` in an isolated
+checkout to list generated publishing candidates. The dry run does not stage, commit or
+push. `scripts/test-news.py --live URL` checks a published page.
