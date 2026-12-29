@@ -2010,14 +2010,15 @@ img {
 @media (min-width: 921px) {
   .cn-page .cn-hero__img { object-fit: contain; object-position: 72% center; }
   .cn-page .cn-hero__bg--orange {
+    animation: none;
     background: linear-gradient(180deg, #f58b2f 0%, #fca23b 45%, #f5a23b 55%, #bd6b31 68%, #a2592e 100%);
   }
   .cn-page .cn-hero__bg--orange .cn-hero__img {
-    inset: 0 clamp(38px, 13vw, 360px) auto auto;
+    inset: 0 0 auto auto;
     width: auto;
     max-width: 100%;
     height: 100%;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
   }
   .cn-page .cn-hero__bg--orange::after {
     background:
