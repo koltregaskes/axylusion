@@ -1,9 +1,7 @@
 """Render news.html, one page per day and one per story from data/news/*.json."""
 import json
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime
 from html import escape
-from pathlib import Path
-from zoneinfo import ZoneInfo
 
 from news_rules import TOPICS
 
@@ -40,9 +38,8 @@ def day_name(value, year=False):
 def when(story):
     if not story["published"]:
         return ""
-    moment = datetime.strptime(story["published"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
-    local = moment.astimezone(ZoneInfo("Europe/London"))
-    return f'<time datetime="{story["published"]}">{local.day} {local:%b}, {local:%H:%M}</time>'
+    moment = datetime.strptime(story["published"], "%Y-%m-%dT%H:%MZ")
+    return f'<time datetime="{story["published"]}">{moment.day} {moment:%b}, {moment:%H:%M} UTC</time>'
 
 
 def language_note(story):
