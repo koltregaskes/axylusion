@@ -1,6 +1,7 @@
 """Resolve published gallery media and the homepage's checked-in derivatives."""
 import json
 import re
+from pathlib import Path
 from urllib.parse import urlsplit
 
 R2_ORIGIN = "https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev"
@@ -9,6 +10,13 @@ R2_THUMBS = f"{R2_ORIGIN}/thumbs/"
 GALLERY_WIDTHS = (400, 800)
 GALLERY_SIZES = "(max-width: 640px) calc(100vw - 28px), (max-width: 1180px) 31vw, 23vw"
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", re.I)
+CROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "gallery-crops.json")
+                   .read_text(encoding="utf-8"))["items"]
+
+
+def gallery_widths(item_id):
+    crop = CROPS.get(item_id.lower())
+    return tuple(crop["widths"]) if crop else GALLERY_WIDTHS
 
 
 def usable_media(value):
@@ -35,16 +43,20 @@ def gallery_sources(item):
 
 
 def gallery_thumbnail_key(item_id, width):
-    if not UUID.fullmatch(item_id) or width not in GALLERY_WIDTHS:
+    if not UUID.fullmatch(item_id) or width not in gallery_widths(item_id):
         raise ValueError(f"Invalid gallery thumbnail ID or width: {item_id}, {width}")
-    return f"thumbs/{item_id.lower()}-{width}.webp"
+    # New name for a cropped thumbnail: the old object stays, so undo is a code change.
+    # Uploads never replace an object, so a changed crop needs a higher "version" in the list.
+    crop = CROPS.get(item_id.lower())
+    version = f"-c{crop.get('version', 1)}" if crop else ""
+    return f"thumbs/{item_id.lower()}{version}-{width}.webp"
 
 
 def gallery_thumbnail(item_id):
-    candidates = [f"{R2_ORIGIN}/{gallery_thumbnail_key(item_id, width)}"
-                  for width in GALLERY_WIDTHS]
+    widths = gallery_widths(item_id)
+    candidates = [f"{R2_ORIGIN}/{gallery_thumbnail_key(item_id, width)}" for width in widths]
     return {"src": candidates[0],
-            "srcset": ", ".join(f"{url} {width}w" for url, width in zip(candidates, GALLERY_WIDTHS))}
+            "srcset": ", ".join(f"{url} {width}w" for url, width in zip(candidates, widths))}
 
 
 def homepage_thumbnail(item, hero=False):
