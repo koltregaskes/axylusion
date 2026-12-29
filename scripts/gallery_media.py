@@ -14,6 +14,21 @@ CROPS = json.loads((Path(__file__).resolve().parent.parent / "data" / "gallery-c
                    .read_text(encoding="utf-8"))["items"]
 
 
+def webp_dimensions(data):
+    """Read the canvas size from the first 30 bytes of a WebP."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        raise ValueError("Not a WebP header")
+    chunk = data[12:16]
+    if chunk == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+        return tuple(int.from_bytes(data[at:at + 2], "little") & 0x3FFF for at in (26, 28))
+    if chunk == b"VP8L" and data[20] == 0x2F:
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+    if chunk == b"VP8X":
+        return tuple(int.from_bytes(data[at:at + 3], "little") + 1 for at in (24, 27))
+    raise ValueError("Unsupported WebP header")
+
+
 def gallery_widths(item_id):
     crop = CROPS.get(item_id.lower())
     return tuple(crop["widths"]) if crop else GALLERY_WIDTHS

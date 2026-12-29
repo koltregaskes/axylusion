@@ -37,9 +37,26 @@
     }
   }
 
+  // Some works hang larger, so tell the browser the width each one really has.
+  function fitSizes(list) {
+    for (const card of list) {
+      const image = card.querySelector(".cn-frame__img[srcset]");
+      if (image && card.offsetWidth) image.sizes = `${card.offsetWidth}px`;
+    }
+  }
+
   function setupGallery() {
     const cards = $$("[data-search]", grid);
     cards.forEach(bindImage);
+    fitSizes(cards);
+    let fittedWidth = grid.clientWidth;
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        if (grid.clientWidth === fittedWidth) return;
+        fittedWidth = grid.clientWidth;
+        fitSizes(grid.children);
+      }).observe(grid);
+    }
     const archiveStatus = $("[data-gallery-status]");
     let archiveRequest;
 
@@ -74,7 +91,6 @@
     const typeButtons = $$("[data-gallery-type]");
     const sortButtons = $$("[data-gallery-sort]");
     const modelSelect = $("[data-gallery-model]");
-    const captionToggle = $("[data-caption-toggle]");
     const moreButton = $("[data-gallery-more]");
     const resetButtons = $$("[data-gallery-reset]");
     const empty = $("[data-gallery-empty]");
@@ -85,7 +101,6 @@
       type: "All",
       sort: "newest",
       model: "All",
-      captions: false,
       visibleLimit: 24,
       randomOrder: null,
     };
@@ -120,17 +135,8 @@
       const matching = sortedCards(cards.filter((card) => !card.hidden && matches(card)));
       const visibleCards = matching.slice(0, state.visibleLimit);
       grid.replaceChildren(...visibleCards);
-      updateCaptions();
+      fitSizes(visibleCards);
       updateGalleryStatus(matching.length, visibleCards.length);
-    }
-
-    function updateCaptions() {
-      for (const caption of $$(".cn-frame__cap--optional", grid)) {
-        caption.hidden = !state.captions;
-      }
-      captionToggle.classList.toggle("is-on", state.captions);
-      captionToggle.setAttribute("aria-pressed", String(state.captions));
-      captionToggle.textContent = state.captions ? "Hide prompts" : "Show prompts";
     }
 
     function updateGalleryStatus(total, visible) {
@@ -189,11 +195,6 @@
       render();
     });
 
-    captionToggle?.addEventListener("click", () => {
-      state.captions = !state.captions;
-      updateCaptions();
-    });
-
     moreButton?.addEventListener("click", () => {
       state.visibleLimit += 24;
       render();
@@ -213,7 +214,7 @@
       const target = cards.find((card) => "#" + card.id === hash);
       if (target) {
         grid.prepend(target);
-        updateCaptions();
+        fitSizes(grid.children);
         updateGalleryStatus(cards.length, grid.children.length);
         target.scrollIntoView();
       }

@@ -39,6 +39,7 @@
     "scripts/cinematic.js",
     "scripts/gallery.js",
     "scripts/tools-directory.js",
+    "scripts/viewer.js",
     "favicon.svg",
     "images/social-default.png",
     "site.webmanifest",

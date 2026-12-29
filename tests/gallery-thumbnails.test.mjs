@@ -8,6 +8,7 @@ const images = "https://pub-7bea5d72ad544bb685e1335d2e6bdd10.r2.dev";
 const gallery = await readFile("gallery.html", "utf8");
 const css = await readFile("cinematic.css", "utf8");
 const script = await readFile("scripts/gallery.js", "utf8");
+const viewer = await readFile("scripts/viewer.js", "utf8");
 const archive = await readFile("data/gallery-archive.json", "utf8");
 const webp = await readFile("images/homepage/83eadd67-309b-4734-a5d5-10dd3fef18d0-640.webp");
 
@@ -31,6 +32,9 @@ test("thumbnail failures fall back to the original without a CORS preflight", as
         if (url.origin === site && url.pathname === "/scripts/gallery.js") {
           return route.fulfill({ contentType: "text/javascript", body: script });
         }
+        if (url.origin === site && url.pathname === "/scripts/viewer.js") {
+          return route.fulfill({ contentType: "text/javascript", body: viewer });
+        }
         if (url.origin === images) {
           requests.push({ url: request.url(), method: request.method() });
           const mediaStatus = url.pathname.startsWith("/gallery/") ? originalStatus : status;
@@ -41,7 +45,7 @@ test("thumbnail failures fall back to the original without a CORS preflight", as
         return route.fulfill({ status: 204 });
       });
       await page.goto(site + "/gallery.html");
-      const original = await initialCard.getByRole("link", { name: /view full size/i }).getAttribute("href");
+      const original = await initialCard.locator("a.cn-open").getAttribute("href");
       const candidate = original.replace("/gallery/", "/thumbs/").replace(/\.png$/, "-800.webp");
       if (originalStatus === 404) {
         await initialCard.getByText("Image unavailable").waitFor();
@@ -56,8 +60,10 @@ test("thumbnail failures fall back to the original without a CORS preflight", as
       assert.equal(requests.some((request) => request.method !== "GET"), false);
       assert.equal(requests.filter((request) => request.url === original).length, status === 200 ? 0 : 1);
       if (status === 200) {
-        await initialCard.getByRole("link", { name: /view full size/i }).click();
-        assert.equal(page.url(), original);
+        await initialCard.locator("a.cn-open").click();
+        await page.getByRole("button", { name: "View full size" }).click();
+        await page.waitForFunction((url) => document.querySelector(".cn-viewer img").src === url, original);
+        assert.equal(page.url(), site + "/gallery.html");
       }
       await page.close();
     }
