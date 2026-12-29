@@ -58,6 +58,24 @@
     if (open(link)) event.preventDefault();
   });
 
+  slot.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-copy-prompt]");
+    if (!button) return;
+    const status = button.nextElementSibling;
+    const prompt = JSON.parse(button.dataset.copyPrompt);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      status.textContent = "Original prompt copied.";
+    } catch {
+      const input = document.createElement("textarea");
+      input.readOnly = true;
+      input.value = prompt;
+      input.setAttribute("aria-label", "Original prompt");
+      status.replaceChildren("Select and copy the original prompt.", input);
+      input.select();
+    }
+  });
+
   dialog.querySelector("[data-viewer-close]").addEventListener("click", () => dialog.close());
   fullButton.addEventListener("click", () => setFull(!dialog.classList.contains("is-full")));
   image.addEventListener("click", () => setFull(!dialog.classList.contains("is-full")));

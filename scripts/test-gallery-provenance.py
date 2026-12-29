@@ -100,12 +100,23 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(len(CreditParser(details).credits), 1)
         self.assertIn("about.html#image-rights", details)
 
+    def test_viewer_formats_prompt_and_preserves_the_exact_copy(self):
+        raw = "  Hero | by Kol Tregaskes | starship::3Minimalist\r\n next \"quote\"  "
+        item = {"ref": "F0015", "name": raw.strip()[:8], "prompt": raw}
+        details = renderer.facts_block(item, "images/work.webp")
+        self.assertIn("<h2>Hero</h2>", details)
+        self.assertIn("starship::3\nMinimalist", details)
+        self.assertLess(details.index("Image rights"), details.index("Show prompt"))
+        copy = re.search(r'data-copy-prompt="([^"]*)"', details)[1]
+        from html import unescape
+        self.assertEqual(json.loads(unescape(copy)), raw)
+
     def test_every_homepage_picture_opens_its_own_credit(self):
         text = (ROOT / "index.html").read_text(encoding="utf-8")
         wanted = re.findall(r'data-facts="([^"]+)"', text)
         self.assertEqual(len(wanted), 27)  # hero, rail of 8, wall of 18
         for name in wanted:
-            block = re.search(rf'<div class="cn-facts" id="{name}" hidden>.*?</p></div>', text, re.S)[0]
+            block = re.search(rf'<div class="cn-facts" id="{name}" hidden>.*?</(?:details|p)></div>', text, re.S)[0]
             self.assertIn(CREATOR, block)
             self.assertIn("AI-generated", block)
 
@@ -151,7 +162,7 @@ class ProvenanceTests(unittest.TestCase):
         text = read_gallery_markup(ROOT / "gallery.html")
         card = re.search(r'<article[^>]*id="frame-f1410".*?</article>', text, re.S)[0]
         self.assertIn('data-search="prompt not logged ', card)
-        self.assertIn(f'<dt>Prompt</dt><dd>{PROMPT_NOT_LOGGED}</dd>', card)
+        self.assertIn(f'<p class="cn-facts__no-prompt">{PROMPT_NOT_LOGGED}</p>', card)
         self.assertNotIn("Saved My Life", text)
 
     def test_rights_statement_has_one_target(self):
