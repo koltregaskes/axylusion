@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { checkStore } from "./lib/store-smoke.mjs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -43,6 +44,7 @@ const pageChecks = [
   { path: "/blog.html", mode: "clean" },
   { path: "/blog-welcome.html", mode: "clean" },
   { path: "/music.html", mode: "clean" },
+  { path: "/store.html", mode: "clean", verify: checkStore },
   { path: "/news.html", mode: "clean" },
   { path: "/tools.html", mode: "clean" },
   { path: "/videos.html", mode: "clean" },
@@ -52,7 +54,7 @@ const pageChecks = [
   { path: "/gallery.html", mode: "gallery" },
 ];
 
-async function capturePage(page, path) {
+async function capturePage(page, path, verify) {
   const consoleErrors = [];
   const failedRequests = [];
   const badResponses = [];
@@ -85,6 +87,8 @@ async function capturePage(page, path) {
 
   await page.goto(`${baseUrl}${path}`, { waitUntil: "domcontentloaded", timeout: 20000 });
   await page.waitForTimeout(waitMs);
+
+  if (verify) await verify(page);
 
   // On gallery.html, extract visible item IDs from cinematic cards
   if (path.endsWith("/gallery.html")) {
@@ -154,7 +158,7 @@ try {
       const thumbnails = /^https:\/\/pub-7bea5d72ad544bb685e1335d2e6bdd10\.r2\.dev\/thumbs\/[0-9a-f-]+-(400|800)\.webp$/;
       await page.route(thumbnails, (route) => route.fulfill({ path: fixture, contentType: "image/webp" }));
     }
-    const result = await capturePage(page, check.path);
+    const result = await capturePage(page, check.path, check.verify);
     await page.close();
 
     const evaluation = evaluateResult(result, check, { localGalleryRead });
