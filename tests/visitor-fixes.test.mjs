@@ -309,3 +309,46 @@ test("security.txt, llms.txt and the live parity list describe what is really pu
   const extra = (await read("scripts/check-live-parity.py")).match(/^EXTRA = \{([^}]+)\}/m)[1].match(/"[^"]+"/g).map((name) => name.slice(1, -1));
   assert.deepEqual(extra.filter((name) => !published.has(name)), [], "the parity check requests files the site never publishes");
 });
+
+test("full size, data saving and a slow clipboard do not leak into the next picture", async () => {
+  const browser = await launch();
+  try {
+    const { context, page, media } = await openSite(browser, "/index.html");
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, "connection", { configurable: true, value: { saveData: true } });
+      const pending = [];
+      window.finishCopy = () => pending.splice(0).forEach((done) => done());
+      Object.defineProperty(navigator, "clipboard", { configurable: true,
+        value: { writeText: () => new Promise((done) => pending.push(done)) } });
+    });
+    await page.goto(site + "/gallery.html");
+    const originals = () => media.filter((path) => path.startsWith("/gallery/")).length;
+    const next = page.getByRole("button", { name: "Next picture" });
+    await page.locator(".cn-gallery-card a.cn-open").first().click();
+    await waitForCount(page, /^1 \/ [\d,]+$/);
+    await next.click();
+
+    await page.getByRole("button", { name: "View full size" }).click();
+    assert.equal(await next.isDisabled(), true, "Next is enabled in full size but does nothing there");
+    assert.equal(await page.getByRole("button", { name: "Previous picture" }).isDisabled(), true);
+    await page.getByRole("button", { name: "Show details" }).click();
+    assert.equal(await next.isDisabled(), false);
+
+    // Close while still in full size, then open another picture on a data-saving connection.
+    await page.getByRole("button", { name: "View full size" }).click();
+    await page.getByRole("button", { name: "Close" }).click();
+    await page.waitForFunction(() => !document.querySelector("dialog.cn-viewer").open);
+    const before = originals();
+    await page.locator(".cn-gallery-card a.cn-open").nth(3).click();
+    await page.waitForTimeout(800);
+    assert.equal(originals(), before, "data saving was ignored after closing in full size");
+
+    await page.getByRole("button", { name: "Copy link" }).click();
+    await next.click();
+    await page.evaluate(() => window.finishCopy());
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator("[data-viewer-link]").textContent(), "Copy link", "another picture claims to be copied");
+  } finally {
+    await browser.close();
+  }
+});

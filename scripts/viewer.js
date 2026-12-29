@@ -48,6 +48,7 @@
       loadOriginal(current, request);
       stage.focus();
     }
+    updatePosition();
   }
 
   function factsFor(link) {
@@ -133,8 +134,10 @@
   function updatePosition() {
     const index = position();
     const known = index >= 0 && sequence.length > 1;
-    prevButton.disabled = !known || index === 0;
-    nextButton.disabled = !known || index === sequence.length - 1;
+    // Full size is for looking closely: stepping is off there, so the buttons say so.
+    const browsable = known && !dialog.classList.contains("is-full");
+    prevButton.disabled = !browsable || index === 0;
+    nextButton.disabled = !browsable || index === sequence.length - 1;
     count.textContent = known
       ? `${(index + 1).toLocaleString("en-GB")} / ${sequence.length.toLocaleString("en-GB")}`
       : "";
@@ -182,11 +185,12 @@
 
   function open(link, options = {}) {
     if (dialog.open) return false;
+    // Leave the last picture's full-size mode before drawing this one, or it downloads the original.
+    setFull(false);
     if (!show(link, false)) return false;
     opener = link;
     direct = Boolean(options.direct);
     announce.textContent = "";
-    setFull(false);
     dialog.showModal();
     dialog.scrollTop = 0;
     if (!direct) {
@@ -225,11 +229,15 @@
   linkButton.addEventListener("click", async () => {
     const url = current && frameUrl(current);
     if (!url) return;
+    const token = request;
     try {
       await navigator.clipboard.writeText(url);
+      // Say nothing if the viewer has moved on to another picture meanwhile.
+      if (token !== request) return;
       linkButton.textContent = "Link copied";
       announce.textContent = "Link to this picture copied.";
     } catch {
+      if (token !== request) return;
       const input = document.createElement("input");
       input.readOnly = true;
       input.value = url;
