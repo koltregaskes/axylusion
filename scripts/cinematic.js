@@ -98,12 +98,13 @@
     function render() {
       let visibleRows = 0;
       rows.forEach((row) => {
-                let visibleItems = 0;
+        let visibleItems = 0;
         $$("li[data-topic]", row).forEach((item) => {
           const topicMatches = state.topic === "All" || item.dataset.topic === state.topic;
           const words = item.dataset.search ?? row.dataset.digestSearch ?? "";
           const show = topicMatches && (!state.search || words.includes(state.search));
           item.classList.toggle("is-hidden", !show);
+          item.classList.toggle("cn-story--lead", show && visibleItems === 0);
           if (show) visibleItems += 1;
         });
         // A quiet day has no stories to match, so it shows only while nothing is filtered out.
@@ -143,7 +144,11 @@
 
     topicButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        state.topic = button.dataset.newsTopic || "All";
+        if (button.dataset.newsTopic === "All") {
+          reset();
+          return;
+        }
+        state.topic = button.dataset.newsTopic;
         setPressed(topicButtons, button);
         render();
       });
@@ -159,8 +164,6 @@
     if (linked) {
       state.topic = linked.dataset.newsTopic;
       setPressed(topicButtons, linked);
-      const finder = document.querySelector(".cn-newsfind");
-      if (finder) finder.open = true;
     }
     render();
   }

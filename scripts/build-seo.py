@@ -3,6 +3,7 @@
 import argparse
 import difflib
 import importlib.util
+import news_pages
 import json
 import re
 from html import unescape
@@ -70,17 +71,24 @@ def outputs():
                         ("description", "Creative AI news: image, video, music, audio and tools."), ("language", "en-gb")):
         ET.SubElement(channel, name).text = value
     ET.SubElement(channel, f"{{{ATOM}}}link", {"href": DOMAIN + "/feed.xml", "rel": "self", "type": "application/rss+xml"})
-    built = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/news").glob("*.json"), reverse=True)]
+    checked = news_pages.load(ROOT)
+    digest_dates = {digest["date"] for digest in digests}
+    built = [day for day in checked if day.get("digest") and day["date"] in digest_dates]
     if built:
         last_build = format_datetime(datetime.fromisoformat(built[0]["date"]).replace(tzinfo=timezone.utc))
         ET.SubElement(channel, "lastBuildDate").text = last_build
+    seen = set()
     for day in built[:50]:
         pub_date = format_datetime(datetime.fromisoformat(day["date"]).replace(tzinfo=timezone.utc))
         entries = [("Creative AI news: " + day["date"], f"{DOMAIN}/news/{day['date']}.html",
-                    " / ".join(s["headline"] for s in day["stories"]) or "A quiet day.", "Digest")]
-        entries += [(s["headline"], f"{DOMAIN}/news/{day['date']}-{s['slug']}.html", s["summary"], s["topic"])
-                    for s in day["stories"]]
+                    " / ".join(s["headline"] for s in day["stories"]) or "No checked stories for this day.", "Digest")]
+        entries += [(s["headline"],
+                     f"{DOMAIN}/news/{day['date']}-{s['slug']}.html" if s.get("context") else s["links"][0]["url"],
+                     s["summary"], s["topic"]) for s in day["stories"]]
         for title, link, description, category in entries:
+            if link in seen:
+                continue
+            seen.add(link)
             item = ET.SubElement(channel, "item")
             for name, value in (("title", title), ("link", link), ("pubDate", pub_date), ("description", description), ("category", category)):
                 ET.SubElement(item, name).text = value

@@ -1994,6 +1994,8 @@ img {
 .cn-story { padding: 16px 16px 8px; background: #120f0b; border: 1px solid rgba(245, 230, 200, 0.14); border-radius: 12px; }
 .cn-story.is-hidden { display: none; }
 .cn-story h3 { margin: 8px 0; font: 700 clamp(20px, 5.4vw, 24px)/1.25 var(--display, 'Outfit', sans-serif); }
+.cn-story--lead { padding: clamp(18px, 3vw, 30px) clamp(16px, 3.5vw, 36px) 8px; border-inline-start: 3px solid #d4a03a; }
+.cn-story--lead h3 { max-width: 30ch; margin-block: 12px; font-size: clamp(25px, 5.8vw, 36px); }
 .cn-story h3 a { text-decoration: none; }
 .cn-story > p { margin: 0; line-height: 1.55; }
 .cn-story__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; color: #b9ad94; font-size: 12px; }
@@ -2001,7 +2003,7 @@ img {
 .cn-story__links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
 .cn-newsroom .cn-story__source, .cn-story__more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .cn-newsroom .cn-story__source { color: #d4a03a; }
-.cn-newsfind { margin-top: 24px; border: 1px solid rgba(245, 230, 200, 0.14); border-radius: 12px; padding: 0 14px; }
+.cn-newsfind { margin-top: 10px; border: 1px solid rgba(245, 230, 200, 0.14); border-radius: 12px; padding: 0 14px; }
 .cn-newsfind summary { min-height: 48px; line-height: 48px; cursor: pointer; font-weight: 700; }
 .cn-newsfind[open] { padding-bottom: 14px; }
 .cn-newsfind > * + * { margin-top: 12px; }
@@ -2015,3 +2017,12 @@ img {
 .cn-article__note { color: #b9ad94; font-size: 13px; }
 .cn-newshead { margin-bottom: 14px; }
 .cn-day.is-hidden { display: none; }
+
+
+.cn-newsroom .cn-news-filters__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cn-newsroom .cn-news-filters__chips .cn-chip { min-height: 44px; padding: 0 11px; }
+@media (max-width: 640px) {
+  .cn-newsroom .cn-news-filters__chips { gap: 4px; }
+  .cn-newsroom .cn-news-filters__chips .cn-chip { flex: 0 0 auto; padding-inline: 8px; }
+  .cn-day__quiet { margin: 6px 0 12px; }
+}

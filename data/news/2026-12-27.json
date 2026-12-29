@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-27",
+  "digest": "fc6426897d55bad52db506507198a699be4f68e7def81a7aecafa0a9f9df0ed3",
+  "stories": [
+    {
+      "slug": "worldflow-video-structure-and-motion",
+      "headline": "WorldFlow plans scene motion before rendering video",
+      "summary": "The WorldFlow research project generates scene structure and motion from a prompt before a separate model renders colour, texture and lighting.",
+      "topic": "Video",
+      "language": "English",
+      "source": "WorldFlow research team",
+      "published": "",
+      "verification": "source-review",
+      "links": [
+        {
+          "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+          "label": "WorldFlow project"
+        },
+        {
+          "url": "https://github.com/KlingAIResearch/WorldFlow",
+          "label": "WorldFlow code and requirements"
+        }
+      ],
+      "context": [
+        "The released text-to-video setup makes five-second clips at 768 × 448 and 24 frames per second.",
+        "The research code needs Linux and a CUDA GPU with support for BF16. Its two-stage design can reuse the same scene states when rendering outputs such as depth."
+      ]
+    },
+    {
+      "slug": "dither-creative-coding",
+      "headline": "Dither lets you try creative coding in a browser",
+      "summary": "Dither is a programming language for creative coding with editable examples and a block-based editor that runs in a browser.",
+      "topic": "Workflows",
+      "language": "English",
+      "source": "Dither",
+      "published": "",
+      "verification": "source-review",
+      "links": [
+        {
+          "url": "https://dither-lang.netlify.app/",
+          "label": "Dither project and editors"
+        }
+      ],
+      "context": [
+        "You can try the examples by editing their code and running them on the page. If you prefer blocks, the project links to a separate Scratch-like editor.",
+        "The project publishes a quick-start guide and tutorials for anyone who wants to move beyond the browser examples."
+      ]
+    }
+  ],
+  "left_out": []
+}

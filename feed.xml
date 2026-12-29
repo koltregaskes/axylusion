@@ -6,7 +6,55 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI news: 2026-12-28</title>
+      <link>https://axylusion.com/news/2026-12-28.html</link>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+      <description>No checked stories for this day.</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-28.html</guid>
+    </item>
+    <item>
+      <title>Creative AI news: 2026-12-27</title>
+      <link>https://axylusion.com/news/2026-12-27.html</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>WorldFlow plans scene motion before rendering video / Dither lets you try creative coding in a browser</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-27.html</guid>
+    </item>
+    <item>
+      <title>WorldFlow plans scene motion before rendering video</title>
+      <link>https://axylusion.com/news/2026-12-27-worldflow-video-structure-and-motion.html</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>The WorldFlow research project generates scene structure and motion from a prompt before a separate model renders colour, texture and lighting.</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-27-worldflow-video-structure-and-motion.html</guid>
+    </item>
+    <item>
+      <title>Dither lets you try creative coding in a browser</title>
+      <link>https://axylusion.com/news/2026-12-27-dither-creative-coding.html</link>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dither is a programming language for creative coding with editable examples and a block-based editor that runs in a browser.</description>
+      <category>Workflows</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-27-dither-creative-coding.html</guid>
+    </item>
+    <item>
+      <title>Creative AI news: 2026-12-26</title>
+      <link>https://axylusion.com/news/2026-12-26.html</link>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>No checked stories for this day.</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-26.html</guid>
+    </item>
+    <item>
+      <title>Creative AI news: 2026-12-25</title>
+      <link>https://axylusion.com/news/2026-12-25.html</link>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <description>No checked stories for this day.</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-25.html</guid>
+    </item>
     <item>
       <title>Creative AI news: 2026-12-24</title>
       <link>https://axylusion.com/news/2026-12-24.html</link>
@@ -19,7 +67,7 @@
       <title>Runway launches command-line interface for its full API</title>
       <link>https://axylusion.com/news/2026-12-24-runway-launches-command-line-interface-for-its-full-api.html</link>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Runway has released Runway CLI, a command-line tool that gives access to every model on the Runway API. New models are available through the CLI from the day they launch, with no updates required.</description>
+      <description>Runway has released a command-line tool for generating video, images and other media with the models on its public API.</description>
       <category>Workflows</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-24-runway-launches-command-line-interface-for-its-full-api.html</guid>
     </item>
@@ -27,7 +75,7 @@
       <title>Pangram releases 4.2 AI-text detector with fewer false negatives</title>
       <link>https://axylusion.com/news/2026-12-24-pangram-releases-4-2-ai-text-detector-with-fewer-false-negat.html</link>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Pangram Labs announced version 4.2 of its AI-text detector, reporting that creative-writing false negatives fell from 48% to 0.3% in company-run tests. The update is primarily a training-data refresh with no architectural changes, and legal opinions remain a tougher benchmark at 23% false negatives.</description>
+      <description>Pangram reports that its version 4.2 text detector missed 0.3% of AI-written samples on a company test of long-form creative writing, down from 48%.</description>
       <category>Workflows</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-24-pangram-releases-4-2-ai-text-detector-with-fewer-false-negat.html</guid>
     </item>
@@ -35,7 +83,7 @@
       <title>First person with MND records at Abbey Road using AI voice</title>
       <link>https://axylusion.com/news/2026-12-24-first-person-with-mnd-records-at-abbey-road-using-ai-voice.html</link>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Patrick Darling, who lost his voice to motor neurone disease at 29, had his singing voice restored using AI and became the first person with MND to record at Abbey Road.</description>
+      <description>Musician Patrick Darling, who lost his voice to motor neurone disease, recorded at Abbey Road with an AI recreation of his singing voice.</description>
       <category>Audio</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-24-first-person-with-mnd-records-at-abbey-road-using-ai-voice.html</guid>
     </item>
@@ -43,31 +91,31 @@
       <title>Creative AI news: 2026-12-23</title>
       <link>https://axylusion.com/news/2026-12-23.html</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Suno adds several new video models to its web platform / Black Forest Labs releases second version of FLUX Video Upscaler</description>
+      <description>Black Forest Labs releases second version of FLUX Video Upscaler / Suno adds several new video models to its web platform</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-23.html</guid>
-    </item>
-    <item>
-      <title>Suno adds several new video models to its web platform</title>
-      <link>https://axylusion.com/news/2026-12-23-suno-adds-several-new-video-models-to-its-web-platform.html</link>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Suno has made HappyWan, Seedance 2.5, Seedance 2.6, Kling 4.5 and Muse Video 2 directly accessible through its web platform.</description>
-      <category>Video</category>
-      <guid isPermaLink="true">https://axylusion.com/news/2026-12-23-suno-adds-several-new-video-models-to-its-web-platform.html</guid>
     </item>
     <item>
       <title>Black Forest Labs releases second version of FLUX Video Upscaler</title>
       <link>https://axylusion.com/news/2026-12-23-black-forest-labs-releases-second-version-of-flux-video-upsc.html</link>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Black Forest Labs has launched FLUX Video Upscaler V2, which upscales video from 480p to 4K in a single pass with finer detail and fewer artifacts. The update extends clip length to 60 seconds, supports frame rates up to 30 fps, and is up to twice as fast in Precise mode.</description>
+      <description>Black Forest Labs’ second video upscaler can lift 480p footage to 4K in one pass. It supports clips up to 60 seconds and keeps the original frame rate up to 30 fps.</description>
       <category>Video</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-23-black-forest-labs-releases-second-version-of-flux-video-upsc.html</guid>
+    </item>
+    <item>
+      <title>Suno adds several new video models to its web platform</title>
+      <link>https://axylusion.com/news/2026-12-23-suno-adds-several-new-video-models-to-its-web-platform.html</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Suno has added five video models to its web app, including Kling 4.5 and two versions of Seedance.</description>
+      <category>Video</category>
+      <guid isPermaLink="true">https://axylusion.com/news/2026-12-23-suno-adds-several-new-video-models-to-its-web-platform.html</guid>
     </item>
     <item>
       <title>Creative AI news: 2026-12-22</title>
       <link>https://axylusion.com/news/2026-12-22.html</link>
       <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A quiet day.</description>
+      <description>No checked stories for this day.</description>
       <category>Digest</category>
       <guid isPermaLink="true">https://axylusion.com/news/2026-12-22.html</guid>
     </item>

@@ -1,16 +1,20 @@
 {
   "date": "2026-12-24",
-  "digest": "f1bee2b7fff96141d4e9206d3ad7d952cd5554d353377f1859d5816b52f26d62",
+  "digest": "975520251412a34aa5835e6247870c1c66ee7613d6b482773e7afddbc42decb5",
   "stories": [
     {
       "slug": "runway-launches-command-line-interface-for-its-full-api",
       "headline": "Runway launches command-line interface for its full API",
-      "summary": "Runway has released Runway CLI, a command-line tool that gives access to every model on the Runway API. New models are available through the CLI from the day they launch, with no updates required.",
+      "summary": "Runway has released a command-line tool for generating video, images and other media with the models on its public API.",
       "topic": "Workflows",
       "language": "English",
       "source": "Runway Developers",
       "published": "2026-12-23T16:56Z",
       "links": [
+        {
+          "url": "https://dev.runway.com/cli",
+          "label": "Runway CLI guide"
+        },
         {
           "url": "https://x.com/runwaymldevs/status/2135781657693032854",
           "label": "Runway Developers on X"
@@ -23,36 +27,59 @@
           "url": "https://x.com/runwaymldevs/status/2135838426729418841",
           "label": "Runway Developers on X, post 2"
         }
+      ],
+      "verification": "source-review",
+      "context": [
+        "The CLI exposes the same credit prices as the Runway API. Its model list shows the price before a generation runs.",
+        "Scripts can use structured JSON output and named profiles, then track a task or download its output from the terminal."
       ]
     },
     {
       "slug": "pangram-releases-4-2-ai-text-detector-with-fewer-false-negat",
       "headline": "Pangram releases 4.2 AI-text detector with fewer false negatives",
-      "summary": "Pangram Labs announced version 4.2 of its AI-text detector, reporting that creative-writing false negatives fell from 48% to 0.3% in company-run tests. The update is primarily a training-data refresh with no architectural changes, and legal opinions remain a tougher benchmark at 23% false negatives.",
+      "summary": "Pangram reports that its version 4.2 text detector missed 0.3% of AI-written samples on a company test of long-form creative writing, down from 48%.",
       "topic": "Workflows",
       "language": "English",
-      "source": "Digg",
+      "source": "Pangram",
       "published": "2026-12-23T17:28Z",
       "links": [
+        {
+          "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+          "label": "Pangram 4.2 model card"
+        },
         {
           "url": "https://www.digg.com/ai/9stw9vrb",
           "label": "Read on Digg"
         }
+      ],
+      "verification": "source-review",
+      "context": [
+        "The company’s overall detection figure and the creative-writing figure come from different test sets. A detector result is evidence to examine alongside other information about how a text was written.",
+        "The model card describes the detector as designed for prose of 50 words or more. On the company’s held-out legal opinions, nearly a quarter of AI-written samples still went undetected."
       ]
     },
     {
       "slug": "first-person-with-mnd-records-at-abbey-road-using-ai-voice",
       "headline": "First person with MND records at Abbey Road using AI voice",
-      "summary": "Patrick Darling, who lost his voice to motor neurone disease at 29, had his singing voice restored using AI and became the first person with MND to record at Abbey Road.",
+      "summary": "Musician Patrick Darling, who lost his voice to motor neurone disease, recorded at Abbey Road with an AI recreation of his singing voice.",
       "topic": "Audio",
       "language": "English",
       "source": "ElevenLabs",
       "published": "2026-12-23T16:58Z",
       "links": [
         {
+          "url": "https://elevenlabs.io/blog/impact-album",
+          "label": "ElevenLabs Impact Album"
+        },
+        {
           "url": "https://x.com/elevenlabs/status/2135782101962408208",
           "label": "ElevenLabs on X"
         }
+      ],
+      "verification": "source-review",
+      "context": [
+        "Darling wrote his song with ElevenMusic and recorded using a singing voice recreated from earlier recordings.",
+        "His song appears on the first Impact Album alongside work by six other musicians. ElevenLabs describes the release in its original December announcement."
       ]
     }
   ],

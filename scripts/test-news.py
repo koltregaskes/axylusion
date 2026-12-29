@@ -62,6 +62,7 @@ class NewsTests(unittest.TestCase):
             for story in json.loads(file.read_text(encoding="utf-8"))["stories"]:
                 self.assertEqual(fault(story), "", story["headline"])
                 self.assertTrue(story["links"])
+                self.assertIn(story.get("verification"), news_pages.CHECK_NOTES)
 
     def test_empty_items_sales_and_dead_links_are_left_out(self):
         for text in ("https://dev.runway.com/cli", "Get started: https://dev.runway.com/cli",
@@ -72,7 +73,19 @@ class NewsTests(unittest.TestCase):
                 build_news.read_source({"url": "https://example.com/gone", "title": "Gone"})
 
     def test_quiet_day_says_so(self):
-        self.assertIn("A quiet day", news_pages.day_section({"date": "2026-12-22", "stories": []}, ""))
+        self.assertIn("No checked stories for this day.", news_pages.day_section({"date": "2026-12-22", "stories": []}, ""))
+
+    def test_unquoted_claims_never_receive_a_verification_label(self):
+        source = {"name": "Studio", "text": "The studio released a new video model for creators."}
+        draft = {"headline": "Studio releases a new video model",
+                 "summary": "The studio released a new video model for creators.",
+                 "topic": "Video", "language": "English", "newsworthy": True}
+        claim = {"claim": "A video model is available", "quote": "A quote absent from the source.", "supported": True}
+        verdict = {"headline_claims": [claim], "summary_claims": [claim]}
+        with mock.patch.object(build_news, "ask", side_effect=[item for _ in range(3) for item in (draft.copy(), verdict)]):
+            story, reason = build_news.write_story([source])
+        self.assertIsNone(story)
+        self.assertIn("source evidence missing", reason)
 
     def test_rules_reject_bad_cards(self):
         good = {"headline": "Studio releases a new video model", "summary": "The studio released a video model for creators today."}

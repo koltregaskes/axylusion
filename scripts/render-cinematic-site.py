@@ -811,9 +811,9 @@ def main() -> None:
 
     if args.page == "news":
         # The publish job calls this step, so tomorrow's edition is written here.
-        built = subprocess.run([sys.executable, str(ROOT / "scripts/build-news.py"), "--all-missing", "3"])
+        built = subprocess.run([sys.executable, str(ROOT / "scripts/build-news.py"), "--all-missing", str(news_pages.RECENT_DAYS)])
         if built.returncode:
-            print("WARNING: new stories could not be written; showing the days already built.")
+            print("WARNING: new stories could not be written; showing checked stories and dates without checked coverage.")
         write_news()
         print("Rendered the scheduled news page.")
         return
