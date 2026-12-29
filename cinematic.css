@@ -2017,7 +2017,7 @@ img {
     width: auto;
     max-width: 100%;
     height: 100%;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 86%, transparent 100%);
   }
   .cn-page .cn-hero__bg--orange::after {
     background:
@@ -2120,8 +2120,9 @@ html:has(.cn-viewer[open]) { overflow: hidden; }
   .cn-page .cn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .cn-page .cn-gallery-heading { padding-block: 12px 8px; }
   .cn-page .cn-controls { padding: 0; margin-bottom: 8px; border: 0; background: none; }
-  .cn-page [data-gallery-controls] { display: flex; flex-wrap: nowrap; overflow-x: auto; }
-  .cn-page [data-gallery-controls] > * { flex: 0 0 auto; }
+  .cn-page [data-gallery-controls] { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cn-page [data-gallery-controls] > :is(button, select) { flex: 0 0 auto; padding-inline: 6px; }
+  .cn-page [data-gallery-controls] > select { width: 102px; }
 }
 
 

@@ -530,6 +530,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
     hero = items[0]
     hero_thumb = homepage_thumbnail(hero, hero=True)
     hero_scene = " cn-hero__bg--orange" if hero.get("ref") == "F0006" else ""
+    hero_background = frame_style(hero, with_image=False).removeprefix("background:")
     total = len(gallery_items)
 
     def original(item: dict) -> str:
@@ -555,7 +556,7 @@ def render_home(gallery_items: list[dict], home_items: list[dict]) -> str:
         )
     body = f"""
       <section class="cn-hero">
-        <div class="cn-hero__bg{hero_scene}" style="--hero-fallback:{escape(frame_style(hero, with_image=False))}">
+        <div class="cn-hero__bg{hero_scene}" style="--hero-fallback:{escape(hero_background)}">
           {image_tag("cn-hero__img", hero_thumb, escape(image_alt(hero)), HERO_SIZES, eager=True)}
         </div>
         {opener_link("cn-open cn-hero__open", hero, original(hero))}
