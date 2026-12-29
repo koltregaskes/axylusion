@@ -1,0 +1,57 @@
+/* Latin variable subsets from Fontsource 5.3.0. The OFL files sit beside the fonts. */
+@font-face {
+  font-family: "Outfit";
+  src: url("outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: optional;
+}
+
+/* Advance widths and vertical metrics matched to the bundled fonts. */
+@font-face {
+  font-family: "Outfit Fallback";
+  src: local("Arial Bold");
+  font-weight: 700 900;
+  size-adjust: 100%;
+  ascent-override: 100%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Jakarta Fallback";
+  src: local("Arial");
+  size-adjust: 103.11%;
+  ascent-override: 100.67%;
+  descent-override: 21.53%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "JetBrains Fallback";
+  src: local("Courier New Bold");
+  font-weight: 700 800;
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --display: "Outfit", "Outfit Fallback", Arial, sans-serif;
+  --body: "Plus Jakarta Sans", "Jakarta Fallback", Arial, sans-serif;
+  --mono: "JetBrains Mono", "JetBrains Fallback", "Courier New", monospace;
+}

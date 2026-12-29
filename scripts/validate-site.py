@@ -6,23 +6,25 @@ Checks:
   - required JSON data files load and contain items
   - local href/src references resolve
   - digest manifest matches the files on disk
-  - A-List snapshot matches the shared cache and rendered pages match the snapshot
+  - withdrawn A-List routes remain data-free and archived snapshots stay absent
 
 Warnings:
   - gallery/homepage payloads still reference Midjourney CDN URLs
 """
 
 from __future__ import annotations
+from gallery_media import gallery_sources
+
+from alist_status import publication_issues
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from gallery_media import read_gallery_markup
 from urllib.parse import urlparse
 
 
@@ -34,15 +36,6 @@ HTML_FILES = ROOT_HTML_FILES + ADMIN_HTML_FILES + ALIST_HTML_FILES
 PUBLIC_HTML_FILES = ROOT_HTML_FILES + ALIST_HTML_FILES
 NEWS_DIGESTS_DIR = PROJECT_DIR / "news-digests"
 INDEX_PATH = NEWS_DIGESTS_DIR / "index.json"
-ALIST_DATA_PATH = PROJECT_DIR / "data" / "a-list-benchmarks.json"
-ALIST_SYNC_SCRIPT = PROJECT_DIR / "scripts" / "sync-a-list-benchmarks.py"
-ALIST_RENDER_SCRIPT = PROJECT_DIR / "scripts" / "render-a-list.py"
-ALIST_SHARED_SOURCE = Path(
-    os.environ.get(
-        "AXYLUSION_ALIST_SOURCE",
-        r"W:\Websites\sites\ai-resource-hub\data\pg-cache\creative_benchmarks.json",
-    )
-)
 HEAD_REQUIREMENT_PATTERNS = {
     "icon": re.compile(r'rel=["\']icon["\']', re.IGNORECASE),
     "manifest": re.compile(r'rel=["\']manifest["\']', re.IGNORECASE),
@@ -57,6 +50,23 @@ UUID_PATTERN = re.compile(
 )
 MOJIBAKE_PATTERN = re.compile(r"(?:�|ï»¿|Â|Ã.|â€|â€™|â€œ|â€�|â€”|â€“|â€¦|ðŸ)")
 INSECURE_HTTP_PATTERN = re.compile(r"http://(?!127\.0\.0\.1|localhost)[^\s)>\"]+", re.IGNORECASE)
+
+def extract_gallery_ids_from_html(path: Path) -> list[str]:
+    """Extract rendered gallery card IDs from gallery.html via data-item-id attributes."""
+    try:
+        contents = read_gallery_markup(path)
+    except OSError:
+        return []
+    return re.findall(r'data-item-id=["\']([^"\']+)["\']', contents)
+
+def count_gallery_cards_in_html(path: Path) -> int:
+    """Count rendered gallery cards by detecting <article class=... cn-gallery-card ...>."""
+    try:
+        contents = read_gallery_markup(path)
+    except OSError:
+        return 0
+    pattern = re.compile(r'<article\b[^>]*class=["\'][^"\']*\bcn-gallery-card\b[^"\']*["\']', re.IGNORECASE)
+    return len(pattern.findall(contents))
 
 
 class RefParser(HTMLParser):
@@ -81,27 +91,6 @@ def load_json_items(path: Path) -> list[dict]:
     if not isinstance(items, list):
         raise ValueError(f"{path} does not contain a list of items")
     return items
-
-
-def load_alist_snapshot(path: Path) -> dict:
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, dict):
-        raise ValueError(f"{path} does not contain an object payload")
-
-    categories = payload.get("categories", [])
-    if not isinstance(categories, list):
-        raise ValueError(f"{path} categories payload is not a list")
-
-    return payload
-
-
-def parse_iso_datetime(value: str) -> datetime | None:
-    if not value:
-        return None
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError:
-        return None
 
 
 def rel_path(path: Path) -> str:
@@ -152,8 +141,16 @@ def digest_files_on_disk() -> list[Path]:
     ]
 
 
+EMPTY_DIGEST_PATTERN = re.compile(r"^\*\*\d{4}-\d{2}-\d{2}\*\*\s*\|\s*0\s+stories\b", re.MULTILINE)
+
+
+def is_empty_digest(path: Path) -> bool:
+    return bool(EMPTY_DIGEST_PATTERN.search(path.read_text(encoding="utf-8-sig", errors="ignore")))
+
+
 def build_digest_manifest() -> dict[str, list[str]]:
-    digest_files = [path.name for path in digest_files_on_disk()]
+    # Mirrors scripts/update-news-digest-index.py: 0-story digests are not indexed.
+    digest_files = [path.name for path in digest_files_on_disk() if not is_empty_digest(path)]
     digest_files.sort(
         key=lambda name: (
             int((match := DIGEST_PATTERN.match(name)).group(1) or match.group(4)),
@@ -250,6 +247,7 @@ def check_support_files() -> list[str]:
 
 def check_digest_hygiene() -> list[str]:
     warnings: list[str] = []
+
     digest_paths = sorted(digest_files_on_disk())
     for digest_path in digest_paths:
         content = digest_path.read_text(encoding="utf-8-sig", errors="ignore")
@@ -283,12 +281,20 @@ def check_script_sync(script_path: Path, label: str) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--skip-alist', action='store_true', help='Skip A-List freshness checks during evening news-only refresh.')
+    parser.add_argument('--skip-alist', action='store_true', help='Compatibility flag; A-List acquisition is always disabled (#615, #1508).')
     args = parser.parse_args()
 
     failures: list[str] = []
     warnings: list[str] = []
-    alist_category_count: int | None = None
+    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.html", "*.json"], cwd=PROJECT_DIR).decode("utf-8").split("\0")
+    broken = ("\u00c3", "\u00c2\u00b1", "\u00e2\u20ac")
+    for name in tracked:
+        path = PROJECT_DIR / name
+        if not name or path.name.startswith(".env") or not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8")
+        if any(marker in text for marker in broken):
+            failures.append(f"Possible mojibake in tracked public content: {name}")
 
     try:
         gallery_items = load_json_items(PROJECT_DIR / "data" / "gallery.json")
@@ -302,47 +308,44 @@ def main() -> int:
         failures.append(f"Unable to load data/homepage-gallery.json: {exc}")
         homepage_items = []
 
-    if ALIST_DATA_PATH.exists():
-        try:
-            alist_snapshot = load_alist_snapshot(ALIST_DATA_PATH)
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
-            failures.append(f"Unable to load data/a-list-benchmarks.json: {exc}")
-        else:
-            categories = alist_snapshot.get("categories", [])
-            alist_category_count = len(categories)
-            if not categories:
-                failures.append("data/a-list-benchmarks.json has no categories.")
-            generated_at = parse_iso_datetime(str(alist_snapshot.get("generated_at") or ""))
-            if generated_at is None:
-                warnings.append("data/a-list-benchmarks.json is missing a valid generated_at timestamp.")
-            else:
-                age_hours = (datetime.now(timezone.utc) - generated_at.astimezone(timezone.utc)).total_seconds() / 3600
-                if age_hours > 48:
-                    warnings.append(
-                        f"A-List snapshot is older than 48 hours ({age_hours:.1f}h): {rel_path(ALIST_DATA_PATH)}"
-                    )
+    # Withdrawal checks always run, including with --skip-alist (#615, #1508).
+    failures.extend(publication_issues())
 
     if not gallery_items:
         failures.append("data/gallery.json has no items.")
     if not homepage_items:
         failures.append("data/homepage-gallery.json has no items.")
 
+    # Guard: data/gallery.json visible count must match rendered gallery.html card count.
+    if gallery_items:
+        visible_count = sum(bool(gallery_sources(item)) for item in gallery_items)
+        rendered_ids = extract_gallery_ids_from_html(PROJECT_DIR / "gallery.html")
+        card_count = len(rendered_ids)
+        html_card_count = count_gallery_cards_in_html(PROJECT_DIR / "gallery.html")
+        if html_card_count > 0 and card_count == 0:
+            failures.append(
+                "Gallery mismatch: gallery.html renders cards but contains no data-item-id attributes. "
+                "gallery.html is stale or was rendered without item IDs; re-render with scripts/render-cinematic-site.py --page gallery."
+            )
+        elif card_count and visible_count != card_count:
+            if visible_count > card_count:
+                failures.append(
+                    f"Gallery mismatch: data/gallery.json shows {visible_count} visible items but gallery.html renders {card_count} cards. "
+                    "Likely lost/unapplied 'unavailable' annotations in gallery.json or an unrefreshed render. "
+                    "Restore annotations (e.g., run scripts/mark-gallery-unavailable.py or the fixed export) and re-render gallery.html."
+                )
+            else:
+                failures.append(
+                    f"Gallery mismatch: gallery.html renders {card_count} cards but data/gallery.json has only {visible_count} visible items. "
+                    "gallery.html is stale; re-render with scripts/render-cinematic-site.py --page gallery."
+                )
+
     failures.extend(check_local_refs())
     failures.extend(check_digest_manifest())
     failures.extend(check_homepage_alignment(gallery_items, homepage_items))
     failures.extend(check_public_head_requirements())
     failures.extend(check_support_files())
-    if args.skip_alist:
-        warnings.append('Skipped A-List freshness checks (--skip-alist).')
-    elif ALIST_SHARED_SOURCE.exists():
-        failures.extend(check_script_sync(ALIST_SYNC_SCRIPT, "A-List snapshot"))
-        failures.extend(check_script_sync(ALIST_RENDER_SCRIPT, "A-List rendered pages"))
-    else:
-        warnings.append(
-            "A-List shared benchmark cache is unavailable; skipped source freshness check: "
-            f"{ALIST_SHARED_SOURCE}"
-        )
-        failures.extend(check_script_sync(ALIST_RENDER_SCRIPT, "A-List rendered pages"))
+    failures.extend(check_script_sync(PROJECT_DIR / "scripts" / "build-seo.py", "SEO metadata, sitemap and RSS"))
     warnings.extend(check_digest_hygiene())
 
     gallery_hosts = summarize_hosts(gallery_items)
@@ -365,8 +368,7 @@ def main() -> int:
     print(f"Gallery items: {len(gallery_items)}")
     print(f"Homepage items: {len(homepage_items)}")
     print(f"Digest files indexed: {len(build_digest_manifest()['files'])}")
-    if alist_category_count is not None:
-        print(f"A-List categories: {alist_category_count}")
+    print("A-List acquisition: disabled pending permission (hub #615, #1508)")
 
     if warnings:
         print("\nWarnings")

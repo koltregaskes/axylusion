@@ -71,7 +71,10 @@ dist/
 *-MIGRATION-PLAN.md
 *-RECOVERY.md
 design/archive/
-design/handoff-*/
 
-# Downloaded gallery masters live on R2, not in git (KOL-5857)
+# News config checked out by the refresh workflow
+.news-pipeline/
+
+# Keep design handoffs and downloaded gallery masters local.
+design/handoff-*/
 scripts/downloaded-images/*.png

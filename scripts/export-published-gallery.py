@@ -10,19 +10,36 @@ script merges rather than blindly overwrites.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import re
 import sqlite3
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from provenance import PROMPT_NOT_LOGGED, provenance_fields
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_DB_PATH = Path(r"W:\Agent Workspace\System\Data\universal.db")
+# Set UNIVERSAL_DB_PATH (or pass --db): the database lives in a private local workspace.
+_db_env = os.environ.get("UNIVERSAL_DB_PATH")
+DEFAULT_DB_PATH = Path(_db_env) if _db_env else None
 GALLERY_JSON_PATH = PROJECT_DIR / "data" / "gallery.json"
+GALLERY_JS_PATH = PROJECT_DIR / "gallery.js"
 REPORT_PATH = PROJECT_DIR / "data" / "published-gallery-sync-report.json"
+ANNOTATION_KEYS = ("media_status", "media_unavailable_reason")
+# Archive "prompts" known not to be image prompts, keyed by item ID, stored as the
+# SHA-256 of the stripped archive text so the bad text is not kept in the repo.
+# While the archive still holds exactly that text, the export says the prompt was
+# not logged; any different archive prompt (for example a recovered one) wins.
+REJECTED_ARCHIVE_PROMPTS: dict[str, frozenset[str]] = {
+    # F1410: a news headline about ChatGPT, not an image prompt.
+    "c09520cf-fe59-4d86-9af0-ec7317f766f3": frozenset(
+        {"7f3a1b3daf3c7282dc13b2c6ec144d041e49a2eeee73555197973f1b0d8d5216"}
+    ),
+}
 
 
 def load_existing_export(path: Path) -> list[dict[str, Any]]:
@@ -135,6 +152,19 @@ def choose_created(db_item: dict[str, Any], existing_item: dict[str, Any]) -> st
     return str(existing_item.get("created") or "").strip()
 
 
+def is_rejected_archive_prompt(item_id: str, prompt: str) -> bool:
+    digest = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+    return digest in REJECTED_ARCHIVE_PROMPTS.get(item_id, frozenset())
+
+
+def choose_prompt(db_item: dict[str, Any], existing_item: dict[str, Any]) -> str:
+    existing_prompt = str(existing_item.get("prompt") or "").strip()
+    db_prompt = str(db_item.get("prompt") or "").strip()
+    if db_prompt and is_rejected_archive_prompt(str(db_item.get("id") or ""), db_prompt):
+        return PROMPT_NOT_LOGGED
+    return db_prompt or existing_prompt
+
+
 def choose_tags(existing_item: dict[str, Any], db_tags: list[str]) -> list[str]:
     existing_tags = existing_item.get("tags") or []
     return unique_strings(list(existing_tags) + list(db_tags))
@@ -156,7 +186,7 @@ def merge_item(db_item: dict[str, Any], existing_item: dict[str, Any], db_tags: 
         "model": choose_model(db_item, existing_item),
         "url": str(db_item.get("url") or existing_item.get("url") or "").strip(),
         "cdn_url": str(db_item.get("cdn_url") or existing_item.get("cdn_url") or "").strip(),
-        "prompt": str(db_item.get("prompt") or existing_item.get("prompt") or "").strip(),
+        "prompt": choose_prompt(db_item, existing_item),
         "parameters": str(db_item.get("parameters") or existing_item.get("parameters") or "").strip(),
         "dimensions": str(db_item.get("dimensions") or existing_item.get("dimensions") or "").strip(),
         "created": choose_created(db_item, existing_item),
@@ -167,15 +197,53 @@ def merge_item(db_item: dict[str, Any], existing_item: dict[str, Any], db_tags: 
     if thumbnail_url or "thumbnail_url" in existing_item:
         merged["thumbnail_url"] = thumbnail_url
 
+    # Explicitly carry over curated annotation fields from the existing export.
+    # These do not exist in the upstream DB and must be preserved on refresh.
+    for key in ANNOTATION_KEYS:
+        if key in existing_item:
+            merged[key] = existing_item[key]
+
     for key, value in existing_item.items():
         if key not in merged:
             merged[key] = value
 
+    merged.update(provenance_fields(merged))
     return merged
 
 
 def render_gallery_json(items: list[dict[str, Any]]) -> str:
     return json.dumps({"items": items}, indent=2, ensure_ascii=False) + "\n"
+
+
+def update_gallery_js(items: list[dict[str, Any]], path: Path, apply_changes: bool) -> bool:
+    content = path.read_text(encoding="utf-8")
+    start_marker = "const embeddedData = {"
+    start_index = content.find(start_marker)
+    if start_index == -1:
+        raise RuntimeError("Could not find embeddedData block in gallery.js")
+
+    brace_index = start_index + len(start_marker) - 1
+    brace_count = 0
+    end_index = brace_index
+    for index in range(brace_index, len(content)):
+        if content[index] == "{":
+            brace_count += 1
+        elif content[index] == "}":
+            brace_count -= 1
+            if brace_count == 0:
+                end_index = index + 1
+                break
+
+    if end_index < len(content) and content[end_index] == ";":
+        end_index += 1
+
+    replacement = f"const embeddedData = {json.dumps({'items': items}, indent=2, ensure_ascii=False)};"
+    new_content = content[:start_index] + replacement + content[end_index:]
+
+    changed = new_content != content
+    if apply_changes and changed:
+        path.write_text(new_content, encoding="utf-8")
+    return changed
 
 
 def write_if_changed(path: Path, content: str, apply_changes: bool) -> bool:
@@ -194,6 +262,7 @@ def build_report(
     merged_items: list[dict[str, Any]],
     tags_by_item: dict[str, list[str]],
     json_changed: bool,
+    js_changed: bool,
     apply_changes: bool,
 ) -> dict[str, Any]:
     existing_by_id = {item["id"]: item for item in existing_items}
@@ -230,14 +299,15 @@ def build_report(
         "top_tags": merged_tag_counter.most_common(12),
         "file_actions": {
             "gallery_json_would_change": json_changed,
+            "gallery_js_would_change": js_changed,
         },
     }
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Rebuild the published Midjourney gallery export for Axy Lusion.")
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Path to universal.db")
-    parser.add_argument("--apply", action="store_true", help="Write gallery.json")
+    parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, required=DEFAULT_DB_PATH is None, help="Path to universal.db (default: UNIVERSAL_DB_PATH)")
+    parser.add_argument("--apply", action="store_true", help="Write gallery.json and gallery.js")
     parser.add_argument("--skip-checkpoint", action="store_true", help="Skip PRAGMA wal_checkpoint(FULL)")
     parser.add_argument("--report-path", type=Path, default=REPORT_PATH, help="Where to write the sync report JSON")
     return parser.parse_args()
@@ -259,11 +329,20 @@ def main() -> int:
         for item_id in ordered_ids
     ]
 
+    # Report how many items retained curated annotations (e.g. unavailable flags).
+    carried_annotations = sum(
+        1
+        for item_id in ordered_ids
+        if any(k in (existing_by_id.get(item_id) or {}) for k in ANNOTATION_KEYS)
+    )
+
     gallery_json_changed = write_if_changed(
         GALLERY_JSON_PATH,
         render_gallery_json(merged_items),
         apply_changes=args.apply,
     )
+    gallery_js_changed = update_gallery_js(merged_items, GALLERY_JS_PATH, apply_changes=args.apply)
+
     report = build_report(
         db_path=args.db,
         checkpoint_result=checkpoint_result,
@@ -272,6 +351,7 @@ def main() -> int:
         merged_items=merged_items,
         tags_by_item=tags_by_item,
         json_changed=gallery_json_changed,
+        js_changed=gallery_js_changed,
         apply_changes=args.apply,
     )
     args.report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -284,7 +364,9 @@ def main() -> int:
     print(f"DB tagged items: {report['drift']['db_tagged_items']}")
     print(f"Export tagged items: {report['drift']['export_tagged_items']}")
     print(f"Export placeholder date count (2026-02-10): {report['drift']['export_placeholder_created_2026_02_10']}")
+    print(f"Carried over curated annotations (e.g. media_status) for: {carried_annotations} items")
     print(f"gallery.json would change: {report['file_actions']['gallery_json_would_change']}")
+    print(f"gallery.js would change: {report['file_actions']['gallery_js_would_change']}")
     print(f"Report written to: {args.report_path}")
 
     return 0

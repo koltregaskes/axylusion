@@ -3,6 +3,21 @@
  * Injects sibling links plus a standalone Elusion Works estate line.
  */
 (function () {
+  const menuButton = document.querySelector('[data-site-menu-button]');
+  if (menuButton) {
+    const menu = document.getElementById(menuButton.getAttribute('aria-controls'));
+    const setOpen = (open) => menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.addEventListener('click', () => {
+      setOpen(menuButton.getAttribute('aria-expanded') === 'false');
+    });
+    menu.parentElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menuButton.focus();
+      }
+    });
+  }
+
   const currentHost = window.location.hostname.replace(/^www\./, '');
   const currentPathParts = window.location.pathname.split('/').filter(Boolean);
   const currentRouteKey = currentHost === 'koltregaskes.github.io'
@@ -44,15 +59,19 @@
 
   if (siblings.length === 0) return;
 
+  if (document.querySelector('[data-estate-navigation]')) return;
+
   const shell = document.createElement('div');
-  shell.setAttribute('role', 'contentinfo');
+  shell.setAttribute('data-estate-navigation', '');
+  shell.setAttribute('role', 'complementary');
+  shell.setAttribute('aria-label', 'Related sites');
   shell.style.cssText = `
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.45rem;
     padding: 0.95rem 1rem;
-    font-size: 0.75rem;
+    font-size: max(12px, 0.75rem);
     border-top: 1px solid rgba(128,128,128,0.15);
     background: rgba(0,0,0,0.02);
     font-family: -apple-system, system-ui, sans-serif;
@@ -84,23 +103,27 @@
     link.rel = 'noopener';
     link.style.cssText = `
       color: inherit;
-      opacity: 0.5;
-      text-decoration: none;
+      opacity: 1;
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
       transition: opacity 0.15s;
       white-space: nowrap;
     `;
     link.addEventListener('mouseenter', () => {
-      link.style.opacity = '0.9';
+      link.style.opacity = '1';
     });
     link.addEventListener('mouseleave', () => {
-      link.style.opacity = '0.5';
+      link.style.opacity = '1';
     });
     linksRow.appendChild(link);
   }
 
   const estateLine = document.createElement('div');
-  estateLine.style.cssText = 'opacity: 0.72; text-align: center;';
-  estateLine.innerHTML = 'Part of the <a href="https://elusionworks.com" style="color: inherit; text-decoration: underline; text-underline-offset: 0.16em;">Elusion Works</a> web estate.';
+  estateLine.style.cssText = 'opacity: 0.85; text-align: center;';
+  estateLine.innerHTML = 'Part of the <a href="https://elusionworks.com" style="display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 0.16em;">Elusion Works</a> web estate.';
 
   shell.append(linksRow, estateLine);
   document.body.appendChild(shell);

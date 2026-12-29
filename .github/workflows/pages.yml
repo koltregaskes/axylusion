@@ -1,0 +1,165 @@
+name: Deploy Axy Lusion to Pages
+
+# Publishes only the allowlisted site files (data/public-files.json plus the
+# public digest index) built by scripts/build-public.py. Docs, design notes,
+# tests, build scripts and agent files stay in the repo and are not served.
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      gate_probe:
+        description: Rehearsal that never publishes. "broken" empties the built home page.
+        type: choice
+        options: [none, broken]
+        default: none
+      skip_gate:
+        description: Emergency only. Deploy without the release gate.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref == 'refs/heads/main' && inputs.gate_probe != 'broken' && 'pages' || format('pages-rehearsal-{0}-{1}', github.ref, inputs.gate_probe) }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.ref }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # A missing copy hides that image and warns; it never holds news or the rest of the site.
+      - name: Hold back gallery images we have no copy of
+        if: ${{ !inputs.skip_gate }}
+        timeout-minutes: 10
+        run: python -B scripts/check-gallery-copies.py --hold
+
+      - name: Build the allowlisted site
+        env:
+          AXYLUSION_GOATCOUNTER_ENABLED: ${{ vars.AXYLUSION_GOATCOUNTER_ENABLED }}
+        run: python scripts/build-public.py --output "$RUNNER_TEMP/_site"
+
+      - name: Prove nothing outside the allowlist is published
+        run: |
+          cd "$RUNNER_TEMP/_site"
+          for p in docs design tests content package.json README.md AGENT-READINESS.md DESIGN.md; do
+            if [ -e "$p" ]; then echo "Not a site file: $p"; exit 1; fi
+          done
+          bad=$(find . -name '*.py' -o -name '*.ps1' -o -name '*.yml' -o -name '*.yaml' -o \( -name '*.md' ! -path './news-digests/*' \))
+          if [ -n "$bad" ]; then
+            echo "Build or authoring source in the artifact:"
+            echo "$bad"
+            exit 1
+          fi
+          test -f index.html
+          test -f CNAME
+          test -f .well-known/security.txt
+          test -f news-digests/index.json
+
+      - name: Break the artifact for a rehearsal
+        if: inputs.gate_probe == 'broken'
+        run: ': > "$RUNNER_TEMP/_site/index.html"'
+
+      - name: Record that the release gate was skipped
+        if: inputs.skip_gate
+        run: echo "::warning title=Release gate::Skipped by ${{ github.actor }} for this run"
+
+      - name: Checkout shared release gate
+        if: ${{ !inputs.skip_gate }}
+        uses: actions/checkout@v6
+        with:
+          repository: koltregaskes/ai-resource-hub
+          ref: 1f7d4d007fcfe95c028ded1369126719a62a2664
+          path: .release-gate
+          sparse-checkout: shared/website-tools/release-gate
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+
+      # Stale data warns here: holding the deploy would keep even older data live.
+      - name: Gate the Pages artifact
+        if: ${{ !inputs.skip_gate }}
+        timeout-minutes: 5
+        run: >
+          node .release-gate/shared/website-tools/release-gate/gate.mjs
+          --site axylusion
+          --dir "$RUNNER_TEMP/_site"
+          --stale warn
+          --report release-gate-report.json
+
+      - name: Upload release gate report
+        if: always() && !inputs.skip_gate
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-gate-report
+          path: release-gate-report.json
+          if-no-files-found: ignore
+          overwrite: true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Archive Pages artifact
+        run: |
+          chmod -R +rX "$RUNNER_TEMP/_site"
+          tar --dereference --hard-dereference --directory "$RUNNER_TEMP/_site" \
+            --exclude=.git --exclude=.github -cf "$RUNNER_TEMP/artifact.tar" .
+          tar -tf "$RUNNER_TEMP/artifact.tar" > "$RUNNER_TEMP/artifact-files.txt"
+          wc -l < "$RUNNER_TEMP/artifact-files.txt"
+          grep -Fx './.well-known/security.txt' "$RUNNER_TEMP/artifact-files.txt"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && inputs.gate_probe != 'broken'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  # Other branches never publish. This stands in for deploy and proves the
+  # artifact that passed the gate is complete and servable.
+  rehearse:
+    if: github.ref != 'refs/heads/main' || inputs.gate_probe == 'broken'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: github-pages
+      - name: Serve the deployable artifact
+        run: |
+          mkdir site
+          tar -xf artifact.tar -C site
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site &
+          sleep 2
+          curl -sf -o /dev/null http://127.0.0.1:8765/
+          echo "Rehearsal deploy OK: $(find site -type f | wc -l) files, not published."
