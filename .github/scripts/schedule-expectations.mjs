@@ -56,6 +56,17 @@ export function latestDueSlot(now, slot) {
   return null;
 }
 
+export function nextSlotStartAfter(workflow, start) {
+  const starts = [];
+  for (const slot of workflow.slots) {
+    const sameDay = slotStartOnDay(start, slot);
+    starts.push(sameDay, new Date(sameDay.getTime() + 24 * 60 * 60 * 1000));
+  }
+  return starts
+    .filter((candidate) => candidate.getTime() > start.getTime())
+    .sort((a, b) => a.getTime() - b.getTime())[0];
+}
+
 export function evaluateSchedule({ workflow, runs, now }) {
   const findings = [];
   const scheduled = [...runs]
@@ -88,7 +99,7 @@ export function evaluateSchedule({ workflow, runs, now }) {
   for (const slot of workflow.slots) {
     const due = latestDueSlot(now, slot);
     if (!due) continue;
-    const nextStart = new Date(due.start.getTime() + 24 * 60 * 60 * 1000);
+    const nextStart = nextSlotStartAfter(workflow, due.start);
     const matched = scheduled.find((run) => {
       const created = Date.parse(run.created_at);
       return created >= due.start.getTime() && created < nextStart.getTime();

@@ -64,3 +64,18 @@ test("validate site records a missed morning slot after its 12 hour deadline", (
     true,
   );
 });
+
+test("an evening Validate Site run does not satisfy the missed morning slot", () => {
+  const findings = evaluateSchedule({
+    workflow: { ...validate, repository: "koltregaskes/axylusion" },
+    now: new Date("2026-12-30T18:20:00Z"),
+    runs: [
+      { id: 2, event: "schedule", created_at: "2026-12-30T18:16:00Z", html_url: "https://example.invalid/2" },
+      { id: 1, event: "schedule", created_at: "2026-12-29T18:16:00Z", html_url: "https://example.invalid/1" },
+    ],
+  });
+  assert.equal(
+    findings.some((finding) => finding.eventId === "schedule-missed:validate-site.yml:2026-12-30T06:15"),
+    true,
+  );
+});
