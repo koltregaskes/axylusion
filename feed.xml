@@ -6,22 +6,49 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
     <item>
-      <title>Creative AI digest: 2026-12-29</title>
-      <link>https://axylusion.com/news-digests/digest-2026-12-29.md</link>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig: https://www.digg.com/ai/bv4stvl3</description>
+      <title>Creative AI digest: 2026-12-30</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-30.md</link>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig: https://www.digg.com/ai/bv4stvl3
+Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model: https://kantiai.com/
+AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months: https://soullessmusic.com/articles/biggest-ai-artists-december-2026</description>
       <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-29.md</guid>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-30.md</guid>
     </item>
     <item>
       <title>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig</title>
       <link>https://www.digg.com/ai/bv4stvl3</link>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
       <description>Digg AI</description>
       <category>Image</category>
       <guid isPermaLink="true">https://www.digg.com/ai/bv4stvl3</guid>
+    </item>
+    <item>
+      <title>Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model</title>
+      <link>https://kantiai.com/</link>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Audio</category>
+      <guid isPermaLink="true">https://kantiai.com/</guid>
+    </item>
+    <item>
+      <title>AI artist crash: Spotify biggest AI acts lost 68% of their listeners in 6 months</title>
+      <link>https://soullessmusic.com/articles/biggest-ai-artists-december-2026</link>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hacker News</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://soullessmusic.com/articles/biggest-ai-artists-december-2026</guid>
+    </item>
+    <item>
+      <title>Creative AI digest: 2026-12-29</title>
+      <link>https://axylusion.com/news-digests/digest-2026-12-29.md</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>@maxbridgland says Neuron.ttf gives a font file an image-generation side gig: https://www.digg.com/ai/bv4stvl3
+Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model: https://kantiai.com/</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-12-29.md</guid>
     </item>
     <item>
       <title>Creative AI digest: 2026-12-28</title>
@@ -1194,23 +1221,6 @@ Vercel adds 14 ElevenLabs audio models to AI Gateway with single-key access: htt
       <description>The Guardian (Culture)</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://www.theguardian.com/tv-and-radio/2026/oct/23/traitors-bbc-making-of-inside-story-worlds-biggest-tv-show</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-23</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-23.md</link>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Canva launches first image model to bring text-aware generation deeper into design workflows: https://superintelligencenews.com/ai-fields/large-language-models/canva-image-generation-model-launch/
-‘I always think my head will fall off when Traitors turn on each other’: the inside story of the world’s biggest TV show: https://www.theguardian.com/tv-and-radio/2026/oct/23/traitors-bbc-making-of-inside-story-worlds-biggest-tv-show</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-23.md</guid>
-    </item>
-    <item>
-      <title>Canva launches first image model to bring text-aware generation deeper into design workflows</title>
-      <link>https://superintelligencenews.com/ai-fields/large-language-models/canva-image-generation-model-launch/</link>
-      <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Superintelligence Newsletter</description>
-      <category>Image</category>
-      <guid isPermaLink="true">https://superintelligencenews.com/ai-fields/large-language-models/canva-image-generation-model-launch/</guid>
     </item>
   </channel>
 </rss>
