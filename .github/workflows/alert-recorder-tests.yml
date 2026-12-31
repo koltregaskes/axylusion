@@ -1,0 +1,27 @@
+name: Alert recorder tests
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run offline ledger alert tests
+        run: |
+          node --test .github/scripts/record-workflow-alert.test.mjs
+          node --test .github/scripts/schedule-expectations.test.mjs
+          node --check .github/scripts/alert-connection-options.mjs
+          node --check .github/scripts/record-alert-event.mjs
+          node --check .github/scripts/record-workflow-alert.mjs
+          node --check .github/scripts/check-missed-schedules.mjs
+          node --check .github/scripts/schedule-expectations.mjs
