@@ -92,6 +92,65 @@ class DeployHold(unittest.TestCase):
         self.assertIn(f"--id {NEW} --upload", text)
         self.assertIn("R2_BUCKET_NAME=axylusion-media", text)
 
+    def test_instructions_do_not_advise_upload_on_storage_outage(self):
+        text = check.fix_instructions({NEW: ["original: HTTP 503"], HELD: ["400px thumbnail: HTTP 0"]})
+        self.assertNotIn("upload-gallery-copies.py", text)
+        self.assertNotIn("generate-gallery-thumbnails.py", text)
+        self.assertIn("unreachable", text.lower())
+
+    def test_instructions_distinguish_gap_list_mismatches_from_missing_thumbnails(self):
+        text = check.fix_instructions({
+            NEW: ["listed as a known gap but not hidden"],
+            HELD: ["hidden as unavailable but not a listed known gap"],
+        })
+        self.assertNotIn("generate-gallery-thumbnails.py", text)
+        self.assertNotIn("upload-gallery-copies.py", text)
+        self.assertIn("gallery-media-gaps.json", text)
+
+    def test_instructions_cover_definite_thumbnail_only_and_mixed_outage(self):
+        thumb_only = check.fix_instructions({NEW: ["400px thumbnail: HTTP 404"]})
+        self.assertIn("generate-gallery-thumbnails.py --upload", thumb_only)
+        self.assertNotIn("upload-gallery-copies.py", thumb_only)
+
+        mixed = check.fix_instructions({NEW: ["original: HTTP 404"], HELD: ["original: HTTP 503"]})
+        self.assertIn(f"--id {NEW} --upload", mixed)
+        self.assertNotIn(f"--id {HELD}", mixed)
+        self.assertIn("unreachable", mixed.lower())
+
+    def test_render_refreshes_home_and_pages_embedding_held_ids(self):
+        calls = []
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "about.html").write_text(f'<img src="{NEW}.png">', encoding="utf-8")
+            (root / "blog.html").write_text('<img src="other.png">', encoding="utf-8")
+            (root / "news.html").write_text(f'<div style="{HELD}.png"></div>', encoding="utf-8")
+            with mock.patch.object(check, "ROOT", root), \
+                 mock.patch.object(check.subprocess, "run", side_effect=lambda cmd, **kw: calls.append(cmd[2:])):
+                check.render([NEW, HELD])
+        rendered = [(Path(c[0]).name, *c[1:]) for c in calls]
+        self.assertIn(("render-cinematic-site.py", "--page", "gallery"), rendered)
+        self.assertIn(("render-cinematic-site.py", "--page", "home"), rendered)
+        self.assertIn(("render-cinematic-site.py", "--page", "about"), rendered)
+        self.assertIn(("render-cinematic-site.py", "--page", "news"), rendered)
+        self.assertNotIn(("render-cinematic-site.py", "--page", "blog"), rendered)
+        self.assertEqual(rendered[-1], ("build-seo.py",))
+
+    def test_hold_with_custom_gallery_path_does_not_render_repo(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            custom = root / "custom-gallery.json"
+            gaps = root / "gaps.json"
+            custom.write_text(json.dumps({"items": [{"id": HELD}, {"id": "other"}, {"id": NEW}]}), encoding="utf-8")
+            gaps.write_text(json.dumps({"ids": []}), encoding="utf-8")
+            with mock.patch.object(check, "check", return_value={NEW: ["original: HTTP 404"]}), \
+                 mock.patch.object(check, "render") as mock_render, \
+                 mock.patch("sys.argv", ["check-gallery-copies.py", "--gallery", str(custom), "--gaps", str(gaps), "--hold"]):
+                rc = check.main()
+            self.assertEqual(rc, 0)
+            mock_render.assert_not_called()
+            saved = json.loads(custom.read_text(encoding="utf-8"))["items"]
+            self.assertEqual(saved[2].get("media_status"), "unavailable")
+
 
 class Crops(unittest.TestCase):
     def test_cropped_cards_use_new_names_and_their_real_widths(self):

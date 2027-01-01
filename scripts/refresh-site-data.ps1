@@ -103,8 +103,23 @@ try {
         }
 
         # Name any image with no copy in our own storage. The deploy holds it back; the publish carries on.
-        python scripts/check-gallery-copies.py
-        if ($LASTEXITCODE -ne 0) {
+        # Keep native stderr off the error stream: Windows PowerShell 5.1 turns redirected stderr into a
+        # terminating error when ErrorActionPreference is Stop (matching lib/gallery-publish-guard.ps1).
+        $oldGalleryCheckEap = $ErrorActionPreference
+        $ErrorActionPreference = "Continue"
+        try {
+            & python scripts/check-gallery-copies.py 2>&1 | ForEach-Object {
+                if ($_ -is [System.Management.Automation.ErrorRecord]) {
+                    Write-Host $_.ToString()
+                } else {
+                    Write-Host $_
+                }
+            }
+            $galleryCheckExit = $LASTEXITCODE
+        } finally {
+            $ErrorActionPreference = $oldGalleryCheckEap
+        }
+        if ($galleryCheckExit -ne 0) {
             Write-Warning "Gallery copy check failed for the images named above; publishing the rest."
         }
 

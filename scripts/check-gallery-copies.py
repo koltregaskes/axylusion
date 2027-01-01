@@ -119,8 +119,16 @@ def definitely_missing(problems):
 
 
 def fix_instructions(failures):
-    originals = [item_id for item_id, problems in failures.items()
-                 if any("original" in problem for problem in problems)]
+    originals, thumbs, gap_mismatches, transient = [], [], [], []
+    for item_id, problems in failures.items():
+        if any("original" in problem and definitely_missing([problem]) for problem in problems):
+            originals.append(item_id)
+        elif any("thumbnail" in problem and definitely_missing([problem]) for problem in problems):
+            thumbs.append(item_id)
+        elif any("known gap" in problem for problem in problems):
+            gap_mismatches.append(item_id)
+        else:
+            transient.append(item_id)
     steps = []
     if originals:
         ids = " ".join(f"--id {item_id}" for item_id in originals)
@@ -130,9 +138,16 @@ def fix_instructions(failures):
                      f"then {PYTHON} scripts/render-cinematic-site.py --page gallery ; "
                      f"then {PYTHON} scripts/render-cinematic-site.py --page home ; "
                      f"then {PYTHON} scripts/build-seo.py ; then commit and push.")
-    if len(originals) < len(failures):
+    if thumbs:
         steps.append(f"Missing thumbnail only: run {PYTHON} scripts/generate-gallery-thumbnails.py --upload, "
                      "then run the deploy workflow again.")
+    if gap_mismatches:
+        steps.append("Known-gap mismatch: align media_status in data/gallery.json with "
+                     f"data/gallery-media-gaps.json ({', '.join(gap_mismatches)}), "
+                     "then re-render and run build-seo.py.")
+    if transient:
+        steps.append(f"Storage unreachable or returned an unexpected error for {len(transient)} image(s); "
+                     "nothing was hidden for them. Check R2 and rerun the check or deploy once storage responds.")
     return "\n".join(steps)
 
 
@@ -153,8 +168,16 @@ def hold(gallery_path, failures):
     return [item["id"] for item in held]
 
 
-def render():
-    for command in (["render-cinematic-site.py", "--page", "gallery"], ["build-seo.py"]):
+def render(held=()):
+    pages = ["gallery", "home"]
+    for page in ("blog", "about", "news"):
+        path = ROOT / f"{page}.html"
+        if held and path.is_file():
+            text = path.read_text(encoding="utf-8", errors="ignore")
+            if any(item_id in text for item_id in held):
+                pages.append(page)
+    commands = [["render-cinematic-site.py", "--page", page] for page in pages] + [["build-seo.py"]]
+    for command in commands:
         subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / command[0]), *command[1:]],
                        cwd=ROOT, check=True)
 
@@ -192,8 +215,8 @@ def main():
         except ValueError as error:
             print(f"STOP: {error}.", file=sys.stderr)
             return 1
-        if held:
-            render()
+        if held and args.gallery.resolve() == (ROOT / "data" / "gallery.json").resolve():
+            render(held)
         report_held(failures, set(held))
         return 0
     if failures:

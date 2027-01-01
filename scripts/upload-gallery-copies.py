@@ -171,7 +171,7 @@ def main():
         gaps["ids"] = [item_id for item_id in gaps["ids"] if item_id not in set(done)]
         GALLERY.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         GAPS.write_text(json.dumps(gaps, indent=2) + "\n", encoding="utf-8")
-        print("Now run: python scripts/render-cinematic-site.py --page gallery && python scripts/build-seo.py")
+        print("Now run: python scripts/render-cinematic-site.py --page gallery ; python scripts/render-cinematic-site.py --page home ; python scripts/build-seo.py")
     for item_id, size in over:
         print(f"Not uploaded, would pass the ceiling: {item_id} ({size} bytes)")
     print(f"Copied {len(done)}, over ceiling {len(over)}, failed {len(failed)}.")
