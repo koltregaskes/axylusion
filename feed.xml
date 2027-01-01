@@ -6,7 +6,23 @@
     <description>Creative AI news: image, video, music, audio and tools.</description>
     <language>en-gb</language>
     <atom:link href="https://axylusion.com/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Creative AI digest: 2027-01-01</title>
+      <link>https://axylusion.com/news-digests/digest-2027-01-01.md</link>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>2026 Was Unpredictable. 2027 Will Be Impossible.: https://www.nytimes.com/2027/01/01/podcasts/hardfork-2027-predictions.html</description>
+      <category>Digest</category>
+      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2027-01-01.md</guid>
+    </item>
+    <item>
+      <title>2026 Was Unpredictable. 2027 Will Be Impossible.</title>
+      <link>https://www.nytimes.com/2027/01/01/podcasts/hardfork-2027-predictions.html</link>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0000</pubDate>
+      <description>New York Times Technology</description>
+      <category>Tools</category>
+      <guid isPermaLink="true">https://www.nytimes.com/2027/01/01/podcasts/hardfork-2027-predictions.html</guid>
+    </item>
     <item>
       <title>Creative AI digest: 2026-12-31</title>
       <link>https://axylusion.com/news-digests/digest-2026-12-31.md</link>
@@ -1187,22 +1203,6 @@ Vercel adds 14 ElevenLabs audio models to AI Gateway with single-key access: htt
       <description>Superpower Daily</description>
       <category>Tools</category>
       <guid isPermaLink="true">https://superpowerdaily.com/posts/grok-imagine-releases-seven-minute-ai-odyssey-episode-after-musk-s-feature-film-pledge</guid>
-    </item>
-    <item>
-      <title>Creative AI digest: 2026-10-25</title>
-      <link>https://axylusion.com/news-digests/digest-2026-10-25.md</link>
-      <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
-      <description>These clever apps show off the iPhone Duo’s potential: https://techcrunch.com/2026/10/24/these-clever-apps-show-off-the-iphone-duos-potential/</description>
-      <category>Digest</category>
-      <guid isPermaLink="true">https://axylusion.com/news-digests/digest-2026-10-25.md</guid>
-    </item>
-    <item>
-      <title>These clever apps show off the iPhone Duo’s potential</title>
-      <link>https://techcrunch.com/2026/10/24/these-clever-apps-show-off-the-iphone-duos-potential/</link>
-      <pubDate>Sun, 25 Oct 2026 00:00:00 +0000</pubDate>
-      <description>TechCrunch AI</description>
-      <category>Tools</category>
-      <guid isPermaLink="true">https://techcrunch.com/2026/10/24/these-clever-apps-show-off-the-iphone-duos-potential/</guid>
     </item>
   </channel>
 </rss>
